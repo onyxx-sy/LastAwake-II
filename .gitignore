@@ -1,0 +1,23 @@
+# Godot cache and local export secrets
+.godot/
+.import/
+export_credentials.cfg
+*.translation
+
+# Local test data and exported builds
+/test-data/
+/build/
+/dist/
+*.exe
+*.pck
+*.7z
+*.zip
+
+# Blender, Python and editor files
+*.blend[0-9]*
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*

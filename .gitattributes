@@ -1,0 +1,16 @@
+*.gd text eol=lf
+*.gdshader text eol=lf
+*.py text eol=lf
+*.blend binary
+*.bin binary
+*.glb binary
+*.woff2 binary
+*.ttf binary
+*.ogg binary
+*.wav binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.gltf linguist-generated=true
+*.import linguist-generated=true
