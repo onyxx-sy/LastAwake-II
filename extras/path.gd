@@ -56,7 +56,17 @@ func test():
    g.drawers[which].want=1.
    for f in 128:g.move_parts(1./60)
    await physics_frame
-  if not g.usable(id):continue
+  if id=="uv":
+   g.story.cipher=true
+   g.safe_front.rotation.y=-1.42
+  if id=="release":g.story.named=1
+  if id=="seal":
+   g.drawers.labdrawer.want=1.
+   for f in 128:g.move_parts(1./60)
+   await physics_frame
+  if not g.usable(id):
+   fails.append("disabled "+id)
+   continue
   var target=g.targets[id]
   var pos=target[0].to_global(target[1])
   var ok=false

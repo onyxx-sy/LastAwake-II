@@ -130,3 +130,12 @@ All takes are synthesized with dialogue processing and amplitude envelopes for f
 
 TITLE LETTERING
 Cinzel, Copyright 2020 The Cinzel Project Authors. Wordmark converted to outlines. SIL Open Font License 1.1 included in CINZEL.txt.
+
+DOOR KICK
+Adapted from Carnegie Mellon Graphics Lab Motion Capture Database, subject 74 trial 04, BVH conversion by Bruce Hahne. Data obtained from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.
+https://github.com/una-dinosauria/cmu-mocap/blob/master/data/074/74_04.bvh
+
+SKYLINE
+Modern Buildings Night by Poly Haven. CC0 1.0.
+https://polyhaven.com/a/modern_buildings_night
+The door latch uses an excerpt from qubodup DoorOpen05, credited above.

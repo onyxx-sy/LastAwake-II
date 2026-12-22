@@ -1,12 +1,12 @@
 # LastAwake - II
 
-## سبع دقائق مفقودة · v1.2.0
+## آخر طلب نقل · v1.3.0
 
 **فكرة وإخراج Ram Suleiman**
 
 في تسجيل الممرّضة صوت باب يفتح. في صورة الكاميرا، الباب ما زال مغلقًا. عُد إلى جناح ١٤ واعرف من كان هناك ليلة نقل أخيك نادر.
 
-ابدأ **لعبة جديدة** لخوض مناوبة كاملة من 03:10 إلى 03:40. كل ثلاث دقائق من اللعب يصلك نداء. تبقى النداءات الفائتة متاحة. الخروج يتطلب إنهاء التحقيق وتسجيل النداءات العشرة. يستمرّ حفظ v1.1.0 بمساره السابق. احفظه في خانة يدوية قبل بدء لعبة جديدة للاحتفاظ به.
+ابحث عن الأدلة بنفسك، من الصمام المفقود في المغسلة إلى الصورة السالبة في مختبر المشرحة. تتقدم القصة بأفعالك، ويمكنك الوصول إلى ثلاث نهايات. ابدأ **لعبة جديدة** لخوض المسار كاملًا. يمكنك استكمال حفظ قديم وسيتجاوز بعض الألغاز المضافة.
 
 [الإصدارات على GitHub](https://github.com/onyxx-sy/LastAwake-II/releases) · [دليل اللعب والتحكم](game/README.md) · [سجل التحديثات](CHANGELOG.md)
 
@@ -14,10 +14,14 @@
 
 ![قاعة التشريح والبرادات في المشرحة](docs/mortuary.jpg)
 
+![خزانة القبول](docs/admissions.jpg)
+
+![مباني المدينة من داخل الجناح](docs/city.jpg)
+
 ## اللعب على ويندوز
 
 - اختر ملفًا واحدًا من صفحة الإصدار. ملف `.7z` أصغر حجمًا ويحتاج إلى فك الضغط، وملف `.exe` يعمل مباشرة على Windows x64. ملف التشغيل غير موقّع رقميًا.
-- اختر العربية أو الإنجليزية من القائمة. تظهر المهمة أعلى اليمين. اضغط **H** للتوجيه و**Tab** للحقيبة و**R** لمراجعة ما تمسكه من أوراق أو تسجيلات.
+- اختر العربية أو الإنجليزية من القائمة. تظهر المهمة أعلى اليمين. اضغط **H** للتوجيه و**Tab** للحقيبة و**R** لمراجعة ما تمسكه من أوراق. تُسمع التسجيلات مرة واحدة.
 - الميكروفون اختياري ومغلق افتراضيًا. عند تفعيله تقيس اللعبة مستوى الصوت محليًا من دون حفظ تسجيلات أو إرسالها.
 - تحتوي اللعبة على مشاهد رعب ودماء وأضواء وامضة وأصوات مفاجئة.
 
@@ -36,7 +40,7 @@
 
 ## English
 
-LastAwake - II is a bilingual first-person psychological horror game. Explore four floors, recover physical evidence and uncover three endings. Created and directed by Ram Suleiman. Start a new game for the complete 30-minute shift, or continue an existing v1.1.0 checkpoint on its earlier route. The optional microphone measures volume locally and starts disabled. Expect flashing lights, sudden sounds and blood.
+LastAwake - II is a bilingual first-person psychological horror game. Explore four floors, recover physical evidence and uncover three endings. Created and directed by Ram Suleiman. Progress is driven by evidence and actions. Start a new game for the full investigation. Older saves can skip some steps. The optional microphone measures volume locally and starts disabled. Expect flashing lights, sudden sounds and blood.
 
 On Windows x64, choose the smaller 7z archive or the standalone unsigned executable from [Releases](https://github.com/onyxx-sy/LastAwake-II/releases). To run the source, import `game/project.godot` with Godot 4.4.1 Standard and press **F5** after import. See the [player and build guide](game/README.md) and [animation and test notes](extras/README.md).
 

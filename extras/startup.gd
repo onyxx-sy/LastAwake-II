@@ -20,12 +20,12 @@ func test():
   return
  print("BOOT menu ",frames)
  g.replay_test=true
- g.load_run({"version":5,"stage":1,"story":{"seconds":75.,"torch":true},"x":1.5,"y":0.02,"z":0.2,"bag":["torch"]})
+ g.load_run({"version":6,"stage":1,"story":{"log":true,"torch":true},"x":1.5,"y":0.02,"z":0.2,"bag":["torch"]})
  var shield=g.loader.active and g.state=="loading"
  for n in 180:
   await process_frame
   if not g.loader.active:break
- var ok=shield and g.state=="play" and g.owns_light() and g.story.seconds>=75 and not g.loader.active
+ var ok=shield and g.state=="play" and g.owns_light() and g.story.has("log") and not g.loader.active
  print("RESUME ",ok)
  g.silence()
  for child in g.get_children():

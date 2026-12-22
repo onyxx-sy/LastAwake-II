@@ -2,11 +2,23 @@ extends RefCounted
 
 # level, short objective AR/EN, field cue AR/EN
 const LEADS={
+ "handle":[-1,"ابحث عن عجلة الصمام","Find the valve wheel","اتبع المواسير خلف الحاجز في غرفة الكهرباء إلى باب المغسلة. فتّش طاولة طيّ الشراشف تحت المصباح.","Follow the pipes around the partition in Power to Laundry. Check the linen sorting bench under the lamp."],
+ "vent":[-1,"خفّض ضغط المولّد","Bleed the generator line","ثبّت عجلة الصمام على الأنبوب يمين لوحة المصهر. أدرها مرتين حتى تصل الإبرة للشريط الأخضر.","Fit the wheel to the pipe right of the fuse box. Turn it twice to bring the needle into the green."],
+ "cipher":[0,"افتح خزانة القبول","Open the Admissions safe","عند نافذة الدرج المكسورة فوق الأرضي بقليل ثلاثة أرقام داكنة. أدر أقراص الخزانة في القبول من اليسار إلى اليمين واضغط المزلاج.","Look on the wall at the cracked stair window just above G. Read the stain from left to right. Set the three wheels in Admissions and push the latch."],
+ "uv":[0,"خذ مصباح فحص الأختام","Collect the inspection lamp","في القبول، انظر داخل الخزانة المفتوحة على يمين المكتب، تحت الأقراص.","Inside the safe in Admissions, to the right of the desk. Look below the dials."],
+ "violet":[1,"افحص الكتابة الممسوحة","Reveal the erased chart","جهّز المصباح البنفسجي في الحقيبة. في الاستراحة، افحص اللوح فوق الغلاية. سيكشف أين بدأ النداء.","Equip the violet lamp. Inspect the chart above the break room kettle to reveal where the call began."],
+ "kicked":[2,"ادخل غرفة المراقبة","Get into Viewing","اتجه للباب المقابل للدرج، مقبضه مكسور. اقترب وصوّب نحو مكان المقبض واضغط E لتركل الباب.","The door opposite the stairs has a snapped handle. Approach the broken fitting and press E to kick the door."],
+ "slide":[2,"ابحث عن صورة نادر السالبة","Locate Nadir’s negative","في المشرحة، اتبع الحائط الأيمن إلى باب المختبر قبل النافذة. ابحث عن لوح داكن على طاولة التحميض.","In the mortuary follow the right wall to the lab before the window. Look for a dark plate on the processing bench."],
+ "developed":[2,"حمّض الصورة في المختبر","Develop the negative","اختر اللوح من الحقيبة واستعمل الأحواض بالترتيب المكتوب على الجدار. المُظهّر ثم الماء ثم المثبّت.","Equip the negative. Follow the painted sequence on the lab wall. Developer, water, then fixer."],
+ "examined":[2,"قارن الأشعة بجانب السجل","Compare the X-rays","جهّز الصورة المحمّضة واذهب خلف مكتب السجل. ارفعها نحو لوحة الأشعة المضيئة على الحائط.","Equip the developed plate. Behind the registry desk, hold it against the illuminated X-ray viewer."],
+ "seal":[2,"اعثر على ختم الطبيب","Find the doctor’s seal","تحت نافذة المراقبة مفتاح الاتصال. اضغط عليه ثم افتح درج مكتب الطبيب في المختبر بجوار باب التعقيم.","Use the intercom below the Viewing window. It releases the lab desk drawer beside the Sterile door. Pull it out."],
+ "certified":[2,"اختم طلب الأم","Stamp Mum’s petition","جهّز الختم، ثم اضغط على سجلّ الوفيات المفتوح على يمين البرادات.","Select the seal and use it on the open register to the right of cold storage."],
+ "departure":[0,"اذهب إلى رصيف الإسعاف","Reach the ambulance bay","اعبر الردهة الخارجية حتى الباب الزجاجي. اضغط شريط الفتح عند مستوى الخصر.","Cross the vestibule to the glass doors. Press the horizontal crash bar at waist height."],
  "torch":[0,"التقط المصباح","Find the flashlight","انظر على الأرض عند رجل الكرسي المكسور إلى يمينك. اقترب وصوّب نحو المقبض ثم اضغط E.","Look down just right of where you woke. Aim at the handle by the broken chair leg and press E."],
  "door":[0,"اقترب من نور الباب","Walk towards the lit door","تجاوز الكرسي المتحرّك من أحد جانبيه. المصباح الأصفر فوق الباب الخشبي هو آخر ضوء في القاعة.","Skirt the wheelchair. Follow the yellow lamp above the wooden door at the far end of the hall."],
  "entered":[0,"ادخل المستشفى","Enter the hospital","انتهى صوت المزلاج. صوّب على المقبض النحاسي واضغط E، ثم انتظر حتى يبتعد الباب عنك.","The latch has stopped rattling. Aim at the brass handle, press E and let the door swing clear."],
  "bell":[0,"نادِ موظف الاستقبال","Call the receptionist","تحت المصباح المكتبي على الكاونتر الطويل جرس صغير بلون النحاس. جرّبه. الورقة بجانبه من آخر مناوبة.","The little brass bell is beneath the desk lamp on the long counter. Ring it. The last shift left a note next to it."],
- "log":[0,"اقرأ سجل المناوبة","Read the shift report","الورقة المفردة بجوار الجرس. صوّب إلى طرف الورقة. تستطيع إعادتها بضغط E وقراءتها لاحقًا من الحقيبة.","Take the loose page beside the bell. Aim at the paper itself. E lowers it and Tab lets you read it again."],
+ "log":[0,"اقرأ سجل المناوبة","Read the shift report","الورقة المفردة بجوار الجرس. صوّب إلى طرف الورقة. تستطيع إعادتها بضغط E وقراءتها لاحقًا من الحقيبة.","Take the loose page beside the bell. Aim at the paper itself. Lower it with E. You can read it again in the bag."],
  "footage":[-1,"اعثر على بث العنبر في الأمن","Find the ward feed in Security","باب الأمن مقابل الدرج بعد زاوية الجدار. اضغط الزر النحاسي أسفل الشاشة الوسطى حتى ترى الأسرّة على القناة ٣.","Go around the partition to Security opposite the stairs. Press the brass button below the middle monitor until channel 03 shows beds."],
  "spares":[-1,"خذ البطاقة والمصهر من الأمن","Recover the badge and fuse","قف بين الخزانة والجدار المقابل للتلفزيونات. افتح الدرج الأوسط وارجع خطوتين. انظر لأسفل وخذ القطعتين كلًّا على حدة.","Stand behind the cabinet facing the TVs. Pull drawer 2, step back and look down. Pick up each object separately."],
  "insert":[-1,"ركّب المصهر في غرفة الكهرباء","Fit the fuse in Power","باب الكهرباء عند الضوء الأحمر خارج الأمن. خلف المولد لوحة معدنية. اختر المصهر بعجلة الفأرة واضغط E على الحامل الأيسر.","Power is by the red light outside Security. Beyond the generator, select the fuse with the wheel and press E on the left holder."],
@@ -16,8 +28,8 @@ const LEADS={
  "letter":[0,"ابحث عن رسالة أمّك","Find Mum’s letter","ادخل صالة الزوار من الباب الأقرب إلى قاعة الكراسي. تركت الرسالة على الطاولة أمام النافذة.","Use the Visitors door closest to the chair hall. She left a page on the table facing the window."],
  "index":[0,"حدّد هوية الزائر","Identify the visitor","غرفة القبول بجوار صالة الزوار. على المنضدة دفتر مفتوح. ابحث عن الاستمارة المختومة بجانبه.","Admissions is next to Visitors. Look beside the open ledger for the stamped visitor form."],
  "band":[1,"استعد سوار نادر","Find Nadir’s wristband","العنبر مقابل الدرج. عدّ ثلاثة أسرّة من مدخل العنبر. عند طرف الغطاء أسفل السرير ١٤ سوار صغير.","Enter the ward opposite the stairs. Count three beds from the door. Look on the blanket at the foot of bed 14."],
- "recording":[1,"استمع إلى مسجّل الممرّضة","Listen to the nurse’s recorder","أدر ظهرك للأسرّة. ستجد المسجّل الأسود على الطاولة المقابلة. لإعادة الاستماع اختره واضغط R.","Turn away from the beds. The dark recorder is on the opposite desk. Equip it and press R to replay it."],
- "rota":[1,"تتبّع تبديل الأسرّة","Trace the bed swap","في استراحة الموظفين بجانب العنبر، خذ ورقة تسليم المناوبة بجوار الغلاية. ركّز على رقمي السريرين بالترتيب.","In the break room next to the ward, take the handover beside the kettle. Note the order of the two bed numbers."],
+ "recording":[1,"استمع إلى مسجّل الممرّضة","Listen to the nurse’s recorder","أدر ظهرك للأسرّة. ستجد المسجّل الأسود على الطاولة المقابلة. انتبه لما تقوله الممرّضة. لن يعمل الشريط مرتين.","Turn away from the beds. The dark recorder is on the opposite desk. Listen closely. The tape plays once."],
+ "rota":[1,"تتبّع تبديل الأسرّة","Trace the bed swap","في استراحة الموظفين بجانب العنبر، خذ ورقة تسليم المناوبة بجوار الغلاية. هناك حبر ممسوح تحت الأسماء.","In the break room next to the ward, take the handover beside the kettle. Check the erased ink below the names."],
  "cord":[1,"أعد تسلسل نداء نادر","Reconstruct Nadir’s call","في العنبر اسحب أولًا حلقة النداء عند قدم السرير ١٢ الذي ظهر على التلفزيون. ثم اسحب حلقة السرير ١٤.","In the ward pull the cord at the foot of bed 12, the number on the monitor. Then pull the cord at bed 14."],
  "second":[1,"اتبع النداء إلى السرير الثاني","Follow the second call","أضاءت إشارة السرير ١٢. تجاوز ١٣ واسحب المقبض الأحمر على عمود السرير ١٤ بجانب مكان السوار.","12 has lit up. Skip 13 and pull the red grip on the post of bed 14 beside the missing band."],
  "nails":[1,"حرّر باب الأرشيف","Unboard Records","عند نهاية الرواق لوحان. جهّز العتلة من الحقيبة وثبّت E على رأس كل مسمار حتى يسقط اللوح. افتح الباب بيدك.","At the boarded end of the corridor, equip the pry bar with Tab. Hold E on each screw head until its board falls. Open the door yourself."],
@@ -35,17 +47,15 @@ const LEADS={
  "exit":[0,"غادر من باب الخروج","Leave through the exit","عد إلى الاستقبال وافتح الباب الملاصق لهاتف تحويلة ١٤. اعبر نحو نافذة الممر.","Back at reception, use the door beside extension 14. Walk towards the window beyond it."]
 }
 
-# A call can be answered in any order after its scheduled time. The third pair
-# is the physical evidence found, followed by existing Arabic/English dialogue.
-const CALLS=[
- [-1,"اضبط مذياع الأمن","Tune the security radio","يسار شاشات الأمن جهاز ذو هوائي. استعمله حين يومض مصباحه.","Look for the aerial to the left of the monitors. Use the radio with the pulsing indicator.","صوت حارس الليل يأتي من قناتين. في الثانية أسمع نفسي أجيبه.","Two channels carry the night guard’s voice. On the second I can hear myself answer.",[41,11]],
- [-1,"أنصت إلى أنبوب المولّد","Listen to the generator pipe","صمام أحمر على الأنابيب يمين لوحة الكهرباء. أدره لإيقاف الضجيج.","Turn the red valve on the pipes to the right of the fuse board to quiet the line.","توقّف الماء. بقي صوت طفل يطرق ثلاثًا ثم مرّة.","The water stops. A child is still knocking. Three knocks, then one.",[89,90]],
- [0,"أوقف بندول ساعة الزوار","Stop the visitors’ clock","الساعة الخشبية في الزاوية عند طرف صالة الزوار المقابل للكراسي.","Use the tall clock in Visitors, opposite the row of seats.","سبع دقائق بين ساعتي الأمن والعنبر. حتى عقرب الثواني يدور للخلف.","Seven minutes between Security and the ward. Even the second hand runs backwards.",[108]],
- [0,"افتح خطّ القبول","Open the admissions line","في غرفة القبول جهاز اتصال على الجدار خلف الطاولة. اضغط مفتاحه.","Use the wall intercom behind the desk in Admissions.","الموظفة تسأل عن تاريخ ميلاد الزائر. أمّي تذكر تاريخين مختلفين.","The clerk asks for the visitor’s birthday. Mum gives two different dates.",[47,48,49]],
- [1,"شغّل غلاية المناوبة","Switch on the staff kettle","على طاولة الاستراحة قرب ورقة التسليم. أعد تشغيلها حين تضيء اللمبة.","Use the kettle next to the handover in the break room when the indicator lights.","في المعدن انعكاس ممرّضتين. واحدة منهما تهمس باسمي.","Two nurses in the reflection. One whispers my name.",[74,75]],
- [1,"تفقّد كرسي العنبر","Inspect the ward wheelchair","في زاوية العنبر قرب النافذة، بعيدًا عن الأسرّة. المس مسند الكرسي.","In the ward, look in the corner near the window opposite the beds. Touch the armrest.","قطعة قميص عالقة في العجلة. أعرف هذه الخياطة.","A strip of shirt caught in the wheel. I know that stitching.",[40,50]],
- [1,"أضئ مصباح الأرشيف","Switch on the Records lamp","مصباح المكتب بجوار مكان أمر النقل. تفحّص حافته من جهة النافذة.","Use the desk lamp by the transfer order near the window.","يظهر أثر قلم تحت الورقة. «كنت أناديه باسمه الخطأ».","The paper is indented. “I kept calling him by the wrong name.”",[51,64]],
- [2,"افتح ميكروفون المراقبة","Open the viewing microphone","تحت نافذة المراقبة مفتاح معدني قرب طرفها الأيسر.","Find the metal switch under the left end of the observation glass.","لا يصدر الصوت من خلف الزجاج. إنه هنا، على الكرسي بجواري.","It isn’t coming from behind the glass. It’s here, in the seat beside me.",[87,88]],
- [2,"افحص طاولة التشريح الوسطى","Inspect the middle autopsy table","أمام البرادات ثلاث طاولات. اضغط مفتاح الضوء عند حافة الطاولة الوسطى.","Of the three steel tables in front of cold storage, use the light switch on the middle one.","في الضوء أرى أثر كفّ صغيرة على الجانب السفلي للمعدن.","Under the light, a small handprint on the underside of the steel.",[91,92,93]],
- [0,"عد إلى الكرسي المتحرّك الأول","Return to the first wheelchair","ارجع عبر الباب الخشبي من الاستقبال إلى القاعة التي استيقظت فيها. المس الكرسي المتحرّك في الوسط.","Go through the wooden door from Reception into the hall where you woke. Touch the wheelchair in the middle.","توقّفت الطرقات. آخر ما يسجّله الشريط صوت الممرضة وهي تفتح الباب من الخارج.","The knocks stop. The last sound is the nurse opening the door from outside.",[60,94,95]]
+# Physical fixtures and optional memories, triggered once by discovery.
+const FIXTURES=[
+ ["شغّل المذياع","Tune radio"],
+ ["صمام الضغط","Pressure valve"],
+ ["أوقف البندول","Stop pendulum"],
+ ["افتح الاتصال","Open intercom"],
+ ["شغّل الغلاية","Switch on kettle"],
+ ["افحص العجلة","Examine wheel"],
+ ["مصباح الأرشيف","Archive lamp"],
+ ["مفتاح الاتصال","Intercom release"],
+ ["مصباح التشريح","Theatre lamp"]
 ]

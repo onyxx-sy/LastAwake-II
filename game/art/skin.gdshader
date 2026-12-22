@@ -11,10 +11,10 @@ void fragment(){
  vec2 eye=(vec2(abs(p.x-center),p.y)-vec2(115.,435.))/vec2(60.,27.);
  float ed=length(eye);
  float w=smoothstep(.71,1.27,ed);
- vec3 tint=texture(skin,UV).rgb*vec3(.67,.52,.45);
+ vec3 tint=texture(skin,UV).rgb*vec3(.68,.56,.49);
  vec3 c=texture(portrait,uv).rgb;
  float k=smoothstep(.0,.97,COLOR.r)*w;
- ALBEDO=mix(tint,c*.73,k);
+ ALBEDO=mix(tint,c*vec3(.72,.76,.78),k);
  ROUGHNESS=.62+clamp(.17*(1.-c.g),0.,.17);
  SPECULAR=.29;
  if(wounded && k>.01){
@@ -28,6 +28,6 @@ void fragment(){
   ALBEDO=mix(ALBEDO*vec3(.76,.71,.67),vec3(.145,.006,.003)*(.19+fleck*.83),area);
   ROUGHNESS=mix(ROUGHNESS,.21,area);
  }
- RIM=.095;
+ RIM=.046;
  RIM_TINT=.54;
 }

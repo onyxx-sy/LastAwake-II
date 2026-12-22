@@ -214,7 +214,7 @@ func box(p,pos,size,mat,collision=false):
  return b
 
 func model(n,pos,angle=0.0,s=1.0,parent=self):
- var path="res://art/"+n+"/"+n+".gltf" if n not in ["mother","samir","sleep","doctor"] else "res://art/"+n+".gltf"
+ var path="res://art/"+n+"/"+n+".gltf" if n not in ["mother","samir","sleep","doctor","strike"] else "res://art/"+n+".gltf"
  if parent==self and n in ["dining_chair_02","painted_wooden_chair_01","wheelchair_01","old_bed_frame","Rockingchair_01","drawer_cabinet"] and pos.y<.3:
   var dimension=2.1 if n=="old_bed_frame" else 1.24
   if n!="wheelchair_01":contact(V(pos.x,0,pos.z),dimension*s,dimension*s)
@@ -310,6 +310,17 @@ func actor(who,pos,angle,scale_factor=1.0):
   var ocular=ShaderMaterial.new()
   ocular.shader=load("res://art/eyes.gdshader")
   head.set_surface_override_material(6,ocular)
+  var textile=head.get_active_material(1).duplicate()
+  var fabric="res://art/"+("mother" if who=="mother" else "samir")+"suit"
+  textile.normal_enabled=true
+  textile.normal_texture=load(fabric+"normal.jpg")
+  textile.normal_scale=.57
+  textile.ao_enabled=true
+  textile.ao_texture=load(fabric+"ao.jpg")
+  textile.ao_light_affect=.55
+  textile.roughness=.86
+  textile.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+  head.set_surface_override_material(1,textile)
  pose(obj,"Rest",0)
  return obj
 
@@ -579,19 +590,32 @@ func step(at=null):
    material_pitch=.92
  audio("step"+str(i),gain,false,material_pitch*rng.randf_range(.94,1.036),at)
 
+func save_path(slot):
+ return "user://"+("II24-" if slot=="config" else "II11-")+slot+".json"
+
 func readfile(slot):
- var path="user://"+("II24-" if slot=="config" else "II11-")+slot+".json"
- if FileAccess.file_exists(path):
-  var d=JSON.parse_string(FileAccess.get_file_as_string(path))
-  if d is Dictionary:return d
+ for path in [save_path(slot),save_path(slot)+".bak"]:
+  if not FileAccess.file_exists(path):continue
+  var json=JSON.new()
+  if json.parse(FileAccess.get_file_as_string(path))==OK and json.data is Dictionary:return json.data
  return {}
 
 func writefile(slot,d):
  if replay_test:return
- var f=FileAccess.open("user://"+("II24-" if slot=="config" else "II11-")+slot+".json",FileAccess.WRITE)
- if f:
-  f.store_string(JSON.stringify(d))
-  f.close()
+ var path=save_path(slot)
+ var tmp=path+".writing"
+ var f=FileAccess.open(tmp,FileAccess.WRITE)
+ if not f:return
+ f.store_string(JSON.stringify(d))
+ f.flush()
+ var ok=f.get_error()==OK
+ f.close()
+ if not ok:return
+ if FileAccess.file_exists(path):
+  var old=JSON.new()
+  if old.parse(FileAccess.get_file_as_string(path))==OK and old.data is Dictionary:
+   if DirAccess.rename_absolute(path,path+".bak")!=OK:return
+ if DirAccess.rename_absolute(tmp,path)!=OK:push_warning("Could not commit "+slot)
 
 func apply_settings(window=false):
  if window and not replay_test:
@@ -682,6 +706,7 @@ func build_ui():
  uniform sampler2D scene : hint_screen_texture, filter_linear_mipmap, repeat_disable;
  uniform float defocus=0.;
  uniform float grain=1.;
+ uniform float vision=0.;
  uniform float fear=0.;
  uniform float interior=0.;
  uniform float lens=1.;
@@ -710,6 +735,12 @@ func build_ui():
  vec3 highs=mix(vec3(1.05,1.01,.92),vec3(1.05,1.01,.93),interior);
  c*=mix(shadows,highs,smoothstep(.01,.5,l));
  c=(c*.92+vec3(l)*.08)*(1.-edge*.72)+vec3(.005,.009,.011);
+ if(vision>0.001) {
+  vec2 shift=vec2(d.x*.019,0.)*vision;
+  c=mix(c,texture(scene,SCREEN_UV+shift).rgb*.72,vision*.29);
+  c.b=mix(c.b,texture(scene,SCREEN_UV-shift).b,vision*.66);
+  c=mix(c,vec3(l)*vec3(.81,1.,.96),vision*.49);
+ }
  c+=vec3(.24,.006,.003)*fear*edge;
  c+=(.004+grain*.021)*(n-.5);
  COLOR=vec4(c,1.);
@@ -725,7 +756,7 @@ func build_ui():
  dot=textlabel(ui,"•",625,337,30,46,16)
  objective=textlabel(ui,"",40,24,1200,48,17,Color("d4d1c5"),2)
  notice=textlabel(ui,"",40,112,1200,55,21,GOLD)
- subtitles=textlabel(ui,"",20,591,1240,56,24)
+ subtitles=textlabel(ui,"",20,557,1240,56,24)
  subtitles.add_theme_constant_override("outline_size",6)
  prompt.add_theme_constant_override("outline_size",5)
  add(ui,menu)
@@ -1018,7 +1049,7 @@ func _notification(what):
  if what==NOTIFICATION_APPLICATION_FOCUS_OUT and state=="play" and not replay_test:pause_menu()
 
 func _physics_process(dt):
- if state!="play" or closeup or pry_id!="" or loader.active:return
+ if state!="play" or closeup or kick_age>=0 or pry_id!="" or loader.active:return
  var move=Vector3.ZERO
  if Input.is_physical_key_pressed(KEY_W):move.z-=1
  if Input.is_physical_key_pressed(KEY_S):move.z+=1
@@ -1033,6 +1064,7 @@ func _physics_process(dt):
  player.velocity=move.normalized().rotated(Vector3.UP,facing)*(4.15 if sprint else 1.28 if crouch_want else 2.45)
  player.velocity.y=-.23 if player.is_on_floor() else maxf(-16.,fall_speed-9.81*dt)
  player.move_and_slide()
+ if story.has("sealed") and absf(player.position.y)<1. and absf(player.position.x)<1.48:player.position.z=minf(-9.51,player.position.z)
  if stage==0 and not owns_light():player.position.z=maxf(-5.3,player.position.z)
  walking=player.get_real_velocity().length()>.35
  if walking:
@@ -1244,9 +1276,14 @@ func expression(who,s,talking,look,turn):
  bend(rig,"head",V(look+.018*sin(s*1.72)+weight*.04,turn,.026*sin(s*1.28)))
  bend(rig,"chest",V(.013*sin(s*2.26),turn*.23,.013*cos(s*1.15)))
  if who==mom:
-  bend(rig,"r-elbow",V(-.115-.025*sin(s*1.41),0,0))
+  var gesture=smoothstep(2.69,3.8,s)*(1.-smoothstep(4.14,5.26,s))
+  bend(rig,"r-shoulder",V(-.045-.26*gesture,.03,.044+.07*gesture))
+  bend(rig,"l-shoulder",V(.047,-.075,-.067))
+  bend(rig,"r-elbow",V(-.161-.025*sin(s*1.41)-.49*gesture,-.17*gesture,.062))
+  bend(rig,"r-hand",V(.15*gesture,.078*gesture,.24*gesture))
   bend(rig,"l-elbow",V(-.092,0,0))
  else:
+  bend(rig,"r-shoulder",V(-.05,.05,.077))
   var gest=smoothstep(.7,1.6,s)*(1-smoothstep(3.7,5.15,s))
   bend(rig,"l-elbow",V(-.33*gest,0,0))
 
@@ -1277,6 +1314,9 @@ func reach_knob_at(clock_t):
   rig.set_bone_global_pose(pair[0],transform_now)
 
 func play(dt):
+ if kick_age>=0:
+  strike_tick(dt)
+  return
  reveal=move_toward(reveal,1.0,dt*.19) if stage>0 else 0
  var amount=opt.sway*.01
  var bob=(sin(gait*2)*.034 if walking else 0.0)+sin(time*1.83)*.011
@@ -1318,8 +1358,9 @@ func _process(dt):
  rainfall.volume_db=linear_to_db(opt.amb*.01)+(-17 if in_house else -80)
 
  var fps=state in ["play","door","hint"]
+ city_tick(dt,not title and not in_house and cam.position.z< -8.97)
  var active_mask=1 if in_house else 0
- if not in_house:active_mask=2 if title else (130|512|(256 if cam.position.z< -8.97 else 0))
+ if not in_house:active_mask=2 if title else (130|512|(256 if city_on else 0))
  cam.cull_mask=active_mask | (1024 if state=="play" else 0)
  spot.light_cull_mask=active_mask
  fill.light_cull_mask=active_mask
@@ -1341,20 +1382,26 @@ func _process(dt):
   b.light_energy=reveal*(1.12 if i<3 else 2.35)
   if i<3:b.light_color=COLD if on else WARM
   if i==4 and fmod(time,9.2)>8.62:b.light_energy*=.25+.75*abs(sin(time*35))
- spot.visible=fps and flashlight and owns_light()
+ uv_beam.visible=fps and held_id()=="uv"
+ spot.visible=fps and flashlight and owns_light() and not uv_beam.visible
  spot.light_energy=1.92 if not closeup else .24
 
  fill.visible=fps
  hand_tick(dt)
- if closeup or pry_id!="":hand.visible=false
+ if closeup or pry_id!="" or kick_age>=0:hand.visible=false
+ palm_fill.omni_range=1.99 if kick_age>=0 else .93
+ if kick_age>=0:
+  palm_fill.visible=true
+  palm_fill.light_energy=.24
+ post.material.set_shader_parameter("vision",hallucination if opt.shake and state=="play" else 0.)
  post.material.set_shader_parameter("fear",minf(.86,scare+flash_fx) if opt.shake else 0.0)
  for r in letter:r.visible=active and state!="play"
  notice.visible=state=="play" and hint_time>0 and not closeup
  prompt.visible=state=="play" and pry_id==""
  if closeup:prompt.text=t("E    إعادة الورقة","E    Put away");prompt.position=Vector2(12.,get_viewport().get_visible_rect().size.y*.52);prompt.size.x=251
  else:prompt.position=(get_viewport().get_visible_rect().size-Vector2(1280,720))*.5+Vector2(240,515 if focus.begins_with("tv") else 406);prompt.size.x=800
- dot.visible=state=="play" and not closeup and pry_id==""
- objective.visible=state in ["play","intro"]
+ dot.visible=state=="play" and not closeup and pry_id=="" and kick_age<0
+ objective.visible=state in ["play","intro"] and not closeup and kick_age<0
  objective.text=t("تخطّي     Space","Skip     Space") if state=="intro" else task()
  subtitles.visible=active
  air.volume_db=linear_to_db(opt.fx*.01)+(-29+scare*12+(4-stamina)*1.75 if fps else -75)
@@ -1601,57 +1648,229 @@ func cart(obj,i):
   cylinder(obj,loc+Vector3.UP*(h+.018),.038,.036,maroon)
  model("binder_notebook",V(.247,1.043,.125),.43,.816,obj)
 
+var glazing=[]
+var panorama
+var city_time=0.
+var city_on=false
+var vehicles=[]
+var lights_out=[]
+
+func make_exit():
+ # Airlock facing the road. Only the player can operate the panic bar.
+ for s in [-1,1]:
+  var x=s*2.186
+  box(self,V(x,1.74,-32.93),V(1.63,3.54,.18),steel3,true)
+  box(self,V(s*1.319,1.5,-32.87),V(.11,3.01,.196),brushed)
+  var panel3=mobile(add(self,Node3D.new(),V(s*.631,1.41,-32.9)))
+  city_exit.append(panel3)
+  for side in [-1,1]:
+   box(panel3,V(side*.602,0,0),V(.05,2.77,.079),brushed)
+   box(panel3,V(0,side*1.329,0),V(1.23,.115,.09),steel3)
+  box(panel3,V(0,-.327,.105),V(1.18,.107,.116),brass3)
+  box(panel3,V(0,-1.167,.04),V(1.204,.246,.086),brushed)
+  var glass=add(panel3,MeshInstance3D.new())
+  glass.mesh=QuadMesh.new()
+  glass.mesh.size=Vector2(1.204,2.68)
+  glass.material_override=pane
+  glass.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ box(self,V(0,3.23,-32.91),V(2.84,.858,.211),steel3,true)
+ plaque(V(0,3.046,-32.773),0,"رصيف الإسعاف","Ambulance bay",1.77)
+ solid(self,V(2.8,2.92,.133),V(0,1.468,-32.91))
+ register("release",self,V(0,1.121,-32.745),"ادفع شريط الخروج","Push exit bar",2.63)
+ for j in 3:
+  var p=V(2.35,0,-27.51-j*1.18)
+  model("modern_arm_chair_01",p,-PI/2)
+  solid(self,V(.89,.88,1.),p+Vector3.UP*.44)
+ model("wheelchair_01",V(-1.75,0,-31.25),.67)
+ solid(self,V(1.,.92,1.04),V(-1.75,.46,-31.25))
+ model("vintage_suitcase",V(-1.37,.018,-30.36),.37)
+ farewell=mobile(add(self,Node3D.new(),V(-1.91,0,-28.3)))
+ var figure=actor("mother",Vector3.ZERO,0)
+ figure.reparent(farewell)
+ figure.position=Vector3.ZERO
+ farewell.rotation.y=1.27
+ farewell.visible=false
+ glazing.append([V(0,1.45,-32.75),V(2.34,0,0)])
+ for j in 2:
+  tube(self,V(-2.87,.036,-30.+j*.18),V(-2.87,3.42,-30.+j*.18),.044,brass3)
+ box(self,V(0,.01,-31.23),V(2.63,.02,1.06),dark3)
+
 func night_site():
  exterior=add(self,Node3D.new())
- var shade=ShaderMaterial.new()
- shade.shader=load("res://art/block.gdshader")
- var night=material("",Color("20364e"),1,.44)
- var warm=material("",Color("ffb678"),1,2.1)
- var ice=material("",Color("8daec5"),1,.57)
- var aviation=material("",Color("fe332b"),1,1.44)
- var empty=material("",Color("142127"),1,.18)
- var road=material("concrete_floor_damaged_01",Color("3d5664"),6,.038)
+ panorama=add(exterior,MeshInstance3D.new())
+ panorama.mesh=SphereMesh.new()
+ panorama.mesh.radius=93.
+ panorama.mesh.height=186.
+ panorama.mesh.radial_segments=40
+ panorama.mesh.rings=18
+ panorama.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ panorama.material_override=ShaderMaterial.new()
+ panorama.material_override.shader=preload("res://art/skyline.gdshader")
+ panorama.material_override.set_shader_parameter("city",preload("res://art/city.jpg"))
+ var asphalt=material("concrete_floor_damaged_01",Color("273b49"),4,.28)
+ var pavement=material("dirty_tiles",Color("46596a"),4,.23)
+ var metal=material("",Color("2d3e48"),1,.24)
+ var stripe=material("",Color("aca785"),1,.47)
+ var warm=material("",Color("efc388"),1,1.42)
+ var cool=material("",Color("90c1dc"),1,1.17)
+ var red=material("",Color("fb3732"),1,1.92)
+ var signal_color=material("",Color("5eb19f"),1,1.37)
+ var unlit=material("",Color("0c1e2c"),1,.63)
+ var surface=ShaderMaterial.new()
+ surface.shader=preload("res://art/block.gdshader")
  var gen=RandomNumberGenerator.new()
- gen.seed=1299
- for j in 4:
-  var dir=Vector3.RIGHT.rotated(Vector3.UP,j*PI/2)
-  var axis=dir.cross(Vector3.UP)
-  var dist=[88,90,93,87][j]
-  var skyline=V(0,0,-28)+dir*dist
-  box(exterior,skyline+V(0,18,0),edge_size(dir,192,60,2),night)
-  for b in 12:
-   var p=skyline+axis*(b*13-72)-dir*gen.randf_range(8,21)
-   var h=gen.randf_range(12,33)
-   var w=gen.randf_range(7.81,13.)
-   box(exterior,p+V(0,h*.5-7,0),edge_size(dir,w,h,7),shade)
-   box(exterior,p+V(0,h-7,0),edge_size(dir,w+.47,.56,7.63),empty)
-   if b%2==0:
-    var tank=p+V(0,h-5.22,0)
-    cylinder(exterior,tank,1.15,3.54,empty)
-    cylinder(exterior,tank+V(0,1.82,0),1.25,.25,steel3)
-    tube(exterior,tank+axis*2,tank+axis*2+V(0,5,0),.071,empty)
-    cylinder(exterior,tank+axis*2+V(0,5,0),.145,.24,aviation)
- box(exterior,V(0,-6.81,-18),V(190,.42,157),road)
+ gen.seed=708
+ # The near kerbs stop outside the lab and stair foundations.
+ box(exterior,V(0,-5.35,-11),V(194,.28,157),asphalt)
  for s in [-1,1]:
+  box(exterior,V(s*32.,-.448,-17),V(26,.29,95),asphalt)
+  box(exterior,V(s*21.,-.296,-17),V(3.96,.28,89),pavement)
+  for i in 18:
+   box(exterior,V(s*27.,-.293,-58.+i*5.45),V(.11,.009,2.81),stripe)
   for j in 7:
-   var p=V(s*(63 if s<0 else 56),-6.49,-57+j*9)
-   pole(p,s,warm)
-   box(exterior,p+V(-s*2,.021,1),V(.2,.064,3),ice)
-   box(exterior,p+V(s*3,.02,3),V(2.34,1.41,4.52),empty)
-   box(exterior,p+V(s*3,1.02,3),V(2.21,.81,2.89),night)
-   for a in [-1,1]:box(exterior,p+V(s*3+.73*a,.467,5.29),V(.355,.18,.033),aviation)
- for x in [-36,-19,22,44]:
-  for z in [1,-61]:
-   pole(V(x,-6.56,z),1 if z==1 else -1,warm)
- for i in 2:
-  var p=V(-27,-6.51,-18-i*28)
-  box(exterior,p+V(0,3.4,0),V(5.1,6.8,9.1),shade)
-  box(exterior,p+V(0,6.89,0),V(5.63,.37,9.6),empty)
-  cylinder(exterior,p+V(.74,9.14,0),1.23,4.51,empty)
-  cylinder(exterior,p+V(.74,11.44,0),1.31,.21,aviation)
-  pole(p+V(-1.5,0,6),-1,warm)
- for n in exterior.get_children():
-  if n is MeshInstance3D:n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+   var z=-53+13*j
+   pole(V(s*22.,-.16,z),-s,warm if j%3 else cool)
+   var arched=V(s*21.81,5.75,z)
+   tube(exterior,arched,arched+V(-1.29*s,-.94,0),.026,metal)
+   for i in 2:
+    var p=V(s*20.78,.061,z+i*2.41)
+    box(exterior,p,V(.772,.441,1.93),metal)
+    for branch in 10:
+     var offset=V(gen.randf_range(-.32,.32),gen.randf_range(.1,.45),gen.randf_range(-.8,.8))
+     var planter=box(exterior,p+offset,V(.43,.45,.46),material("",Color("254637"),1,.24))
+     planter.rotation=offset*2.5
+  for i in 7:
+   var p=V(s*24.4,-.23,-37.+i*7.65)
+   parked_car(p,s*PI/2,[metal,unlit,pavement][i%3],unlit,metal,red,cool,false)
+  for n in 6:
+   var base=V(s*(37.91+gen.randf_range(0,2.1)),0,-52+n*14.23)
+   var topgen=gen.randi_range(2,7)
+   var high=topgen*3.1
+   box(exterior,base+V(0,high*.5-.4,0),V(9.,high+.8,12.41),surface)
+   for floor_no in topgen:
+    var anchor=base+V(-s*4.55,floor_no*3.1,0)
+    box(exterior,anchor,V(.54,.154,12.57),metal)
+    if floor_no==0:
+     box(exterior,anchor+V(-s*.27,2.56,0),V(.18,.36,9.24),[warm,signal_color,red,cool][n%4])
+    for unit in 5:
+     var loc=anchor+V(-s*.068,1.37,(unit-2)*2.34)
+     box(exterior,loc,V(.125,1.68,1.48),[warm,cool][unit%2] if gen.randf()<.31 else unlit)
+     for edge in [-1,1]:box(exterior,loc+V(-s*.09,edge*.811,0),V(.243,.073,1.52),metal)
+     box(exterior,loc+V(-s*.103,0,0),V(.06,1.68,.068),metal)
+     if n%2==0 and unit%2:
+      box(exterior,loc+V(-s*.544,-.86,0),V(1.226,.115,1.96),metal)
+      for step in 7:box(exterior,loc+V(-s*1.14,-.38,(step-3)*.286),V(.047,.86,.036),metal)
+      box(exterior,loc+V(-s*1.14,.051,0),V(.069,.066,1.94),metal)
+   box(exterior,base+V(0,high+.1,0),V(9.43,.25,12.76),metal)
+   box(exterior,base+V(.74,high+1.18,.41),V(2.09,2.17,4.32),pavement)
+   tube(exterior,base+Vector3.UP*high,base+Vector3.UP*(high+5.),.047,brushed)
+   cylinder(exterior,base+Vector3.UP*(high+5.),.104,.218,red)
+ for z in [-49,30]:
+  box(exterior,V(0,-.45,z),V(42,.27,20),asphalt)
+  for j in range(-4,5):box(exterior,V(j*4.66,-.304,z),V(2.7,.01,.135),stripe)
+  for x in [-18,-11,-5,6,14]:pole(V(x,-.3,z+5.88),1,warm)
+  for x in [-12,9]:
+   var p=V(x,-.27,z-2.95)
+   parked_car(p,0.,pavement,unlit,metal,red,cool,false)
+  for i in 9:box(exterior,V(-3.2+i*.791,-.309,z+.99),V(.44,.008,7.88),stripe)
+ for j in 4:
+  var car=mobile(add(exterior,Node3D.new()))
+  vehicles.append(car)
+  parked_car(Vector3.ZERO,0.,[metal,pavement][j%2],unlit,metal,red,warm,false,car)
+ # Ambulance arrival lane, emergency canopy, painted crossing and taxi shelter.
+ box(exterior,V(0,-.149,-36.3),V(12.,.282,6.6),pavement)
+ box(exterior,V(0,3.281,-36.12),V(10.21,.29,6.33),metal)
+ for s in [-1,1]:
+  cylinder(exterior,V(s*3.,1.61,-38.85),.13,3.23,metal)
+  box(exterior,V(1.7*s,3.117,-35.64),V(.142,.047,4.57),cool)
+  box(exterior,V(1.98*s,.005,-36.52),V(.09,.01,6.2),stripe)
+ for k in 6:
+  var p=V(-3.24+k*1.29,.43,-39.02)
+  cylinder(exterior,p,.059,.88,metal)
+  cylinder(exterior,p+V(0,.271,0),.069,.127,warm)
+ parked_car(V(-1.6,-.283,-41.37),.02,pavement,unlit,metal,red,cool,true)
+ for i in 6:
+  var p=V(-17.+6.75*i,-.37,-57.)
+  box(exterior,p+V(0,3.2,0),V(6.32,6.41,4.22),surface)
+  box(exterior,p+V(0,2.79,2.22),V(5.81,.247,.14),[cool,warm,metal][i%3])
+  for j in [-1,1]:box(exterior,p+V(j*1.2,1.26,2.16),V(2.22,1.97,.14),unlit)
+ merge_district()
+
+func parked_car(p,yaw,body,glass,rubber,red,white,van=false,parent=null):
+ var root=add(parent if parent else exterior,Node3D.new(),p)
+ root.rotation.y=yaw
+ box(root,V(0,.591,0),V(4.38,.724,1.79),body)
+ box(root,V(-.213,1.071,0),V(2.76,.66,1.697),glass)
+ box(root,V(-.251,1.427,0),V(2.633,.071,1.714),body)
+ for s in [-1,1]:
+  box(root,V(-.27,1.06,s*.854),V(.131,.73,.067),rubber)
+  for end in [-1,1]:
+   var hub=V(end*1.397,.351,s*.858)
+   cylinder(root,hub,.34,.22,rubber,V(PI/2,0,0))
+   cylinder(root,hub+V(0,0,s*.119),.191,.046,brushed,V(PI/2,0,0))
+   box(root,V(2.203*end,.709,s*.625),V(.048,.172,.39),white if end>0 else red)
+  if van:
+   var back=V(-.833,1.574,.937*s)
+   box(root,V(-.864,1.435,0),V(2.84,1.658,1.824),body)
+   box(root,back+V(0,-.571,0),V(2.85,.161,.027),red)
+   for size in [V(.66,.203,.023),V(.208,.661,.023)]:box(root,back,size,red)
+   box(root,V(.29,2.34,.521*s),V(.34,.155,.48),red)
+
+func merge_district():
+ # Batch by material and city block. Moving cars keep their own transforms.
+ var bins={}
+ for n in exterior.find_children("*","MeshInstance3D",true,false):
+  n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  if n==panorama:continue
+  var p=n.global_position
+  var key=[Vector2i(floori(p.x/28),floori(p.z/28)),n.material_override]
+  var mover=false
+  for car in vehicles:
+   if car.is_ancestor_of(n):mover=true;break
+  if mover:continue
+  if not bins.has(key):bins[key]=[]
+  bins[key].append(n)
+ for key in bins:
+  if bins[key].size()<2:continue
+  var surf=SurfaceTool.new()
+  for part in bins[key]:
+   surf.append_from(part.mesh,0,part.global_transform)
+   part.free()
+  var batch=add(exterior,MeshInstance3D.new())
+  batch.mesh=surf.commit()
+  batch.material_override=key[1]
+  batch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+func city_tick(dt,allowed):
+ # The backdrop follows the camera. Near buildings have parallax. Keep the
+ # sky out of the interior camera pass whenever all window portals are behind it.
+ city_on=false
+ if allowed:
+  var planes=cam.get_frustum()
+  for pane in glazing:
+   var delta=pane[0]-cam.position
+   if delta.length_squared()>1024. or absf(delta.y)>6.3:continue
+   var in_view=true
+   for plane in planes:
+    var projected=absf(plane.normal.dot(pane[1]))+absf(plane.normal.y)*1.1+.19
+    if plane.distance_to(pane[0])>projected:
+     in_view=false
+     break
+   if in_view:
+    city_on=true
+    break
+  if cam.position.z< -31.4 and absf(cam.position.x)<3. and state=="ending":city_on=true
+ if not city_on and not streaming:
+  exterior.visible=false
+  return
+ exterior.visible=true
+ panorama.position=cam.position
+ city_time+=dt
+ for i in vehicles.size():
+  var p=fmod(city_time*(6.4+.42*i)+i*17.65,79.)-44.
+  var car=vehicles[i]
+  car.rotation.y=[0.,PI,PI/2,-PI/2][i]
+  car.position=[V(p,-.263,-46.8),V(-p,-.263,-51.3),V(29.,-.263,p-13),V(-28.,-.263,-p-13)][i]
 
 func pole(p,side,warm):
  var start=p+V(0,6.01,0)
@@ -1660,7 +1879,7 @@ func pole(p,side,warm):
  tube(exterior,start,end,.047,steel3)
  box(exterior,end,V(.716,.22,.38),steel3)
  box(exterior,end-V(0,.134,0),V(.589,.07,.29),warm)
- light(end-V(0,.48,0),WARM,2.89,8.48)
+ light(end-V(0,.48,0),WARM,2.89,8.48).set_meta("street",true)
 
 func conceal_orderly(obj):
  var mesh=obj.find_children("*","MeshInstance3D",true,false)[0]
@@ -1937,7 +2156,7 @@ func cctv_tick(dt):
  cctv_next=(cctv_next+1)%3
 
 func night_clock(offset=0):
- var sec=3*3600+10*60+int(story.get("seconds",0))+offset
+ var sec=3*3600+17*60+offset
  return "%02d:%02d:%02d"%[int(sec/3600),int(sec/60)%60,sec%60]
 
 func make_meter():
@@ -2047,7 +2266,7 @@ func visibility_update(dt):
  for light3 in local_lights:
   var d=light3.global_position.distance_to(center)
   var on=d<minf(dist,26.) and (abs(light3.global_position.y-center.y)<4.0 or light3.global_position.x>7) and (light3.position.z>25)==(center.z>25)
-  light3.visible=on or (streaming and light3 in cctv_lights)
+  light3.visible=(on and (not light3.has_meta("street") or city_on)) or (streaming and light3 in cctv_lights)
   if on and budget and light3 in lights and d<16:ranked.append([d,light3])
  ranked.sort_custom(func(a,b):return a[0]<b[0])
  var selected=[]
@@ -2162,7 +2381,10 @@ func door(id,p,yaw,ar,en):
  for side in [-1,1]:
   box(root,V(.787*side,1.31,0),V(.096,2.62,.31),steel3)
   box(leaf,V(1.307,1.084,side*.084),V(.132,.34,.028),brushed)
-  lever(leaf,1.307,side,brushed)
+  if id=="observe":
+   cylinder(leaf,V(1.307,1.12,.126*side),.042,.059,steel3,V(PI/2,0,0))
+   box(leaf,V(1.307,1.12,.167*side),V(.034,.031,.048),brass3).rotation.z=.34
+  else:lever(leaf,1.307,side,brushed)
   box(leaf,V(.73,.204,.063*side),V(1.36,.338,.022),brushed)
   box(leaf,V(.73,1.826,.063*side),V(.507,.75,.03),brushed)
   box(leaf,V(.73,1.826,.081*side),V(.451,.69,.012),ink)
@@ -2213,6 +2435,11 @@ func partition(y,axis,a,b,c,hole=null,side=false,window=false):
  glass.mesh.size=Vector2(4.35,1.95)
  glass.rotation.y=PI/2 if side else 0
  glass.material_override=pane
+ if not (y==8 and axis==-21):glazing.append([glass.position,dir*2.18])
+ if y==0 and side and axis==14:
+  var fracture=ShaderMaterial.new()
+  fracture.shader=preload("res://art/crack.gdshader")
+  glass.material_override=fracture
  glass.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  for side_x in [-1,1]:
   for i in 6:
@@ -2326,7 +2553,6 @@ func build_hospital():
  door("exit",V(0,0,-25),0,"خروج","Exit")
  slab(-3,3,-33,-25,0,tile)
  for x in [-3,3]:partition(0,x,-33,-25,plaster,null,true)
- partition(0,-33,-3,3,plaster,0,false,true)
  lamp_at(V(0,0,-29),true)
  lamp_at(V(-9,0,-15),true)
  lamp_at(V(-2,0,-13),true)
@@ -2345,7 +2571,8 @@ func build_hospital():
  partition(-4,-21,-6,6,tile,0)
  door("plant",V(0,-4,-21),0,"الكهرباء","Power")
  slab(-6,6,-31,-21,-4,tile)
- for x in [-6,6]:partition(-4,x,-31,-21,tile,null,true)
+ partition(-4,-6,-31,-21,tile,-27,true)
+ partition(-4,6,-31,-21,tile,null,true)
  partition(-4,-31,-6,6,tile)
  partition(-4,-2.62,-30,-24,tile,null,true)
  partition(-4,-24,-6,-4.73,tile)
@@ -2387,32 +2614,35 @@ func build_hospital():
  partition(8,-3,-21,-13,rail,-17,true)
  door("observe",V(-3,8,-17),PI/2,"المراقبة","Viewing")
  slab(-11,-3,-21,-13,8,tile)
- partition(8,-11,-21,-13,plaster,null,true)
+ partition(8,-11,-21,-13,plaster,-16.29,true)
  partition(8,-13,-11,-3,plaster)
  partition(8,-21,-14,-3,bone,-7,false,true)
  partition(8,-21,-3,10,bone,1)
  door("mortuary",V(1,8,-21),0,"المشرحة","Mortuary")
  slab(-14,10,-38,-21,8,material("dirty_tiles",Color("98a5a1"),2.66))
  partition(8,-14,-38,-21,bone,-28,true,true)
- partition(8,10,-38,-21,bone,-32,true,true)
+ partition(8,10,-38,-30,bone,null,true)
+ partition(8,10,-30,-21,bone,-25.57,true)
  partition(8,-38,-14,10,bone)
  for v in [V(-7,8,-17),V(1,8,-17),V(-8,8,-34),V(-2,8,-35),V(6,8,-33),V(-8,8,-26),V(0,8,-26),V(6,8,-25)]:lamp_at(v,false,3.54)
  equip_building()
  building_detail()
  case_props()
+ new_rooms()
  night_site()
- courtyard()
  group_solids(total,get_child_count())
  for j in range(total,get_child_count()):
   var n=get_child(j)
   if n is VisualInstance3D:n.layers=128
-  if n is Node3D and n.scene_file_path!="" and n not in [runner,doctor,double_actor,hall_ghost]:world_items.append(n)
+  if n is Node3D and n.scene_file_path!="" and n not in [runner,doctor,double_actor,hall_ghost,strike]:world_items.append(n)
   for mesh in n.find_children("*","VisualInstance3D",true,false):mesh.layers=128
  for n in exterior.find_children("*","VisualInstance3D",true,false):n.layers=256
  for tv in monitors:tv.screen.layers=512
+ for n in strike.find_children("*","MeshInstance3D",true,false):n.layers=1024
  for l in local_lights:
   l.layers=255
-  l.light_cull_mask=1 if l.position.z>25 else 254
+  l.light_cull_mask=256 if l.has_meta("street") else (1 if l.position.z>25 else 254)
+  if l.has_meta("street"):l.layers=256
   l.shadow_bias=.094
   l.shadow_reverse_cull_face=true
   l.shadow_normal_bias=1.33
@@ -2423,33 +2653,6 @@ func build_hospital():
  make_belt()
  score=audio("overture",-65,true)
  saved_mark=textlabel(hud,"",40,572,450,44,15,COLD,0)
-
-func courtyard():
- var facade=material("worn_plaster_wall",Color("516071"),3,.16)
- var glass=material("",Color("152330"),1,.24)
- var glow=material("",Color("fbca84"),1,1.21)
- var gen=RandomNumberGenerator.new()
- gen.seed=1761
- for x in [-34,32]:
-  var dir=signf(-x)
-  for n in 3:
-   var z=-42+n*15
-   var levels=4+gen.randi_range(0,4)
-   box(exterior,V(x,1.62*levels-1,z),V(8,3.24*levels+2,13),facade)
-   for i in levels:
-    var base=V(x+dir*4.04,3.24*i,z)
-    box(exterior,base,V(.64,.196,13.41),steel3)
-    for j in range(-2,3):
-     var p=base+V(.086*dir,1.61,j*2.48)
-     box(exterior,p,V(.14,1.65,1.68),glow if gen.randf()<.17 else glass)
-     box(exterior,p+V(.08*dir,0,0),V(.13,1.72,.083),steel3)
-     box(exterior,p+V(0,-.84,0),V(.5,.086,1.89),brushed)
-   box(exterior,V(x,levels*3.24+.56,z),V(3,1.12,3.58),steel3)
-   tube(exterior,V(x,levels*3.24,z),V(x,levels*3.24+4,z),.053,steel3)
-  for z in [-37,-23,-10]:pole(V(x*.58,-1.25,z),dir,glow)
- # Leave the whole hospital footprint clear, including the basement ramps.
- for x in [-28,28]:box(exterior,V(x,-1.46,-24),V(24,.23,76),tile)
- for z in [-51,26]:box(exterior,V(0,-1.46,z),V(32,.23,20),tile)
 
 func counter_top(p,w=3.0):
  box(self,p+V(0,.468,0),V(w-.2,.936,.76),desk_wood,true)
@@ -2485,7 +2688,26 @@ func page_text(root,id):
  for k in 13:box(root,V(-.091+k*.004,-.122,.003),V(.00086+k%3*.00062,.017,.0007),ink)
 
 func item_shape(p,id):
- if id=="reel":make_reel(p)
+ if id=="handle":
+  ring(p,Vector3.ZERO,.097,.012,maroon).rotation.x=0.
+  for i in 4:tube(p,Vector3.ZERO,V(.092*cos(i*PI/2),0,.092*sin(i*PI/2)),.009,brass3)
+  cylinder(p,Vector3.ZERO,.027,.059,brass3)
+  box(p,V(0,.031,0),V(.022,.002,.022),ink)
+ elif id=="uv":
+  cylinder(p,Vector3.ZERO,.032,.257,ink,V(0,0,PI/2))
+  for j in 3:cylinder(p,V(-.086+.025*j,0,0),.035,.012,brushed,V(0,0,PI/2))
+  cylinder(p,V(-.135,0,0),.038,.052,material("",Color("7946ec"),1,1.32),V(0,0,PI/2))
+ elif id=="slide":
+  box(p,Vector3.ZERO,V(.192,.008,.149),ink)
+  for j in [-1,1]:
+   box(p,V(j*.046,.005,0),V(.073,.004,.119),material("",Color("718993"),1,.32))
+   for k in 6:box(p,V(j*.046,.008,k*.014-.034),V(.059-.004*k,.002,.005),ivory3)
+ elif id=="seal":
+  box(p,Vector3.ZERO,V(.128,.049,.074),desk_wood)
+  box(p,V(0,-.026,0),V(.124,.012,.072),maroon)
+  cylinder(p,V(0,.061,0),.026,.091,brass3)
+  cylinder(p,V(0,.11,0),.037,.034,maroon)
+ elif id=="reel":make_reel(p)
  elif records.has(id):
   page_text(p,id)
  elif id=="crowbar":
@@ -2593,7 +2815,7 @@ func equip_building():
  cylinder(bell,V(0,.147,0),.031,.047,brushed)
  register("bell",bell,V(0,.1,0),"اضغط جرس الاستقبال","Ring the reception bell")
  light(V(-2.51,1.73,-18.64),WARM,1.62,3.18)
- page("log",V(-2.48,1.03,-18.79),"سجل المناوبة","Shift report","تبدأ المناوبة ٠٣:١٠ وتنتهي ٠٣:٤٠. نداء كل ثلاث دقائق. سجّلوا النداءات العشرة. مصهر الطوارئ في درج الأمن ٢ بالقبو.","Shift 03:10 to 03:40. A call every three minutes. Log all ten before leaving. Spare fuse downstairs in Security, drawer 2.",[8])
+ page("log",V(-2.48,1.03,-18.79),"سجل المناوبة","Shift report","٠٣:١٧. اختفى طلب النقل. راجعوا الكاميرا ٣. مصهر الطوارئ في درج الأمن ٢ في القبو. عجلة الصمام بالمغسلة.","03:17. Transfer request missing. Check camera 03. Spare fuse in Security drawer 2 downstairs. Valve wheel taken to Laundry.",[8])
  model("vintage_telephone_wall_clock",V(2.5,1.38,-24.76),0,1.35)
  register("phone",self,V(2.5,1.44,-24.53),"سماعة الهاتف","Use telephone")
  plaque(V(2.5,2.3,-24.85),0,"تحويلة ١٤","Extension 14",1.38)
@@ -2730,6 +2952,14 @@ var fallers=[]
 func owns_light():return "torch" in bag
 
 func clear_action():
+ if is_instance_valid(strike):
+  strike.visible=false
+  for n in splinters:n.visible=false
+  for j in city_exit.size():city_exit[j].position.x=(2*j-1)*.631
+  farewell.visible=false
+  clear_visions()
+ kick_age=-1.
+ latch_age=0.
  for n in [runner,doctor,double_actor,hall_ghost]:
   if is_instance_valid(n):n.visible=false
  for n in fallers:
@@ -2751,6 +2981,7 @@ func clear_action():
  if is_instance_valid(paper_view):paper_view.visible=false
 
 func save(slot="auto"):
+ if kick_age>=0:return
  if slot=="auto":
   save_age=0.
   mark_until=time+1.4
@@ -2761,7 +2992,7 @@ func save(slot="auto"):
  for id in doors:opened[id]=[doors[id].goal,doors[id].swing]
  var ext={}
  for id in drawers:ext[id]=drawers[id].want
- writefile(slot,{"version":5,"story":story,"bag":bag,"selected":held_id(),"x":x.x,"y":x.y,"z":x.z,"stage":stage,"facing":facing,"pitch":pitch,"flash":flashlight,"doors":opened,"drawers":ext,"date":Time.get_datetime_string_from_system(false,true)})
+ writefile(slot,{"version":6,"story":story,"bag":bag,"selected":held_id(),"x":x.x,"y":x.y,"z":x.z,"stage":stage,"facing":facing,"pitch":pitch,"flash":flashlight,"doors":opened,"drawers":ext,"date":Time.get_datetime_string_from_system(false,true)})
 
 func start_run(d={}):
  clear_action()
@@ -2810,7 +3041,7 @@ func start_run(d={}):
  for id in doors:
   var b=doors[id]
   var stored=d.get("doors",{}).get(id,[1. if id=="start" and not stage else 0.,1.])
-  b.goal=stored[0]
+  b.goal=0. if id=="start" and story.has("sealed") else stored[0]
   b.phase=b.goal
   b.swing=stored[1]
   b.turn=0.
@@ -2899,32 +3130,55 @@ func make_belt():
  objective.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
  bag_ui=add(ui,Control.new())
  for i in 5:
-  var tile_ui=add(bag_ui,Control.new())
-  tile_ui.position=Vector2(i*135,0)
-  rect(tile_ui,0,0,132,39,Color("061014bd"))
-  var bar=rect(tile_ui,0,37,132,2,Color("edc14c"))
-  var title=textlabel(tile_ui,"",1,0,130,38,14,Color("dddcd7"))
-  belt.append([tile_ui,bar,title])
+  var slot=item_tile(bag_ui,87.)
+  slot[0].position=Vector2(i*93,0)
+  belt.append(slot)
+
+func item_tile(parent,edge):
+ var field=add(parent,Control.new())
+ field.size=Vector2(edge,edge)
+ field.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ var plate=rect(field,0,0,edge,edge,Color("071316e6"))
+ var edge_line=rect(field,0,edge-3,edge,3,GOLD)
+ var img=add(field,TextureRect.new())
+ img.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+ img.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ img.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ place(img,6,3,edge-12,edge*.67)
+ var caption=textlabel(field,"",2,edge*.681,edge-4,edge*.25,16 if edge>100 else 13)
+ caption.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ caption.clip_text=true
+ return [field,edge_line,caption,img,plate]
+
+var pocket_photos={}
+func set_tile(slot,id,on):
+ var label=t(catalog[id][0],catalog[id][1])
+ if not pocket_photos.has(id):pocket_photos[id]=load("res://art/icons/"+id+".png")
+ if slot[2].text!=label:
+  slot[3].texture=pocket_photos[id]
+  var size=17 if slot[0].size.x>100 else 14
+  while size>10 and font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x>slot[0].size.x-6:size-=1
+  slot[2].add_theme_font_size_override("font_size",size)
+  slot[2].text=label
+ slot[1].visible=on
+ slot[2].modulate=Color("f7da99") if on else Color("cedeeb")
+ slot[4].color=Color("392b1bdc") if on else Color("041016bd")
 
 func update_belt():
  var dims=get_viewport().get_visible_rect().size
  place(objective,dims.x-644,15,623,55)
  place(action_stripe,dims.x-4,24,4,36)
- action_stripe.visible=state=="play"
- bag_ui.visible=state=="play" and bag.size()>0
+ action_stripe.visible=state=="play" and not closeup
+ bag_ui.visible=state=="play" and bag.size()>0 and not closeup and kick_age<0
  if not bag_ui.visible:return
  var center=bag.find(held_id())
  var count=mini(5,bag.size())
  var start=clampi(center-2,0,bag.size()-count)
- bag_ui.position=Vector2((dims.x-count*135)*.5,dims.y-55)
+ bag_ui.position=Vector2((dims.x-count*93)*.5,dims.y-99)
  for i in 5:
   var slot=belt[i]
   slot[0].visible=i<count
-  if i>=count:continue
-  var id=bag[start+i]
-  slot[1].visible=start+i==center
-  slot[2].text=t(catalog[id][0],catalog[id][1])
-  slot[2].modulate=GOLD if slot[1].visible else Color("a3b2b5")
+  if i<count:set_tile(slot,bag[start+i],start+i==center)
 
 func held_id():
  return equipped.find_key(gear) if bag.size() else ""
@@ -2942,15 +3196,25 @@ func inventory():
  state="inventory"
  panel(t("المقتنيات","Belongings"))
  if bag.is_empty():textlabel(menu,t("الحقيبة فارغة","Nothing collected yet"),340,265,600,80)
+ var cols=8
  for i in bag.size():
   var id=bag[i]
-  btn(t(catalog[id][0],catalog[id][1]),78+(i%4)*284,150+floori(i/4.)*71,273,57,func():
-   back()
-   equip(id)
-   if id in records:read_page(id)
-   if id=="recording":play_recording(),id==held_id())
- textlabel(menu,t("عجلة الفأرة للتبديل   •   R لقراءة الورقة أو سماع المسجّل","Wheel to switch   •   R to read or replay"),150,550,980,53,18,GOLD)
+  var col=i%cols
+  var row=floori(i/float(cols))
+  var offset=64+(cols-mini(cols,bag.size()-cols*row))*72
+  var b=btn("",offset+col*144,134+row*143,134,134,inspect_item.bind(id),id==held_id())
+  var tile=item_tile(b,128.)
+  tile[0].position=Vector2(3,3)
+  set_tile(tile,id,id==held_id())
+  b.tooltip_text=t(catalog[id][0],catalog[id][1])
+ textlabel(menu,t("اختر غرضًا لحمله أو ورقة لقراءتها","Select an item to equip it or a document to read it"),150,562,980,44,18,GOLD)
  btn(t("عودة","Back"),458,621,364,55,back)
+
+func inspect_item(id):
+ back()
+ equip(id)
+ if id in records:read_page(id)
+ if id=="recording":play_recording()
 
 func read_page(id):
  if is_instance_valid(paper_view):
@@ -2978,12 +3242,10 @@ func read_page(id):
   m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  page_scale=1.36
  closeup=true
- if not records[id][2].is_empty():
-  silence()
-  sequence_voice(records[id][2])
+ if not records[id][2].is_empty():one_audio("paper"+id,records[id][2])
 
 func play_recording():
- silence()
+ if story.has("listened"):return
  sequence_voice([74,75,59,91] if not story.has("sync") else [74,75,92,93,94,95])
  story.listened=true
  save()
@@ -3029,7 +3291,7 @@ func _input(e):
   return
  if state=="inventory" and key==KEY_TAB:back();return
  if state=="intro" and key==KEY_SPACE:wake();return
- if state!="play" or pry_id!="":return
+ if state!="play" or pry_id!="" or kick_age>=0:return
  if e is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
   var motion=e.relative*opt.sens*.000044
   facing-=motion.x
@@ -3048,7 +3310,7 @@ func _input(e):
   if held_id() in records:read_page(held_id())
   elif held_id()=="recording":play_recording()
  elif key==KEY_F5:save("slot3");info("حُفظ في الملف الثالث","Saved to slot 3")
- elif wheel:shift_bag(wheel)
+ elif wheel:shift_bag(-wheel)
  elif key>=KEY_1 and key<=KEY_9 and key-KEY_1<bag.size():equip(bag[key-KEY_1])
 
 func freed(i):
@@ -3117,30 +3379,14 @@ func advance_pry(dt):
 
 func required_key(id):
  match id:
-  "start":return "" if stage else "torch"
+  "start":return "" if stage and not story.has("sealed") else "torch"
   "security":return "" if story.has("bell") else "bell"
   "plant":return "" if "badge" in bag else "badge"
   "archive":return "" if freed(0) and freed(1) else "crowbar"
   "ward":return "" if story.has("power") else "power"
   "mortuary":return "" if story.has("file") and story.has("band") else "file"
-  "exit":
-   if current_lead()!="exit":return "register"
-   return "" if missed()<0 else "shift"
+  "exit":return "" if current_lead() in ["exit","departure"] else "register"
  return ""
-
-func locked(id):
- var msg={
-  "torch":["التقط المصباح قرب الكرسي المكسور.","Find the torch by the broken chair."],
-  "bell":["اضغط جرس الاستقبال في الأرضي أولاً.","Ring the reception bell on G first."],
-  "badge":["خذ البطاقة من الدرج ٢ في الأمن.","Take the badge from security drawer 2."],
-  "crowbar":["انزع المسامير الأربعة بالعتلة من غرفة الكهرباء.","Use the pry bar from Power on all four nails."],
-  "power":["أعد الكهرباء من القبو.","Restore power in the basement."],
-  "file":["أحضر أمر النقل من الأرشيف وسوار السرير ١٤ بالطابق الأول.","Bring the transfer order and bed 14 wristband from floor 1."],
-  "register":["أكمل التحقيق في ملف نادر.","Finish tracing Nadir’s file."],
-  "shift":["تابع النداءات حتى انتهاء المناوبة عند ٠٣:٤٠.","Answer the remaining calls through 03:40."]}
- var k=msg[id]
- info("مقفل. "+k[0],"Locked. "+k[1],5)
- audio("click",-16,false,.65)
 
 func visible_to(a,b,exclude=[]):
  var query=PhysicsRayQueryParameters3D.create(a,b,1,exclude)
@@ -3149,6 +3395,14 @@ func visible_to(a,b,exclude=[]):
 
 func usable(id):
  if id=="torch":return not owns_light()
+ if id=="handle" and story.has("fitted"):return false
+ if id=="uv" and not story.has("cipher"):return false
+ if id=="seal" and drawers.labdrawer.f<.65:return false
+ if (id=="safe" or id.begins_with("wheel")) and story.has("cipher"):return false
+ if id in ["echo0","echo2","echo3","echo5","echo7"] and story.has("answer"+id.right(1)):return false
+ if id=="echo1" and story.has("vent"):return false
+ if id=="phone" and story.has("call"):return false
+ if id=="release" and not story.has("named"):return false
  if id=="start" and not stage:return false
  if id.begins_with("nail") or id in pickup:
   if story.has(id):return false
@@ -3172,6 +3426,7 @@ func find_target():
   var diff=delta.cross(cam.basis.z).length()
   var allowed=.29 if id in pickup or id.begins_with("nail") or id in drawers else .57
   if id in doors:allowed=.84
+  if id.begins_with("wheel") or id=="safe":allowed=.174
   if id.begins_with("tv"):allowed=.39
   if diff>allowed+maxf(0.,dist-1.6)*.09:continue
   var val=diff+dist*.082+(.23 if id in doors else .0)
@@ -3187,11 +3442,13 @@ func find_target():
  if focus=="register" and story.has("unsealed"):
   if story.has("named"):title=t("راجع السجل","Read entry")
   elif not story.has("matched"):title=t("طابق السوار","Compare wristband")
+  elif not story.has("certified") and not story.has("previous"):title=t("اختم الطلب","Stamp petition")
   elif not story.has("copy"):title=t("راجع طلب الأم","Review the petition")
   else:title=t("حدّد اسم المريض","Identify the patient")
  if focus in doors:
   if doors[focus].goal>0:title=t("أغلق الباب","Close door")
-  elif required_key(focus)!="":title=t("مقفل","Locked")
+  elif focus=="observe" and not story.has("kicked"):title=t("اركل الباب","Kick door")
+  elif required_key(focus)!="":title=t("الباب مقفل","Door locked")
  if focus in drawers and drawers[focus].want>0:title=t("أغلق الدرج","Close drawer")
  if focus in drawers:title+="   "+(focus.trim_prefix("cold") if focus.begins_with("cold") else str(int(focus.right(1))+1))
  if focus.begins_with("nail"):title=t("اضغط باستمرار لانتزاع المسمار","Hold to pry out this nail")
@@ -3202,7 +3459,13 @@ func swing(id):
  if d.turn>0:return
  if id=="plant" and runner_time>=0 and runner_time<2.8:return
  var req=required_key(id)
- if req!="":locked(req);return
+ if req!="":lock_response(id);return
+ if id=="observe" and not story.has("kicked"):
+  begin_strike()
+  return
+ if id=="exit":
+  if d.goal==0.:story.exit_open=true
+  else:story.erase("exit_open")
  if d.goal==0:
   var pivot=d.leaf.get_parent()
   d.swing=1. if pivot.to_local(player.position).z>d.leaf.position.z else -1.
@@ -3218,6 +3481,7 @@ func swing(id):
  save()
 
 func move_parts(dt):
+ latch_tick(dt)
  for id in doors:
   var d=doors[id]
   if d.turn<=0:continue
@@ -3225,7 +3489,7 @@ func move_parts(dt):
   pull_handle(d.leaf,smoothstep(0,.18,u)*(1.-smoothstep(.72,.93,u)))
   if u>.134:
    var delta=d.leaf.to_local(player.position)
-   if d.goal==0 and delta.x>-.14 and delta.x<1.78 and abs(delta.z)<.4 and abs(delta.y)<1.9:
+   if not (id=="start" and story.has("sealed")) and d.goal==0 and delta.x>-.14 and delta.x<1.78 and abs(delta.z)<.4 and abs(delta.y)<1.9:
     d.goal=1.
    d.phase=move_toward(d.phase,d.goal,dt*1.41)
    d.leaf.rotation.y=smoothstep(.0,1.,d.phase)*1.52*d.swing
@@ -3258,7 +3522,7 @@ func move_parts(dt):
  advance_pry(dt)
 
 func interact(id):
- if id=="" or cooldown>0 or not usable(id) or pry_id!="":return
+ if kick_age>=0 or id=="" or cooldown>0 or not usable(id) or pry_id!="":return
  cooldown=.27
  if id.begins_with("tv"):tune(int(id.right(1)));return
  if extra_interact(id):return
@@ -3271,7 +3535,7 @@ func interact(id):
   if id=="cold14" and not story.has("cold"):story.cold=true;say(67)
   return
  if id.begins_with("nail"):
-  if not "crowbar" in bag:locked("crowbar");return
+  if not "crowbar" in bag:info("يلزمني شيء للرفع.","I need leverage.");return
   if held_id()!="crowbar":
    info("اختر العتلة من الحقيبة أو بعجلة الفأرة ثم انزع كل مسمار.","Equip the pry bar with Tab or the wheel, then pull each nail.")
    return
@@ -3305,7 +3569,7 @@ func interact(id):
     audio("slam",-16,false,.67,V(0,0,-22))
     refresh_power()
     save("turn")
-    say(7)
+    one_audio("bell",[7])
   "insert":
    if not "fuse" in bag:info("خذ المصهر من الدرج ٢ بمكتب الأمن.","Take the fuse from security drawer 2.");return
    if held_id()!="fuse":info("اختر المصهر بعجلة الفأرة أو من الحقيبة أولاً.","Equip the fuse with Tab or the wheel first.");return
@@ -3315,6 +3579,7 @@ func interact(id):
    relay.visible=true
    audio("click",-10)
   "switch":
+   if not story.has("vent") and not story.has("previous"):info("ضغط الأنابيب مرتفع.","Line pressure too high.");return
    if not story.has("insert"):info("ركّب المصهر في الفتحة الفارغة يسار القاطع.","Fit the fuse in the empty holder on the left.");return
    story.power=true
    create_tween().tween_property(moving["switch"],"rotation:x",2.68,.37).set_trans(Tween.TRANS_SINE)
@@ -3323,10 +3588,10 @@ func interact(id):
    audio("Gate_Open",-11,false,.71)
   "phone":
    if not story.has("power"):info("الهاتف مفصول عن التيار.","No power to the telephone.");return
-   if story.has("call"):say(13 if story.call==1 else 63);return
+   if story.has("call"):return
    choose("call")
   "register":
-   if current_lead() not in ["unsealed","matched","copy","named","exit"]:
+   if current_lead() not in ["unsealed","matched","copy","named","exit","departure"]:
     var need=task()
     info(need,need)
     return
@@ -3334,7 +3599,7 @@ func interact(id):
     info("حُفظ الاسم في السجل.","The name is on file.")
     return
    if not "key" in bag:info("المفتاح مع متعلقات نادر في البراد ١٤.","The key is in cold drawer 14 with Nadir’s things.");return
-   if not "band" in bag:locked("file");return
+   if not "band" in bag:return
    if not story.has("unsealed"):
     if held_id()!="key":info("اختر المفتاح من الحقيبة أو بالعجلة.","Equip the registry key with Tab or the wheel.");return
     story.unsealed=true
@@ -3378,7 +3643,6 @@ func resolve_choice(id,i):
  save()
 
 const Casebook=preload("res://casebook.gd")
-const INTERVAL=180
 const LEVELS=["B","G","1","2"]
 
 func current_lead():
@@ -3390,47 +3654,33 @@ func current_lead():
   if classic and id in ["log","footage"]:continue
   if not story.has(id):return id
  if not story.has("badge") or not story.has("fuse"):return "spares"
- for id in ["insert","power","crowbar","call","letter","index","band","recording","rota"]:
+ for id in ["insert","handle","vent","power","crowbar","call","letter","cipher","index","uv","band","recording","rota","violet"]:
   if classic and (id in ["letter","index","rota"] or (id in ["call","recording"] and story.has("file"))):continue
+  if story.has("previous") and id in ["handle","vent","cipher","uv","violet"]:continue
   if not story.has(id):return id
  if not classic and not story.has("cord"):return "second" if story.has("first_cord") else "cord"
  if not freed(0) or not freed(1):return "nails"
- for id in ["file","reel","mount","sync","witness","key","tag","unsealed","matched","copy","named"]:
+ for id in ["file","reel","mount","sync","kicked","witness","slide","developed","examined","key","tag","unsealed","matched","seal","certified","copy","named"]:
   if classic and id in ["reel","mount","sync","witness","tag"]:continue
+  if story.has("previous") and id in ["kicked","slide","developed","examined","seal","certified"]:continue
   if not story.has(id):return id
- return "exit"
-
-func missed():
- for i in Casebook.CALLS.size():
-  if not story.has("answer"+str(i)):return i
- return -1
-
-func active_call():
- var i=missed()
- return i if i>=0 and story.get("seconds",0)>=(i+1)*INTERVAL else -1
+ return "departure" if story.has("exit_open") else "exit"
 
 func next_clue():
- var key=current_lead()
- var i=missed()
- if i>=0 and key=="exit":return Casebook.CALLS[i]
- return Casebook.LEADS[key]
+ return Casebook.LEADS[current_lead()]
 
 func task():
  var key=current_lead()
- var i=missed()
- var row=Casebook.CALLS[i] if i>=0 and key=="exit" else Casebook.LEADS[key]
+ var row=Casebook.LEADS[key]
  var line=t(row[1],row[2])
- if key=="exit" and i>=0 and active_call()<0:
-  line=t("النداء القادم","Next call")+"   "+call_time(i)+"   ·   "+line
  if key=="nails":
   var count=0
   for n in 4:count+=int(story.has("nail"+str(n)))
   line+="   %d / 4"%count
+ if key=="developed":line+="   %d / 3"%int(story.get("bath",0))
  if key in ["torch","door","entered"]:return line
  return LEVELS[row[0]+1]+"   ·   "+line
 
-func call_time(i):
- return "03:%02d"%(10+int((i+1)*INTERVAL/60.))
 
 func direction_hint():
  state="hint"
@@ -3448,18 +3698,9 @@ func direction_hint():
  if headline.get_minimum_size().x>1170:headline.add_theme_font_size_override("font_size",30)
  var body=textlabel(menu,detail,182,412,916,107,21,Color("eee9db"))
  body.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
- var i=missed()
- if i>=0 and story.has("bell"):
-  var call=Casebook.CALLS[i]
-  var label=t("نداء محفوظ","Call waiting") if active_call()>=0 else t("النداء القادم","Next call")
-  textlabel(menu,label+"   "+call_time(i)+"    /    "+LEVELS[call[0]+1]+"   ·   "+t(call[1],call[2]),72,551,1136,41,17,Color("e7bc83"))
-  if current_lead()!="exit":
-   textlabel(menu,t(call[3],call[4]),45,591,1190,36,16,Color("d4c7a5"))
  textlabel(menu,t("H    عودة","H    Return"),180,630,920,43,17,Color("aac0be"))
 
 
-# The call lamps are part of the room. Their state, like the reel and transfer
-# papers, is reconstructed solely from the current save.
 var call_points=[]
 var pulls=[]
 var table_lights=[]
@@ -3470,12 +3711,8 @@ var film_clock=0.
 var spool
 var valve_wheel
 var desk_lamps={}
-var chime_timer=-1.
-var chime_pos=Vector3.ZERO
 var flash_lamp
-var shift_label
 var terminal
-var last_display=-1
 
 func make_reel(parent):
  cylinder(parent,Vector3.ZERO,.111,.044,dark3,V(PI/2,0,0))
@@ -3497,8 +3734,8 @@ func call_point(p,yaw=0.,scale3=1.):
  cylinder(root,V(0,-.045,.055),.031,.037,brass3,V(PI/2,0,0))
  var led=cylinder(root,V(.044,.045,.047),.013,.018,material("",Color("ffb849"),1,3.8),V(PI/2,0,0))
  call_points.append(led)
- var row=Casebook.CALLS[i]
- register("echo"+str(i),root,V(0,0,.06),row[1],row[2],2.42)
+ var row=Casebook.FIXTURES[i]
+ register("echo"+str(i),root,V(0,0,.06),row[0],row[1],2.42)
 
 func case_props():
  # Admissions. The visitor's date of birth and the ward's admission number
@@ -3518,7 +3755,7 @@ func case_props():
   solid(self,V(.67,2.,1.43),s+Vector3.UP)
   for h in 4:box(self,s+V(.27,.204+h*.426,0),V(.29,.32,1.04),dark3 if h%2 else desk_wood)
  # Hand over the call lead physically, at the end of each bed.
- page("rota",V(-7.38,5.035,-23.19),"تسليم المناوبة","Handover","نادر ناصر، ٤ آب، ملف ٨٦١. بدء النداء من سرير ١٢. بعد نقله إلى ١٤ ظلّ المصباح الأول يومض. أعيدوا النداء بالترتيب.","Nadir Nasser, 4 August, chart 861. Call began at bed 12. The light stayed on after transfer to 14. Test both cords in order.",[39])
+ page("rota",V(-7.38,5.035,-23.19),"تسليم المناوبة","Handover","نادر ناصر، ٤ آب، ملف ٨٦١. أرقام الأسرة على اللوح بحبر الفحص. أعيدوا النداء بالترتيب.","Nadir Nasser, 4 August, chart 861. Bed transfers marked in inspection ink on the chart. Test the cords in order.",[39])
  for j in 4:
   var foot=V(-6.43-1.955*j+.48,4,-17.01)
   cylinder(self,foot+V(0,.61,0),.017,1.22,brushed)
@@ -3607,7 +3844,6 @@ func case_props():
  call_point(V(2.19,5.124,-30.41),0,.75)
  call_point(V(-8.58,8.85,-20.846))
  call_point(V(-3.18,9.023,-28.311),0,.6)
- call_point(V(0,.83,-1.49),0,.73)
  # Standalone status display on the desk. No screen overlays in the room.
  var at=V(-4.84,1.25,-18.83)
  box(self,at,V(.78,.44,.28),ink)
@@ -3615,18 +3851,20 @@ func case_props():
  terminal.shaded=false
  register("terminal",self,at+V(0,0,.16),"سجلّ النداءات","Call log")
  flash_lamp=light(V(10,6.21,-31.44),WARM,0,4)
- shift_label=textlabel(ui,"",0,0,630,43,15,Color("e2be86"),2)
- shift_label.visible=false
 
 func restore_case(d):
- if not d.is_empty() and int(d.get("version",4))<5:
-  # No elapsed clock was recorded in 1.1. Preserve all old decisions. Don't
-  # lock returning players into another shift or conjure items in their bag.
-  for i in Casebook.CALLS.size():story["answer"+str(i)]=true
-  story.legacy=true
-  story.seconds=1800.
- chime_timer=-1.
- last_display=-1
+ if not d.is_empty() and int(d.get("version",4))<6:
+  story.previous=true
+  if int(d.get("version",4))<5:story.legacy=true
+  if story.has("entered") and player.position.z< -10.97:
+   story.sealed=true
+   doors.start.goal=0.
+   doors.start.phase=0.
+   doors.start.leaf.rotation.y=0.
+  if doors.observe.goal>0.:story.kicked=true
+  story.erase("seconds")
+ clear_visions()
+ sync_rooms()
  film_clock=0.
  negative.set_meta("last",7)
  refresh_case()
@@ -3653,10 +3891,7 @@ func refresh_case():
  terminal.text=night_clock()
 
 func time_tick(dt):
- shift_label.visible=false
  if state!="play" or loader.active:return
- var sec=story.get("seconds",0.)+dt
- story.seconds=sec
  if film_clock>0.:
   film_clock=maxf(0.,film_clock-dt)
   var frame=7+clampi(int((7.-film_clock)/1.8),0,2)
@@ -3664,58 +3899,11 @@ func time_tick(dt):
   if frame!=negative.get_meta("last",7):
    negative.set_meta("last",frame)
    negative.material_override.set_shader_parameter("frame",load("res://art/reel%d.jpg"%frame))
- if chime_timer>=0.:
-  chime_timer-=dt
-  if chime_timer<0.:audio("key",-21,false,.62,chime_pos)
- if int(sec)!=last_display:
-  terminal.text=night_clock()
-  if int(sec/INTERVAL)>int(maxi(0,last_display)/INTERVAL) and sec<=(INTERVAL*10+1):
-   var idx=clampi(int(sec/INTERVAL)-1,0,9)
-   chime_pos=cam.position-cam.basis.z*.66
-   audio("key",-19,false,.83,chime_pos)
-   chime_timer=.32
-   var row=Casebook.CALLS[idx]
-   if not closeup:info("نداء من الجناح     •     "+row[1],"Ward call     •     "+row[2],6.)
-  last_display=int(sec)
- for i in call_points.size():
-  call_points[i].visible=sec>=(i+1)*INTERVAL and not story.has("answer"+str(i)) and fmod(sec,1.56)<1.07
- if not story.has("bell") or closeup:return
- var idx=missed()
- if idx<0:return
- var row=Casebook.CALLS[idx]
- var pending=active_call()>=0
- var dims=get_viewport().get_visible_rect().size
- place(shift_label,dims.x-649,64,628,43)
- shift_label.visible=pending or story.has("named")
- shift_label.text=night_clock()+"   ·   "+(LEVELS[row[0]+1]+"   "+t(row[1],row[2]) if pending else t("النداء القادم   ","Next call   ")+call_time(idx))
 
 func extra_interact(id):
- if id.begins_with("echo"):
-  var i=int(id.trim_prefix("echo"))
-  audio("click",-16,false,.84)
-  if i==8:toggle_bulb("lamp1")
-  if story.get("seconds",0.)<(i+1)*INTERVAL:
-   var stamp=call_time(i)
-   info("الخط صامت. موعد النداء   "+stamp,"The line is quiet until   "+stamp)
-   return true
-  var row=Casebook.CALLS[i]
-  story["answer"+str(i)]=true
-  silence()
-  sequence_voice(row[7])
-  info(row[5],row[6],7)
-  match i:
-   1:
-    create_tween().tween_property(valve_wheel,"rotation:z",PI*.5,.75)
-    audio("Gate_Open",-18,false,.6,valve_wheel.position)
-   2:audio("tick",-12,false,.52)
-   4:audio("Blood_Drip",-16,false,1.6)
-   5:audio("Gate_Open",-23,false,1.7)
-   6:story.offrecords=false;desk_lamps["records"].light_energy=1.38
-   7:audio("step2",-17,false,.88,cam.position+cam.basis.z*1.1)
-   9:audio("open",-18,false,.76,V(0,1.21,-9))
-  save()
-  return true
+ if additional_action(id):return true
  if id.begins_with("pull"):
+  if not story.has("violet") and not story.has("previous"):info("رقم التحويل ممسوح.","The transfer number is erased.");return true
   var i=int(id.right(1))
   var grip=pulls[i][0]
   create_tween().tween_property(grip,"position:y",4.997,.39).from(4.898).set_trans(Tween.TRANS_BACK)
@@ -3726,6 +3914,7 @@ func extra_interact(id):
    info("نداء ١٢. أُحيل إلى سرير آخر.","Call 12. Transferred to another bed.")
   elif i==2 and story.has("first_cord"):
    story.cord=true
+   erased_chart.visible=false
    sequence_voice([54,59])
    info("السريران موصولان باسم واحد. نادر ناصر.","Both calls are under one name. Nadir Nasser.")
   else:
@@ -3743,7 +3932,7 @@ func extra_interact(id):
    equip("torch")
    story.mount=true
    sequence_voice([85,86])
-  elif story.has("sync"):film_clock=7.;sequence_voice([92,93])
+  elif story.has("sync"):film_clock=7.;one_audio("projection",[92,93])
   elif id=="dial":
    story.dial=(int(story.get("dial",0))+1)%10
    spool.rotation.z+=.47
@@ -3764,18 +3953,13 @@ func extra_interact(id):
   "rock":
    var motion=create_tween()
    for angle in [-.11,.074,-.039,.02,0.]:motion.tween_property(moving.rock,"rotation:x",angle,.49).set_trans(Tween.TRANS_SINE)
-   say(9)
+   one_audio("rock",[9])
   "clock":info("ساعة الاستقبال    "+night_clock(),"Reception clock    "+night_clock())
   "generator":
    audio("Gate_Open",-20,false,.64)
    if story.has("power"):info("الضغط مستقر.","Pressure steady.")
    else:info("المصهر مفقود من لوحة الطوارئ.","The emergency board is missing a fuse.")
-  "terminal":
-   var i=missed()
-   if i<0:info("انتهت المناوبة. جميع النداءات مسجّلة.","End of shift. All calls are logged.")
-   else:
-    var row=Casebook.CALLS[i]
-    info(call_time(i)+"    ·    "+row[1],call_time(i)+"    ·    "+row[2])
+  "terminal":info("آخر نقل     •     ٨٦١     •     ٠٣:١٧","Last transfer     •     861     •     03:17")
   _:return false
  return true
 
@@ -3824,7 +4008,7 @@ func systems(dt):
  meter_tick(dt)
  saved_mark.visible=state=="play" and time<mark_until and not voice.playing
  cctv_tick(dt)
- if state=="play":
+ if state=="play" and kick_age<0:
   save_age+=dt
   if save_age>20 and player.is_on_floor() and danger<.25 and not closeup and pry_id=="" and runner_time<0:save()
 
@@ -3938,6 +4122,8 @@ func mission_tick(dt):
   paper_view.scale=Vector3.ONE*page_scale*tan(deg_to_rad(cam.fov*.5))/.727
   return
  move_parts(dt)
+ seal_entrance()
+ visions_tick(dt)
  if not stage and owns_light() and player.position.z< -4.11:
   state="door"
   events.clear()
@@ -3947,8 +4133,6 @@ func mission_tick(dt):
  encounters(dt)
  scare=maxf(danger,move_toward(scare,0.,dt*.6))
  find_target()
- if player.position.z< -26.32 and absf(player.position.x)<2.9 and absf(player.position.y)<.64 and required_key("exit")=="":
-  finish_start()
 
 func finish_start():
  # Keep a playable checkpoint immediately inside the threshold.
@@ -3968,14 +4152,21 @@ func ending():
  var s=timer
  var dawn_end=ending_id>0
  if s<4.6:
-  var goal=V(0,1.58,-32.8)
-  cam.position=return_pos
-  cam.quaternion=door_from.slerp(Basis.looking_at((goal-return_pos).normalized()).get_rotation_quaternion(),smoothstep(0,1.18,s))
+  var open=smoothstep(.04,1.32,s)
+  for j in 2:city_exit[j].position.x=(j*2-1)*(.631+open*1.25)
+  farewell.visible=true
+  farewell.position=V(-1.81,0,-36.18)
+  farewell.rotation.y=.42 if dawn_end else PI
+  if once("roller",.08):audio("Gate_Open",-17,false,.92,V(0,1.44,-33.))
+  var goal=V(-1.38,1.33,-36.29)
+  cam.position=return_pos.lerp(V(-.37,1.608,-34.49),smoothstep(.48,3.8,s))
+  cam.quaternion=door_from.slerp(Basis.looking_at((goal-cam.position).normalized()).get_rotation_quaternion(),smoothstep(0,1.18,s))
   cam.fov=lerpf(opt.fov,45.,smoothstep(.42,3.8,s))
   if once("foot",.73):audio("step2",-12,false,.84,V(-.32,0,-28.76))
   if once("other",1.24):audio("step4",-11,false,.91,V(.32,0,-30.01))
-  veil.color=Color(.012,.017,.021,smoothstep(2.07,4.22,s))
+  veil.color=Color(.012,.017,.021,smoothstep(3.21,4.5,s))
  elif dawn_end:
+  farewell.visible=false
   dawn.light_energy=1.38*smoothstep(4.6,6.14,s)
   son.visible=false
   mom.visible=true
@@ -4073,3 +4264,468 @@ func building_detail():
  # The figure exits into the dogleg of a service corridor, never fading out in view.
  partition(-4,-17.82,2.35,4.52,tile)
  partition(-4,2.35,-17.82,-15.86,tile,null,true)
+
+var strike
+var kick_age=-1.
+var kick_origin
+var strike_anim
+var latch_age=0.
+var caught=""
+var snapped
+var splinters=[]
+var entrance_bolt
+
+func install_strike():
+ strike=model("strike",Vector3.ZERO)
+ strike_anim=strike.find_child("AnimationPlayer",true,false)
+ strike_anim.play("Strike")
+ strike_anim.pause()
+ strike.visible=false
+ for m in strike.find_children("*","MeshInstance3D",true,false):
+  m.layers=1024
+  m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  m.custom_aabb=AABB(V(-1,-2,-2),V(2,3,4))
+ snapped=mobile(add(self,Node3D.new(),V(-2.87,8,-17.54)))
+ tube(snapped,V(.183,.04,-.05),V(.397,.04,.021),.024,brushed)
+ cylinder(snapped,V(.18,.041,-.05),.036,.068,brushed,V(.33,0,PI/2))
+ entrance_bolt=mobile(box(self,V(.617,1.35,-9.207),V(.487,.067,.067),brushed))
+ for n in 8:
+  var shard=mobile(box(self,V(-3,9,-17.55),V(.024,.033,.03+.016*n),desk_wood))
+  shard.layers=128
+  splinters.append(shard)
+  shard.visible=false
+
+func lock_response(id):
+ if latch_age>0.:return
+ caught=id
+ latch_age=.46
+ var point=doors[id].leaf.to_global(V(1.307,1.09,.084))
+ audio("latch",-8,false,.92,point)
+ info("الباب مقفل","Door locked",1.56)
+
+func latch_tick(dt):
+ if latch_age<=0.:return
+ latch_age=maxf(0.,latch_age-dt)
+ var u=1.-latch_age/.46
+ var leaf=doors[caught].leaf
+ pull_handle(leaf,.48*absf(sin(u*TAU))*(1.-u*.69))
+ if not latch_age:pull_handle(leaf,0.)
+
+func begin_strike():
+ kick_origin=cam.global_transform
+ kick_age=0.
+ strike.position=V(-2.127,8.943,-17.445)
+ strike.rotation.y=PI/2
+ strike.visible=true
+ player.velocity=Vector3.ZERO
+ audio("step3",-11)
+ focus=""
+ prompt.text=""
+
+func strike_tick(dt):
+ var pre=kick_age
+ kick_age+=dt
+ var s=kick_age
+ var c=smoothstep(.0,.32,s)*(1.-smoothstep(1.47,1.92,s))
+ var force=smoothstep(.71,.91,s)*(1.-smoothstep(.93,1.24,s))
+ var dip=smoothstep(.24,.83,s)*(1.-smoothstep(1.05,1.55,s))
+ var target=V(-2.078-dip*.132-force*.034,9.575-.132*dip,-17.342)
+ var aim=Basis.from_euler(V(-.175-.404*dip,PI/2,-.073*dip))
+ cam.position=kick_origin.origin.lerp(target,c)
+ cam.basis=kick_origin.basis.slerp(aim,c)
+ cam.fov=lerpf(opt.fov,78.,c)
+ var motion=clampf((s-.347)*.985-.071*smoothstep(.907,1.04,s),0.,1.012)
+ strike_anim.seek(motion,true)
+ strike_anim.advance(0.)
+ if pre<.91 and s>=.91:
+  story.kicked=true
+  audio("slam",-5,false,1.15,V(-3,9,-17))
+  audio("Bonecrack",-14,false,.87,V(-3,9,-17))
+  scare=.32
+  doors.observe.swing=1.
+  doors.observe.goal=1.
+  doors.observe.turn=0.
+ if s>=.91:
+  var v=s-.91
+  var b=doors.observe
+  b.phase=1.-pow(1.-clampf(v/.235,0.,1.),3.)
+  b.leaf.rotation.y=b.phase*1.52-.122*sin(maxf(0.,v-.235)*16.)*exp(-v*4.)
+  for i in splinters.size():
+   var shard=splinters[i]
+   shard.visible=v<.77
+   shard.position=V(-3-v*(.81+.24*i),maxf(8.025,9.11+v*sin(i)*1.8-4.9*v*v),-17.554+v*cos(i)*.985)
+   shard.rotation=V(v*i*4.,v*9.,v*1.2)
+ if s>1.92:
+  kick_age=-1.
+  strike.visible=false
+  doors.observe.leaf.rotation.y=1.52
+  save()
+
+func seal_entrance():
+ if not story.has("entered") or story.has("sealed") or player.position.z> -10.97 or absf(player.position.y)>1.:return
+ story.sealed=true
+ var d=doors.start
+ d.goal=0.
+ d.turn=.94
+ entrance_bolt.visible=true
+ entrance_bolt.position.x=1.05
+ create_tween().tween_property(entrance_bolt,"position:x",.617,.22).set_delay(.78)
+ audio("slam",-15,false,.87,V(0,1.27,-9))
+ save()
+
+var valve_mount
+var pressure_needle
+var safe_front
+var combination=[]
+var erased_chart
+var stain
+var uv_beam
+var plate_light
+var pressed
+var farewell
+var city_exit=[]
+var street_car
+var apparition
+var visions=[]
+var last_fright=0.
+var vision_id=-1
+var vision_seen=false
+var hallucination=0.
+
+func new_rooms():
+ # The linen room shares a wall with Security and connects through Power.
+ slab(-14,-6,-31,-21,-4,tile)
+ partition(-4,-31,-14,-6,tile)
+ partition(-4,-14,-31,-21,rail,null,true)
+ door("linen",V(-6,-4,-27),PI/2,"المغسلة","Laundry")
+ lamp_at(V(-10,-4,-27),true)
+ counter_top(V(-10.07,-4,-28.3),3.88)
+ field_item("handle",V(-9.46,-2.935,-28.24),"عجلة صمام","Valve wheel")
+ for i in 4:
+  box(self,V(-11,-2.913+i*.119,-28.26),V(.72,.111,.56),ivory3).rotation.y=.06*i
+ for j in 3:
+  var p=V(-13.04,-4,-29.53+2.01*j)
+  var washer=add(self,Node3D.new(),p)
+  washer.rotation.y=PI/2
+  box(washer,V(0,.71,0),V(1.33,1.42,1.37),ivory3,true)
+  cylinder(washer,V(0,.653,.702),.44,.076,ink,V(PI/2,0,0))
+  ring(washer,V(0,.653,.745),.392,.041,brushed)
+  cylinder(washer,V(.45,1.212,.71),.079,.088,steel3,V(PI/2,0,0))
+  register("wash"+str(j),washer,V(0,.65,.747),"جرّب الغسالة","Try washer")
+ cart(add(self,Node3D.new(),V(-8.34,-4,-22.77)),0)
+ var at=V(4.81,-2.55,-30.46)
+ valve_mount=add(self,Node3D.new(),at)
+ cylinder(valve_mount,Vector3.ZERO,.073,.29,brushed,V(PI/2,0,0))
+ box(valve_mount,V(0,0,.159),V(.039,.039,.08),brass3)
+ var face=at+V(0,.581,-.044)
+ cylinder(self,face,.248,.082,brushed,V(PI/2,0,0))
+ cylinder(self,face+V(0,0,.048),.216,.024,ivory3,V(PI/2,0,0))
+ for j in 9:
+  var angle=(j-4)*.46
+  box(self,face+V(.173*sin(angle),.173*cos(angle),.064),V(.018,.056,.008),material("",Color("37a564"),1,.58) if j==4 else maroon).rotation.z=-angle
+ pressure_needle=mobile(add(self,Node3D.new(),face+V(0,0,.077)))
+ box(pressure_needle,V(0,.078,0),V(.014,.179,.008),ink)
+ # Clue in the plaster, visible from the half landing. It dries out on use.
+ stain=mobile(add(self,Node3D.new(),V(12.88,3.349,-20.873)))
+ var blood=material("",Color("631914"),1,.16)
+ var digits=mark(stain,V(0,0,.005),"4  1  7","4  1  7",.0067,Color("78201a"))
+ digits.font=preload("res://art/Amiri.ttf")
+ digits.rotation.z=.079
+ for j in 11:
+  var h=.056+.148*absf(sin(j*2.7))
+  box(stain,V((j-5)*.064,-.09-h*.49,.002),V(.008,.002+h,.003),blood)
+ light(V(12.87,3.79,-20.28),WARM,1.03,2.1)
+ # No menu at the combination lock. Turn the separate wheels on the safe.
+ var safe=add(self,Node3D.new(),V(-7.205,1.23,-24.39))
+ box(safe,V(0,-.881,0),V(1.38,.694,.807),rail,true)
+ for s in [-1,1]:
+  box(safe,V(.654*s,.09,0),V(.077,1.226,.802),steel3,true)
+  box(safe,V(0,.09+.575*s,0),V(1.29,.073,.822),steel3,true)
+ box(safe,V(0,.09,-.348),V(1.34,1.16,.11),ink)
+ safe_front=mobile(add(safe,Node3D.new(),V(-.61,.081,.41)))
+ box(safe_front,V(.61,0,0),V(1.19,1.044,.078),brushed,true)
+ for i in 3:
+  var center=V(.223+i*.246,.076,.085)
+  cylinder(safe_front,center,.114,.089,ink,V(PI/2,0,0))
+  var digit=mark(safe_front,center+V(0,0,.048),"0","0",.0026)
+  digit.shaded=false
+  combination.append(digit)
+  register("wheel"+str(i),safe_front,center+V(0,0,.066),"أدر القرص","Turn dial")
+ tube(safe_front,V(1.,-.16,.13),V(1.,.181,.13),.04,brass3)
+ for s in [-1,1]:tube(safe_front,V(1.,s*.16,.13),V(1.,s*.16,.026),.029,brass3)
+ register("safe",safe_front,V(1.,0,.134),"اسحب المزلاج","Try latch")
+ field_item("uv",V(0,-.407,.204),"مصباح بنفسجي","UV lamp",safe)
+ light(V(-7.18,1.911,-23.37),WARM,1.69,2.88)
+ # A chart whose original writing only fluoresces in violet light.
+ box(self,V(-8.03,5.86,-23.84),V(2.42,.88,.062),ivory3)
+ erased_chart=mark(self,V(-8.03,5.86,-23.802),"12   →   14","12   →   14",.0054,Color("ad82ff"))
+ erased_chart.shaded=false
+ register("chart",self,V(-8.03,5.86,-23.78),"افحص الحبر","Inspect ink",2.5)
+ uv_beam=add(cam,SpotLight3D.new())
+ uv_beam.light_color=Color("8952ff")
+ uv_beam.spot_range=4.
+ uv_beam.spot_angle=24
+ uv_beam.light_energy=3.63
+ uv_beam.light_cull_mask=128
+ uv_beam.visible=false
+ # The mortuary's support rooms have separate functions and footprints.
+ slab(10,18,-30,-21,8,tile)
+ partition(8,18,-30,-21,rail,-25.5,true,true)
+ partition(8,-21,10,18,plaster)
+ door("lab",V(10,8,-25.57),-PI/2,"التحميض","Darkroom")
+ partition(8,-30,10,18,bone,15.46)
+ door("clean",V(15.46,8,-30),0,"التعقيم","Sterile")
+ slab(10,18,-38,-30,8,bone)
+ partition(8,18,-38,-30,rail,null,true)
+ partition(8,-38,10,18,bone)
+ lamp_at(V(14,8,-25),true,1.83)
+ lamp_at(V(14,8,-34))
+ counter_top(V(12.54,8,-29.24),3.83)
+ field_item("slide",V(11.225,9.047,-29.06),"لوح الأشعة","Negative")
+ for j in 3:
+  var pos=V(11.975+j*.818,9.069,-29.26)
+  box(self,pos,V(.741,.099,.612),brushed)
+  var tray3=mobile(box(self,pos+V(0,.052,0),V(.666,.017,.527),[maroon,rail,dark3][j]))
+  trays.append(tray3)
+  var label=[["المثبّت","Fixer"],["المُظهِّر","Developer"],["ماء","Water"]][j]
+  plaque(pos+V(0,.348,-.603),0,label[0],label[1],.718)
+  register("bath"+str(j),self,pos+V(0,.083,0),label[0],label[1])
+ plaque(V(12.77,9.958,-29.857),0,"١  مُظهّر     ٢  ماء     ٣  مثبّت","1 Developer    2 Water    3 Fixer",3.42)
+ light(V(12.81,10.26,-29.064),RED,1.27,2.52)
+ var desk=V(16.942,8,-28.954)
+ tray("labdrawer",desk+V(0,.861,0),1.12,.693,.288,"861")
+ box(self,desk+V(0,.343,-.34),V(1.12,.686,.695),desk_wood,true)
+ box(self,desk+V(0,1.049,-.34),V(1.16,.064,.754),brushed)
+ field_item("seal",V(.264,-.041,-.303),"ختم الطبيب","Seal",drawers.labdrawer.n)
+ model("desk_lamp_arm_01",desk+V(0,1.09,-.285),-.6)
+ for j in 3:
+  var p=V(11.476+2.35*j,8,-36.95)
+  model("steel_frame_shelves_01",p,0,.123)
+  solid(self,V(1.5,1.92,.56),p+Vector3.UP*.96)
+  for n in 3:model("cardboard_box_01",p+V((n-1)*.52,.012,.51),.21*n,.74)
+ cart(add(self,Node3D.new(),V(11.29,8,-32.72)),0)
+ counter_top(V(14.03,8,-34),2.88)
+ model("metal_toolbox",V(14.51,9.042,-34),.6,.94)
+ register("autoclave",self,V(14.52,9.18,-33.95),"صندوق الأدوات","Open instrument case")
+ plate_light=mobile(add(self,Node3D.new(),V(6.56,9.948,-37.608)))
+ mark(plate_light,Vector3.ZERO,"861   /   14","861   /   14",.00218,Color("ffcc80")).shaded=false
+ # Quiet room to the west of Viewing.
+ slab(-18,-11,-21,-13,8,desk_wood)
+ door("quiet",V(-11,8,-16.29),PI/2,"غرفة العائلة","Family")
+ partition(8,-18,-21,-13,plaster,-17,true,true)
+ partition(8,-13,-18,-11,plaster)
+ partition(8,-21,-18,-14,plaster)
+ lamp_at(V(-14.6,8,-16),true,1.41)
+ for i in 3:
+  var p=V(-16.57+i*1.53,8,-13.93)
+  model("modern_arm_chair_01",p,PI)
+  solid(self,V(1.02,1.,.88),p+Vector3.UP*.5)
+ counter_top(V(-15.27,8,-19.64),2.71)
+ model("antique_ceramic_vase_01",V(-15.8,9.029,-19.68),.44)
+ model("vintage_suitcase",V(-12.72,8,-19.44),-.7)
+ register("flowers",self,V(-15.81,9.22,-19.68),"افحص المزهرية","Inspect vase")
+ pressed=mobile(add(self,Node3D.new(),V(5.96,9.131,-35.46)))
+ mark(pressed,Vector3.ZERO,"تمّ","FILED",.00053,Color("93130c")).rotation.x=-PI/2
+ install_strike()
+ make_exit()
+ build_visions()
+
+func one_audio(key,clips):
+ if story.has("heard_"+key):return
+ story["heard_"+key]=true
+ sequence_voice(clips)
+
+func sync_rooms():
+ if not is_instance_valid(safe_front):return
+ for i in 3:combination[i].text=str(int(story.get("wheel"+str(i),0)))
+ safe_front.rotation.y=-1.42 if story.has("cipher") else 0.
+ stain.visible=not story.has("cipher")
+ valve_wheel.visible=story.has("fitted")
+ pressure_needle.rotation.z=-.66*(2.-int(story.get("turns",0)))
+ valve_wheel.rotation.z=PI*.5*int(story.get("turns",0))
+ plate_light.visible=story.has("examined")
+ pressed.visible=story.has("certified")
+ entrance_bolt.visible=story.has("sealed")
+ entrance_bolt.position.x=.617
+ erased_chart.visible=story.has("violet") and not story.has("cord")
+ for j in trays.size():trays[j].position.y=9.121+(.017 if int(story.get("bath",0))>0 and [1,2,0][int(story.bath)-1]==j else 0.)
+ for i in call_points.size():call_points[i].visible=not story.has("answer"+str(i))
+ if story.has("sealed"):
+  doors.start.goal=0.
+  if doors.start.turn<=0:
+   doors.start.phase=0.
+   doors.start.leaf.rotation.y=0.
+
+func fixtures(i):
+ var k="answer"+str(i)
+ audio("click",-16,false,.84)
+ match i:
+  0:
+   if not story.has(k):
+    sequence_voice([41,11])
+    info("صوت الحارس يأتي من قناتين. في الثانية أسمع نفسي أجيبه.","Two channels carry the guard. On the second I hear myself answer.",6)
+  1:
+   if not story.has("fitted"):
+    if held_id()!="handle":info("المحور بلا عجلة.","The spindle is bare.");return
+    story.fitted=true
+    bag.erase("handle")
+    equip("torch")
+    sync_rooms()
+    save()
+    return
+   var prior=valve_wheel.rotation.z
+   story.turns=mini(2,int(story.get("turns",0))+1)
+   if int(story.turns)==2:
+    story.vent=true
+    one_audio("knocks",[89,90])
+   sync_rooms()
+   create_tween().tween_property(valve_wheel,"rotation:z",valve_wheel.rotation.z,.29).from(prior)
+   audio("Gate_Open",-18,false,.6,valve_wheel.position)
+   if not story.has("vent"):save();return
+  2:audio("tick",-12,false,.52);one_audio("backwards",[108])
+  3:one_audio("names",[47,48,49])
+  4:audio("Blood_Drip",-16,false,1.6);info("البخار يكشف أثر كتابة على اللوح.","Steam outlines erased writing on the chart.")
+  5:audio("Gate_Open",-23,false,1.7);one_audio("shirt",[40,50])
+  6:toggle_bulb("records");one_audio("pencil",[51,64])
+  7:
+   audio("step2",-17,false,.88,cam.position+cam.basis.z*1.1)
+   info("صدر صوت مزلاج من المختبر.","A latch clicked in the lab.")
+  8:toggle_bulb("lamp1")
+ story[k]=true
+ call_points[i].visible=false
+ save()
+
+func additional_action(id):
+ if id.begins_with("echo"):
+  fixtures(int(id.trim_prefix("echo")))
+ elif id.begins_with("wheel"):
+  story[id]=(int(story.get(id,0))+1)%10
+  combination[int(id.right(1))].text=str(story[id])
+  audio("click",-12,false,1.48)
+ elif id=="safe":
+  if [int(story.get("wheel0",0)),int(story.get("wheel1",0)),int(story.get("wheel2",0))]!=[4,1,7]:
+   audio("latch",-14)
+   return true
+  story.cipher=true
+  stain.visible=false
+  create_tween().tween_property(safe_front,"rotation:y",-1.42,.49).set_trans(Tween.TRANS_SINE)
+  audio("open",-16)
+ elif id=="chart":
+  if held_id()!="uv":
+   info("سُحبت الورقة. بقي أثر الحبر.","Only a trace of ink remains.")
+   return true
+  story.violet=true
+  erased_chart.visible=not story.has("cord")
+  audio("click",-16)
+ elif id.begins_with("bath"):
+  if held_id()!="slide":info("الحوض جاهز للّوح.","The tray is ready for a plate.");return true
+  if story.has("developed"):return true
+  var j=int(id.right(1))
+  var step=int(story.get("bath",0))
+  story.bath=step+1 if j==[1,2,0][step] else int(j==1)
+  audio("Blood_Drip",-11,false,1.55)
+  var tray3=trays[j]
+  var motion=create_tween()
+  motion.tween_property(tray3,"position:y",9.15,.163)
+  motion.tween_property(tray3,"position:y",9.121,.21)
+  if story.bath==3:
+   story.developed=true
+   info("ظهرت ضلوع طفل. الرقم في الهامش ٨٦١.","A child’s ribs appear. The margin reads 861.")
+  elif not story.bath:info("تعكّرت الصورة. ابدأ بمحلول الإظهار.","The image clouded. Start again with developer.")
+ elif id=="xray" and story.has("developed") and held_id()=="slide":
+  story.examined=true
+  plate_light.visible=true
+  audio("click",-12)
+  info("ملف ٨٦١. نقل إلى البراد ١٤. المهنة في السجل تخصّ الزائر.","Chart 861. Transferred to cold drawer 14. They copied the visitor’s details.",6)
+ elif id=="register" and story.has("matched") and not story.has("certified") and not story.has("previous"):
+  if held_id()!="seal":info("الطلب بلا ختم.","The petition is unsigned.");return true
+  story.certified=true
+  pressed.visible=true
+  audio("slam",-18,false,1.54)
+ elif id=="labdrawer" and not story.has("answer7"):
+  audio("latch",-12)
+  info("قفل كهربائي.","Electric lock.")
+ elif id=="release":
+  if required_key("exit")!="":return true
+  finish_start()
+ elif id.begins_with("wash"):
+  audio("Gate_Open",-19,false,1.4)
+  if id=="wash1":info("ورقة مبلّلة داخل الزجاج. «أعيدوا ملابسه لأمّه».","A wet label behind the glass. “Return his clothes to his mother.”")
+  else:info("الأسطوانة فارغة.","The drum is empty.")
+ elif id=="flowers":
+  info("الماء دافئ. ترك أحدهم في القاع خاتمًا ومعه خصلة شعر.","The water is warm. A ring and a lock of hair lie at the bottom.",5)
+  one_audio("family",[27])
+ elif id=="autoclave":
+  audio("click",-19)
+  info("مقصّ ولفافة شاش. هناك فراغ على شكل مفتاح.","Scissors and gauze. An empty recess shaped like a key.")
+ else:return false
+ save()
+ return true
+
+func build_visions():
+ # Each memory plays only after its physical trigger. It cannot despawn while
+ # still in the cone of sight. It never blocks a passage or a target.
+ apparition=mobile(add(self,Node3D.new()))
+ var phantom=actor("mother",Vector3.ZERO,0)
+ phantom.reparent(apparition)
+ var brother=actor("samir",Vector3.ZERO,0)
+ brother.reparent(apparition)
+ model("wheelchair_01",Vector3.ZERO,0,1.,apparition)
+ model("Rockingchair_01",Vector3.ZERO,0,1.,apparition)
+ for n in apparition.get_children():n.visible=false
+ apparition.visible=false
+ visions=[
+  ["bell",V(2.94,0,-12.07),0],["footage",V(-2.51,-4,-14.45),2],
+  ["handle",V(-8.18,-4,-29.53),1],["vent",V(1.48,-4,-23.02),3],
+  ["power",V(-4.42,-4,-19.94),1],["call",V(-1.26,0,-11.78),0],
+  ["cipher",V(-10.22,0,-21.4),3],["uv",V(3.62,0,-19.64),2],
+  ["band",V(-6.07,4,-13.93),0],["violet",V(-5.41,4,-21.56),1],
+  ["cord",V(1.2,4,-11.89),2],["file",V(-2.14,4,-26.85),1],
+  ["sync",V(12.5,4,-28.3),0],["kicked",V(-8.48,8,-15.31),1],
+  ["witness",V(4.21,8,-14.71),3],["slide",V(16.66,8,-22.39),2],
+  ["developed",V(12.84,8,-32.46),0],["key",V(1.05,8,-30.79),1],
+  ["certified",V(-8.31,8,-25.87),2],["named",V(2.43,0,-20.4),0]]
+
+func clear_visions():
+ vision_id=-1
+ vision_seen=false
+ hallucination=0.
+ last_fright=0.
+ apparition.visible=false
+
+
+func visions_tick(dt):
+ hallucination=move_toward(hallucination,0.,dt*.49)
+ last_fright=maxf(0.,last_fright-dt)
+ if not stage or not story.has("entered"):return
+ if vision_id<0:
+  if last_fright>0:return
+  for i in visions.size():
+   var beat=visions[i]
+   if not story.has(beat[0]) or story.has("vision"+str(i)):continue
+   var p=beat[1]
+   if absf(p.y-player.position.y)>1. or p.distance_to(player.position)>13. or p.distance_to(player.position)<2.86:continue
+   if in_sight(p+Vector3.UP):continue
+   vision_id=i
+   apparition.position=p
+   apparition.visible=true
+   apparition.rotation.y=atan2(player.position.x-p.x,player.position.z-p.z)
+   for j in apparition.get_child_count():apparition.get_child(j).visible=j==beat[2]
+   audio("step2",-19,false,.79,p)
+   break
+  return
+ var p=apparition.position
+ if apparition.get_child(0).visible or apparition.get_child(1).visible:
+  pose(apparition.get_child(0 if apparition.get_child(0).visible else 1),"Rest",fmod(time,2.78))
+ var seen=in_sight(p+Vector3.UP) or in_sight(p+Vector3.UP*1.5)
+ if seen and not vision_seen:
+  vision_seen=true
+  hallucination=.81
+  audio("Breath_Scared",-19,false,.76,p)
+ if vision_seen and not seen or player.position.distance_to(p)>15. or absf(player.position.y-p.y)>2.12:
+  if vision_seen:story["vision"+str(vision_id)]=true
+  apparition.visible=false
+  vision_id=-1
+  vision_seen=false
+  last_fright=3.
+

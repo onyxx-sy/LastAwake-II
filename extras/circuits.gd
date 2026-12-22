@@ -46,7 +46,7 @@ func test():
   g.apply_settings()
   g.closeup=false
   g.paper_view.visible=false
- print("MECHANICS 15 sliding trays • limits, obstruction, release, page changes ",failures)
+ print("MECHANICS 16 sliding trays • limits, obstruction, release, page changes ",failures)
  g.silence()
  for child in g.get_children():
   if child is AudioStreamPlayer or child is AudioStreamPlayer3D:child.stop()

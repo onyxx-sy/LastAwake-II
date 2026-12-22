@@ -11,7 +11,7 @@ func search(y):
  var open=[Vector2i(19,-44)]
  var reached={}
  var seen={}
- var allowed=Rect2i(-45,-113,89,156)
+ var allowed=Rect2i(-54,-113,109,156)
  var query=PhysicsRayQueryParameters3D.new()
  query.collision_mask=1
  query.exclude=[g.player.get_rid()]
@@ -69,6 +69,14 @@ func test():
  for y in [-4,0,4,8]:search(y)
  for id in g.targets:
   if g.usable(id) and not can_aim(id):missed.append(id)
+ g.story.cipher=true
+ g.safe_front.rotation.y=-1.42
+ g.story.named=1
+ g.drawers.labdrawer.want=1.
+ for j in 128:g.move_parts(.02)
+ for i in 3:await physics_frame
+ for id in ["uv","seal","release"]:
+  if not g.usable(id) or not can_aim(id):missed.append(id)
  print("Unreachable from landings ",missed)
  for child in g.get_children():
   if child is AudioStreamPlayer or child is AudioStreamPlayer3D:child.stop()
