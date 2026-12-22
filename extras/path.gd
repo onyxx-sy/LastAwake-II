@@ -5,11 +5,11 @@ func _initialize():call_deferred("test")
 func walk(a,b):
  g.player.position=a+Vector3.UP*.021
  await physics_frame
- for tick in 490:
+ for tick in 249:
   var dir=b-g.player.position
   dir.y=0
-  if dir.length()<.10:break
-  g.player.velocity=dir.normalized()*4.4-Vector3.UP*(.23 if g.player.is_on_floor() else 4.5)
+  if dir.length()<.09:break
+  g.player.velocity=dir.normalized()*4.1+Vector3.UP*(-.23 if g.player.is_on_floor() else maxf(-16.,g.player.velocity.y-9.81/60.))
   g.player.move_and_slide()
   await physics_frame
  if g.player.position.distance_to(b)>.16:
@@ -18,33 +18,63 @@ func walk(a,b):
 func test():
  g=load("res://main.tscn").instantiate()
  root.add_child(g)
- g.start_run({"version":3,"stage":4,"story":{"torch":true},"x":0,"z":-26.5})
+ g.start_run()
+ g.wake()
  g.set_physics_process(false)
  g.set_process(false)
+ g.replay_test=true
  for i in 4:await physics_frame
- for j in [3,15]:
-  var p=Vector3(0,0,g.cells[j].z)
-  await walk(p,g.cells[j])
-  await walk(g.cells[j],p)
- for i in 24:
-  var target=g.items["unit"+str(i)][0]
-  g.room_idx=i
-  await walk(g.cells[i],g.unit_approach[i])
-  g.cam.position=g.player.position+Vector3.UP*1.6
-  g.cam.look_at(target)
-  g.find_target()
-  if g.focus!="unit"+str(i):
-   print("NOT FOUND ",i," ",g.focus)
-   fails.append(i)
-  for adj in g.graph[i]:
-   await walk(g.cells[i],g.crossings[Vector2i(i,adj)])
-   await walk(g.crossings[Vector2i(i,adj)],g.cells[adj])
- g.story={"call":1,"ok12":true,"torch":true}
- g.player.position=g.cells[15]
- g.save("qa3")
- g.start_run(g.readfile("qa3"))
- print("RESTORE ",g.player.position," ",g.story)
- print("FAILED ",fails)
- await process_frame
- quit()
-
+ for floor_id in [-1,0,1]:
+  var y=floor_id*4.
+  var pts=[Vector3(3,y,-15),Vector3(7,y,-15),Vector3(13,y+2,-15),Vector3(13,y+2,-19),Vector3(7,y+4,-19),Vector3(4,y+4,-19)]
+  for rep in 2:
+   for j in range(1,pts.size()):await walk(pts[j-1],pts[j])
+   pts.reverse()
+ g.stage=1
+ g.doors.start.goal=0.
+ g.doors.start.phase=0.
+ g.portals[0].rotation.y=0.
+ for id in g.doors:
+  var d=g.doors[id]
+  var a=d.leaf.to_global(Vector3(.73,.01,1.43))
+  var b=d.leaf.to_global(Vector3(.73,.01,-1.89))
+  g.player.position=a
+  d.goal=1.
+  d.turn=.94
+  for i in 65:g.move_parts(1./60)
+  await walk(a,b)
+  await walk(b,a)
+ for id in g.drawers:g.drawers[id].want=0.
+ g.player.position=Vector3.ZERO
+ for f in 128:g.move_parts(1./60)
+ for i in 4:await physics_frame
+ var ids=g.targets.keys()
+ ids.sort_custom(func(a,b):return int(a in g.pickup)<int(b in g.pickup))
+ for id in ids:
+  if id in ["badge","fuse","key","tag"]:
+   var which="drawer1" if id in ["badge","fuse"] else "cold14"
+   g.drawers[which].want=1.
+   for f in 128:g.move_parts(1./60)
+   await physics_frame
+  if not g.usable(id):continue
+  var target=g.targets[id]
+  var pos=target[0].to_global(target[1])
+  var ok=false
+  for v in [Vector3.BACK,Vector3.RIGHT,Vector3.FORWARD,Vector3.LEFT]:
+   for r in [.69,.99,1.28,1.75]:
+    var base=pos+v*r
+    var y=4.*floorf((pos.y+.24)/4.)
+    base.y=y+.035
+    if g.player.test_move(Transform3D(Basis.IDENTITY,base),Vector3.ZERO):continue
+    g.cam.position=base+Vector3.UP*1.6
+    g.cam.look_at(pos)
+    g.find_target()
+    if g.focus==id:
+     ok=true
+     break
+   if ok:break
+  if not ok:
+   print("NOT FOUND ",id," ",pos)
+   fails.append(id)
+ print("PATH TEST stairs, doorways, ",g.targets.size()," targets. Failures ",fails)
+ quit(int(not fails.is_empty()))

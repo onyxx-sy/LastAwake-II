@@ -83,7 +83,7 @@ Breathing Tired by mikeask https://opengameart.org/content/breathing-tired
 Door Open Door Close Set by qubodup https://opengameart.org/content/door-open-door-close-set
 Some tracks excerpted, normalized, repitched or converted to Vorbis.
 English dialogue synthesized offline with Piper voices, filtered and level matched. No inference models included.
-Arabic dialogue uses FastPitch with Vocos by nipponjo. Noncommercial use only. See ARABIC-VOICE.txt.
+Arabic dialogue uses FastPitch with HiFi-GAN and Vocos via nipponjo. Noncommercial use only. See ARABIC-VOICE.txt.
 English en_US-joe-medium • https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium
 English en_US-ljspeech-medium • https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium
 Fonts Amiri and Noto Sans Arabic • SIL Open Font License 1.1 • AMIRI.txt and OFL.txt
@@ -98,7 +98,7 @@ Family portrait prop created with OpenAI image generation.
 MakeHuman HM08 face targets, eyelashes and eyebrows adapted into rigged animation meshes (CC0).
 
 EDITION III • THE LOST WARD
-All Arabic dialogue was newly synthesized with the FastPitch multi-speaker release and Vocos 22 kHz. Speakers 0, 1, 2 and 3. Use for personal and noncommercial play only. Obtain separate rights or replace these recordings before commercial use. No TTS models are bundled.
+Arabic dialogue uses the FastPitch multi-speaker release with HiFi-GAN for the new takes and Vocos 22 kHz for earlier archived takes. Speakers 0, 1, 2 and 3. Use for personal and noncommercial play only. Obtain separate rights or replace these recordings before commercial use. No TTS models are bundled.
 https://huggingface.co/nipponjo/tts-arabic-onnx
 https://github.com/nipponjo/tts_arabic
 Arabic Speech Corpus by Nawar Halabi • CC BY 4.0
@@ -119,3 +119,11 @@ https://creativecommons.org/licenses/by/3.0/
 English en_US-ryan-medium • https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ryan/medium
 English en_US-lessac-medium • https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/lessac/medium
 Character rig and clothing use MakeHuman community assets under CC0 as credited above. Original fictional cast portraits generated with OpenAI, mapped to new facial UV coordinates for this release. Original vector emblem and item display.
+
+Ward 14 dialogue update v1.1.0
+Arabic • 96 new takes. FastPitch multi-speaker and HiFi-GAN. See ARABIC-VOICE.txt.
+English • 96 new takes. Kokoro-82M v1.0 (am_puck, bf_emma, bm_george, af_sarah). Apache-2.0 model.
+https://huggingface.co/hexgrad/Kokoro-82M
+https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
+https://github.com/thewh1teagle/kokoro-onnx
+All takes are synthesized with dialogue processing and amplitude envelopes for facial animation. Model weights are not included. Other speech files retain the earlier attributions.

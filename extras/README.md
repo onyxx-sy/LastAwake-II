@@ -3,8 +3,20 @@ In Blender 4.3 open Performance.blend to inspect the timed property curves on th
 The glTF files can be imported directly in Blender for editing. Extras/raw contains the pre-expression skinned geometry buffers and glTF structures. These use the textures in game/art. If you want to rebuild facial UV sets and morphs for these particular models, run python faces.py with NumPy from extras/. This writes the four actor files back into game/art. The two fictional portraits are in game/art/cast.png and are mapped to the actors by skin.gdshader.
 Dialogue waveforms are ready to use. No inference weights or training data are required or included.
 
-Run regression tests from game/ after import using an isolated user data directory. Tests create and overwrite saves. For example on Linux
-    XDG_DATA_HOME=$PWD/../test-data godot --headless --fixed-fps 60 --script ../extras/path.gd
-    XDG_DATA_HOME=$PWD/../test-data godot --headless --fixed-fps 60 --script ../extras/logic.gd
-    XDG_DATA_HOME=$PWD/../test-data godot --headless --script ../extras/test.gd
-Use real time for test.gd to exercise the audio mixer with a recorded voice. It checks the capture bus and AI logic independently of any physical microphone. For world.gd and circuits.gd run with a graphical display, a preexisting output directory and LAST_AWAKE_QA set to its absolute path ending with a slash. The integrated QA run uses --fixed-fps 30 -- test and LAST_AWAKE_QA. Record the opening scene with --fixed-fps 24 --write-movie intro.avi --script ../extras/intro_preview.gd.
+## Ward 14 regression checks
+
+Import the project first. Run from game/ with an isolated user directory. The story test writes and reloads real test saves.
+
+```sh
+export XDG_DATA_HOME="$PWD/../test-data"
+godot --headless --fixed-fps 60 --script ../extras/path.gd
+godot --headless --fixed-fps 60 --script ../extras/logic.gd
+godot --headless --fixed-fps 60 --script ../extras/circuits.gd
+godot --headless --script ../extras/test.gd
+```
+
+- path.gd checks both directions on every staircase and door, then tests aiming at 47 targets from reachable standing positions.
+- logic.gd exercises the story, manual interactions, save round trips and three ending branches in both languages.
+- circuits.gd exercises the 15 drawers at 20, 60 and 144 simulation steps per second, obstruction, cancelling a nail pull and paper language changes.
+- test.gd uses a recorded signal on the muted audio bus. Test with an actual device separately.
+- For screenshots run world.gd with a display and LAST_AWAKE_QA set to an existing output directory ending with a slash. To capture the opening, use --fixed-fps 24 --write-movie intro.avi --script ../extras/intro_preview.gd.
