@@ -117,9 +117,9 @@ var gear=0
 var light_color=Color("ffefd1")
 var flash_fx=0.0
 var noise=0.
-var feed_view
-var feed_cam
-var channel_index=0
+var monitors=[]
+var cctv_elapsed=0.
+var cctv_next=0
 var danger=0.0
 var status_bar
 var performance
@@ -398,10 +398,6 @@ func waiting_room():
   seats.append(seat)
   model("painted_wooden_chair_01",Vector3.ZERO,0,1.25,seat)
   solid(self,V(.68,1.17,.68),pos+Vector3.UP*.585)
-  var amber=material("",WARM,1,2.2)
-  for s in [-1,1]:
-   var mark=box(seat,V(s*.075,.02,.69),V(.055,.014,.29),amber)
-   mark.rotation.y=-s*.55
   var bulb=light(pos+Vector3.UP*1.73,WARM,0,3.6)
   bulbs.append(bulb)
 
@@ -409,9 +405,6 @@ func waiting_room():
  var central=model("wheelchair_01",V(0,0,-2))
  central.name="Central"
  solid(self,V(.86,1.2,1.1),V(0,.6,-2))
- for k in 4:
-  var strip=box(self,V(0,.009,-2)+Vector3.FORWARD.rotated(Vector3.UP,k*PI/2)*.82,V(1.68,.016,.035),material("",Color("ffe3ac"),1,.58))
-  strip.rotation.y=k*PI/2
  for r in 8:
   for col in [-7,-5,5,7]:
    if rng.randf()<.17:continue
@@ -625,6 +618,7 @@ func apply_settings(window=false):
    player3.volume_db=player3.get_meta("gain")+linear_to_db((opt.amb if player3.has_meta("amb") else opt.fx)*.01)
 
  for item in signs:item[0].text=t(item[1],item[2])
+ if is_instance_valid(terminal):refresh_case()
 
 func place(node,x,y,w,h):
  node.position=Vector2(x,y)
@@ -674,6 +668,8 @@ func btn(txt,x,y,w,h,fn,active=false,size=19):
  return place(b,x,y,w,h)
 
 func build_ui():
+ loader=preload("res://transition.gd").new()
+ add_child(loader)
  add_child(ui)
  add(ui,hud)
 
@@ -684,6 +680,7 @@ func build_ui():
  var shader=Shader.new()
  shader.code="""shader_type canvas_item;
  uniform sampler2D scene : hint_screen_texture, filter_linear_mipmap, repeat_disable;
+ uniform float defocus=0.;
  uniform float grain=1.;
  uniform float fear=0.;
  uniform float interior=0.;
@@ -699,6 +696,14 @@ func build_ui():
  vec3 haze=textureLod(scene,SCREEN_UV,5.).rgb;
  c=mix(c,soft,edge*.24*interior);
  c+=.28*max(soft-.62,vec3(0.))+.38*max(light-.36,vec3(0.))+.27*max(haze-.26,vec3(0.));
+ }
+ if (defocus>.01) {
+  vec2 u=SCREEN_PIXEL_SIZE*1.7;
+  vec3 b=textureLod(scene,SCREEN_UV,1.55).rgb*2.;
+  b+=textureLod(scene,SCREEN_UV+u,1.3).rgb+textureLod(scene,SCREEN_UV-u,1.3).rgb;
+  u.x=-u.x;
+  b+=textureLod(scene,SCREEN_UV+u,1.3).rgb+textureLod(scene,SCREEN_UV-u,1.3).rgb;
+  c=mix(c,b/6.,defocus);
  }
  float l=dot(c,vec3(.2126,.7152,.0722));
  vec3 shadows=mix(vec3(.74,1.015,1.08),vec3(.85,.96,1.09),interior);
@@ -730,6 +735,7 @@ func build_ui():
 func layout():
  var dims=get_viewport().get_visible_rect().size
  var offset=(dims-Vector2(1280,720))*.5
+ if is_instance_valid(version_stamp):version_stamp.position=Vector2(26.,dims.y-46.)-offset
  for n in [menu,hud,prompt,dot,objective,notice,subtitles]:
   if not n.has_meta("base"):n.set_meta("base",n.position)
   n.position=n.get_meta("base")+offset
@@ -763,44 +769,90 @@ func main_menu():
 
  portals[0].rotation.y=.33
  cam.fov=55
- panel("",.12)
- for i in 55:
-  rect(menu,719+i*10,-300,10,1400,Color(.008,.024,.032,i*.015))
- rect(menu,775,78,2,552,Color("be9560"))
- var brand=add(menu,TextureRect.new())
- brand.texture=load("res://art/emblem.svg")
- brand.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
- place(brand,954,58,66,66)
- textlabel(menu,t("آخر من ينام     /     جناح ١٤","WARD 14"),804,213,358,37,18,GOLD)
- textlabel(menu,"v1.1.0",950,691,200,25,13,Color("98acaf"))
- textlabel(menu,"03   :   17",60,617,143,41,20,GOLD)
- rect(menu,67,667,164,1,GOLD)
- textlabel(menu,t("كاميرا   ٠١     •     انتظار","CAM 01    /    STANDBY"),38,666,231,31,14,Color("92b3b0"))
- var title=textlabel(menu,"LastAwake -",780,125,350,95,64,Color("f7ead4"),1,true)
- title.text_direction=Control.TEXT_DIRECTION_LTR
- textlabel(menu,"II",1108,125,78,95,68,Color("ff3a34"),1,true)
- rect(menu,862,263,245,1,GOLD)
+ panel("",.21)
+ var title=add(menu,TextureRect.new())
+ title.texture=preload("res://art/wordmark.svg")
+ title.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+ place(title,304,89,672,115)
+ rect(menu,474,220,124,1,Color("c4a374aa"))
+ rect(menu,682,220,124,1,Color("c4a374aa"))
+ var icon=add(menu,TextureRect.new())
+ icon.texture=preload("res://art/emblem.svg")
+ icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+ place(icon,613,193,54,54)
  var saved=readfile("auto")
  var labels=[t("متابعة","Continue"),t("لعبة جديدة","New game"),t("ملفات الحفظ","Load game"),t("الإعدادات","Settings"),t("خروج","Exit")]
- var actions=[func():start_run(saved),func():start_run(),func():slots(false),func():settings(0),func():get_tree().quit()]
- for i in 5:
-  if not i and not saved.size():continue
-  btn(labels[i],812,288+54*i,344,46,actions[i],i==int(not saved.size()))
- btn(t("English","العربية"),991,584,165,45,toggle_language)
- btn(t("المساهمون","Credits"),812,584,165,45,credits)
- textlabel(menu,t("استخدم سمّاعات الرأس لتحديد اتجاه الصوت","Headphones recommended"),735,657,498,40,15,Color("97a9a9"))
+ var actions=[func():load_run(saved),func():load_run(),func():slots(false),func():settings(0),func():get_tree().quit()]
+ var first=int(saved.is_empty())
+ var y=272+first*22
+ for i in range(first,5):
+  front_btn(labels[i],451,y,378,48,actions[i],i==first)
+  y+=56
+ front_btn(t("English","العربية"),645,y+15,184,43,toggle_language)
+ front_btn(t("صنّاع اللعبة","Credits"),451,y+15,184,43,credits)
+ version_stamp=textlabel(menu,"v"+str(ProjectSettings.get_setting("application/config/version")),0,0,180,31,16,Color("c3cecb"),0)
+ version_stamp.text_direction=Control.TEXT_DIRECTION_LTR
+ layout()
+
+var version_stamp
+var loader
+func front_btn(label,x,y,w,h,callback,highlight=false):
+ var b=btn(label,x,y,w,h,callback,highlight,21 if h>45 else 17)
+ b.add_theme_color_override("font_color",Color("ffdcaa") if highlight else Color("e6e3db"))
+ for k in ["normal","hover","focus","pressed"]:
+  var rest=k=="normal"
+  var s=StyleBoxFlat.new()
+  s.bg_color=Color("281612bf") if highlight and rest else (Color("071014bb") if rest else Color("431913ed"))
+  s.border_width_bottom=1
+  s.border_color=Color("966a46") if highlight or not rest else Color("72878966")
+  if not rest:s.border_width_top=1
+  b.add_theme_stylebox_override(k,s)
+
+func load_run(d={}):
+ if loader.active:return
+ state="loading"
+ menu.visible=false
+ silence()
+ loader.show_load(t("العودة إلى الجناح","Returning to the ward") if d.size() else t("ليلة المناوبة","Night shift"))
+ loader.advance(.14)
+ await get_tree().process_frame
+ await get_tree().process_frame
+ loader.advance(.52)
+ await get_tree().create_timer(.2).timeout
+ loader.advance(.79)
+ await get_tree().process_frame
+ start_run(d)
+ if d.size():veil.color.a=0.
+ await get_tree().process_frame
+ await loader.finish()
 
 func credits():
  state="credits"
- panel(t("المساهمون والحقوق","Acknowledgements"),.92)
+ panel("",.61)
+ var icon=add(menu,TextureRect.new())
+ icon.texture=preload("res://art/emblem.svg")
+ icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+ place(icon,598,61,84,84)
+ textlabel(menu,t("فكرة اللعبة والإخراج","CREATOR   /   DIRECTOR"),170,168,940,50,21,GOLD)
+ textlabel(menu,"Ram Suleiman",138,212,1004,115,74,Color("f8edd9"),1,true)
+ rect(menu,589,341,102,2,Color("a03b2c"))
+ var body=textlabel(menu,t("بدأت فكرة رام بسؤال بسيط. ماذا لو نمت في بيتك، ثم صحوت في مكان يتذكّرك؟\nصمّم رام رحلة سامر حول الأشياء التي يتركها الناس وراءهم في المستشفى،\nمن كرسي أمّ تنتظر إلى سوار صغير يحمل اسمًا لا يخصّك.","Ram imagined falling asleep at home and waking in a place that remembers you.\nHe built Samir’s story around the things people leave in hospital,\nfrom a mother’s empty chair to a wristband bearing the wrong name."),95,360,1090,145,22,Color("dcd7ca"))
+ body.add_theme_constant_override("line_spacing",5)
+ front_btn(t("المصادر والتراخيص","Assets and licences"),432,532,416,46,rights)
+ front_btn(t("عودة","Back"),432,592,416,46,main_menu)
+
+func rights():
+ state="rights"
+ panel(t("المصادر والتراخيص","Assets and licences"),.92)
+
  var scroll=add(menu,ScrollContainer.new())
  place(scroll,180,158,920,392)
  var copy=textlabel(scroll,"",0,0,877,390,16,Color("dcd6c8"),0)
  copy.custom_minimum_size.x=877
  copy.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
- for file in ["ATTRIBUTION","ARABIC-VOICE","GODOT","GODOT-COPYRIGHT","CMU","OFL","AMIRI"]:
+ for file in ["ATTRIBUTION","ARABIC-VOICE","GODOT","GODOT-COPYRIGHT","CMU","OFL","AMIRI","CINZEL"]:
   copy.text+=FileAccess.get_file_as_string("res://licenses/"+file+".txt")+"\n"
- btn(t("عودة","Back"),480,591,320,51,main_menu)
+ btn(t("عودة","Back"),480,591,320,51,credits)
 
 func toggle_language():
  opt.lang=1-opt.lang
@@ -838,7 +890,7 @@ func slots(saving):
    if saving:
     save(slot)
     pause_menu()
-   else:start_run(d))
+   else:load_run(d))
   b.disabled=not saving and not d.size()
  btn(t("عودة","Back"),477,553,326,52,back)
 
@@ -846,8 +898,7 @@ func back():
  if state=="settings":
   writefile("config",opt)
   apply_settings(true)
- if state in ["inventory","feed"]:
-  close_feed()
+ if state=="inventory":
   prev="play"
   resume()
 
@@ -967,7 +1018,7 @@ func _notification(what):
  if what==NOTIFICATION_APPLICATION_FOCUS_OUT and state=="play" and not replay_test:pause_menu()
 
 func _physics_process(dt):
- if state!="play" or closeup or pry_id!="":return
+ if state!="play" or closeup or pry_id!="" or loader.active:return
  var move=Vector3.ZERO
  if Input.is_physical_key_pressed(KEY_W):move.z-=1
  if Input.is_physical_key_pressed(KEY_S):move.z+=1
@@ -1243,7 +1294,8 @@ func _process(dt):
  time+=dt
  systems(dt)
  var active=state in ["play","door","intro","ending"]
- var title=state=="menu" or (state in ["slots","settings"] and settings_origin=="menu")
+ post.material.set_shader_parameter("defocus",.88 if state in ["menu","hint","credits","rights","settings","slots"] else 0.)
+ var title=state in ["menu","credits","rights"] or (state in ["slots","settings"] and settings_origin=="menu")
  voice.stream_paused=not active
 
  ambience_tick(dt)
@@ -1265,9 +1317,9 @@ func _process(dt):
  post.material.set_shader_parameter("lens",1.0 if opt.shadow>=2 else 0.0)
  rainfall.volume_db=linear_to_db(opt.amb*.01)+(-17 if in_house else -80)
 
- var fps=state in ["play","door"]
+ var fps=state in ["play","door","hint"]
  var active_mask=1 if in_house else 0
- if not in_house:active_mask=2 if title else 130
+ if not in_house:active_mask=2 if title else (130|512|(256 if cam.position.z< -8.97 else 0))
  cam.cull_mask=active_mask | (1024 if state=="play" else 0)
  spot.light_cull_mask=active_mask
  fill.light_cull_mask=active_mask
@@ -1300,7 +1352,7 @@ func _process(dt):
  notice.visible=state=="play" and hint_time>0 and not closeup
  prompt.visible=state=="play" and pry_id==""
  if closeup:prompt.text=t("E    إعادة الورقة","E    Put away");prompt.position=Vector2(12.,get_viewport().get_visible_rect().size.y*.52);prompt.size.x=251
- else:prompt.position=(get_viewport().get_visible_rect().size-Vector2(1280,720))*.5+Vector2(240,406);prompt.size.x=800
+ else:prompt.position=(get_viewport().get_visible_rect().size-Vector2(1280,720))*.5+Vector2(240,515 if focus.begins_with("tv") else 406);prompt.size.x=800
  dot.visible=state=="play" and not closeup and pry_id==""
  objective.visible=state in ["play","intro"]
  objective.text=t("تخطّي     Space","Skip     Space") if state=="intro" else task()
@@ -1564,7 +1616,7 @@ func night_site():
  for j in 4:
   var dir=Vector3.RIGHT.rotated(Vector3.UP,j*PI/2)
   var axis=dir.cross(Vector3.UP)
-  var dist=[88,90,93,62][j]
+  var dist=[88,90,93,87][j]
   var skyline=V(0,0,-28)+dir*dist
   box(exterior,skyline+V(0,18,0),edge_size(dir,192,60,2),night)
   for b in 12:
@@ -1588,7 +1640,7 @@ func night_site():
    box(exterior,p+V(s*3,.02,3),V(2.34,1.41,4.52),empty)
    box(exterior,p+V(s*3,1.02,3),V(2.21,.81,2.89),night)
    for a in [-1,1]:box(exterior,p+V(s*3+.73*a,.467,5.29),V(.355,.18,.033),aviation)
- for x in [-36,-19,-9,12,22,44]:
+ for x in [-36,-19,22,44]:
   for z in [1,-61]:
    pole(V(x,-6.56,z),1 if z==1 else -1,warm)
  for i in 2:
@@ -1792,40 +1844,101 @@ func group_solids(first,last):
   batch_count+=1
  if replay_test or args.has("test"):print("STATIC GEOMETRY ",geometry_in," -> ",batch_count)
 
-func camera_screen(k):
- close_feed()
- channel_index=k
- state="feed"
- panel(t("جهاز المراقبة   /   بث مباشر","Surveillance   /   Live"),.97)
- if k==2:
-  textlabel(menu,t("انقطع الكابل   •   03:10","SEVERED CABLE    •    03:10"),220,270,840,103,30,RED)
- else:
-  feed_view=add(self,SubViewport.new())
-  feed_view.size=Vector2i(832,416)
-  feed_view.world_3d=get_viewport().world_3d
-  feed_view.render_target_update_mode=SubViewport.UPDATE_ONCE
-  feed_cam=add(feed_view,Camera3D.new(),feeds[k])
-  feed_cam.current=true
-  feed_cam.fov=42
-  feed_cam.cull_mask=128
-  feed_cam.look_at([V(0,.8,-17),V(-3,9,-29)][k])
-  var screen=add(menu,TextureRect.new())
-  screen.texture=feed_view.get_texture()
-  screen.modulate=Color(.74,1,.87)
-  place(screen,224,132,832,416)
-  textlabel(menu,"REC   ●    0"+str(k+1),254,143,156,46,16,Color("d8d0b1"),0)
-  for h in 100:rect(menu,224,134+4*h,832,1,Color(0,0,0,.12))
- for j in 3:btn("CAM   0"+str(j+1),218+j*209,585,195,55,camera_screen.bind(j),j==k)
- btn(t("رجوع","Back"),851,585,200,55,func():
-  close_feed()
-  back())
- scene_origin=V(999,999,999)
+# The stream never renders its own display surface (layer 512). Share the world
+# and stagger refreshes so a bank of three CRTs costs at most one extra view.
+var streaming=false
+var cctv_lights=[]
+var sights=[V(-1,.4,-18),V(-3,8.4,-31),V(-9,4.72,-18)]
+func build_monitors():
+ feeds=[V(4.79,3.18,-10.33),V(8.82,11.28,-22.87),V(-5.27,7.19,-10.53)]
+ var i=0
+ for v in feeds:
+  model("security_camera_01",v,1.02)
+  var ir=light(v.lerp(sights[i],.52)+V(0,.35,0),COLD,0.,10.4)
+  cctv_lights.append(ir)
+  var p=V(-10.56+i*.97,-2.615,-20.11)
+  box(self,p,V(.923,.725,.448),ink)
+  box(self,p+V(0,.026,.228),V(.841,.581,.031),brushed)
+  for n in 9:box(self,p+V(-.32+n*.04,-.311,.226),V(.016,.039,.011),dark3)
+  var knob=mobile(cylinder(self,p+V(.34,-.305,.247),.038,.052,brass3,V(PI/2,0,0)))
+  register("tv"+str(i),knob,Vector3.ZERO,"تبديل القناة","Change channel",2.45)
+  var viewport=add(self,SubViewport.new())
+  viewport.size=Vector2i(384,256)
+  viewport.world_3d=get_viewport().world_3d
+  viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+  var eye=add(viewport,Camera3D.new(),v)
+  eye.fov=53
+  eye.cull_mask=128|2|256
+  eye.current=true
+  var screen=add(self,MeshInstance3D.new(),p+V(0,.028,.246))
+  screen.mesh=QuadMesh.new()
+  screen.mesh.size=Vector2(.802,.539)
+  screen.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  screen.material_override=ShaderMaterial.new()
+  screen.material_override.shader=preload("res://art/crt.gdshader")
+  screen.material_override.set_shader_parameter("video",viewport.get_texture())
+  var stamp=mark(screen,V(0,.211,.005),"","",.00081)
+  var caption=mark(screen,V(0,-.213,.005),"","",.00082)
+  for line in [caption,stamp]:
+   line.shaded=false
+   line.outline_size=8
+   line.modulate=Color("d4ffdd")
+  monitors.append({"view":viewport,"eye":eye,"screen":screen,"stamp":stamp,"caption":caption,"knob":knob})
+  i+=1
+
+func signal_for(index):
+ return int(story.get("crt"+str(index),[0,1,3][index]))
+
+func tune(i):
+ var channel=(signal_for(i)+1)%4
+ story["crt"+str(i)]=channel
+ var knob=monitors[i].knob
+ knob.position.z=-19.886
+ create_tween().tween_property(knob,"position:z",-19.863,.17)
+ audio("click",-12,false,1.42,knob.position)
+ if channel==2 and not story.has("footage"):
+  story.footage=true
+  audio("key",-21,false,.71,knob.position)
+ refresh_tv(i)
+ save()
+
+func refresh_tv(i):
+ var tv=monitors[i]
+ var ch=signal_for(i)
+ var failed=ch==3
+ tv.screen.material_override.set_shader_parameter("offline",failed)
+ tv.caption.text=[t("الاستقبال","RECEPTION"),t("المشرحة","MORTUARY"),t("١٤   •   نداء ١٢","WARD 14   /   CALL 12"),t("انقطع البث","LINK DOWN")][ch]
+ tv.stamp.text="CH 0%d      %s"%[ch+1,"-- : --" if failed else night_clock(-420)]
+ if failed:return
+ tv.eye.position=feeds[ch]+(sights[ch]-feeds[ch]).normalized()*.54
+ tv.eye.look_at(sights[ch])
+ tv.view.render_target_update_mode=SubViewport.UPDATE_ONCE
 
 func close_feed():
- if is_instance_valid(feed_view):
-  feed_view.queue_free()
-  feed_view=null
+ for tv in monitors:tv.view.render_target_update_mode=SubViewport.UPDATE_DISABLED
+ for ir in cctv_lights:ir.light_energy=0.
+ streaming=false
+ scene_origin=V(999,999,999)
+
+func cctv_tick(dt):
+ var p=player.position
+ if state!="play" or p.y> -2 or p.x> -3.8 or p.z< -21.4:
+  if streaming:close_feed()
+  return
+ if not streaming:
+  streaming=true
   scene_origin=V(999,999,999)
+  for ir in cctv_lights:ir.light_energy=3.12
+  for i in monitors.size():refresh_tv(i)
+ cctv_elapsed+=dt
+ if cctv_elapsed<.06:return
+ cctv_elapsed=0.
+ refresh_tv(cctv_next)
+ cctv_next=(cctv_next+1)%3
+
+func night_clock(offset=0):
+ var sec=3*3600+10*60+int(story.get("seconds",0))+offset
+ return "%02d:%02d:%02d"%[int(sec/3600),int(sec/60)%60,sec%60]
 
 func make_meter():
  meter_base=add(ui,Control.new())
@@ -1925,7 +2038,6 @@ func stop_mic():
 func visibility_update(dt):
  vis_age+=dt
  var center=cam.position
- if is_instance_valid(feed_view):center=feed_cam.position
  if vis_age<.26 and center.distance_to(scene_origin)<2.35:return
  vis_age=0.
  scene_origin=center
@@ -1935,7 +2047,7 @@ func visibility_update(dt):
  for light3 in local_lights:
   var d=light3.global_position.distance_to(center)
   var on=d<minf(dist,26.) and (abs(light3.global_position.y-center.y)<4.0 or light3.global_position.x>7) and (light3.position.z>25)==(center.z>25)
-  light3.visible=on
+  light3.visible=on or (streaming and light3 in cctv_lights)
   if on and budget and light3 in lights and d<16:ranked.append([d,light3])
  ranked.sort_custom(func(a,b):return a[0]<b[0])
  var selected=[]
@@ -1943,13 +2055,13 @@ func visibility_update(dt):
  for light3 in lights:light3.shadow_enabled=light3 in selected
  for item in world_items:
   var delta=item.position.distance_squared_to(center)
-  var show=delta<dist*dist and absf(item.position.y-center.y)<5.3
+  var show=delta<dist*dist and (absf(item.position.y-center.y)<5.3 or streaming)
   if item.visible!=show:item.visible=show
 
 func performance_tick(dt):
  frame_count+=1
  if state!="play" or replay_test:
-  if state!="feed":frame_count=0;ratio_time=0
+  frame_count=0;ratio_time=0
   return
  ratio_time+=dt
  if ratio_time<1.25:return
@@ -2031,11 +2143,12 @@ func ivory_color():return Color("f1e7cf")
 func plaque(pos,ang,ar,en,w=2.15):
  var p=add(self,Node3D.new(),pos)
  p.rotation.y=ang
- box(p,Vector3.ZERO,V(w,.36,.045),placard)
- box(p,V(-w*.5+.052,0,.026),V(.05,.33,.012),brass3)
- mark(p,V(.024,0,.026),ar,en,minf(.0026,w/(maxi(ar.length(),en.length())*37.)))
- for sign_side in [-1,1]:
-  cylinder(p,V(sign_side*(w*.5-.06),.122,.027),.014,.012,brushed,V(PI/2,0,0))
+ box(p,Vector3.ZERO,V(w,.247,.043),brushed)
+ box(p,V(0,0,.023),V(w-.023,.221,.012),placard)
+ box(p,V(-w*.5+.05,0,.031),V(.037,.214,.006),brass3)
+ var label=mark(p,V(.019,0,.034),ar,en,minf(.00202,(w-.136)/(maxi(ar.length(),en.length())*35.)),Color("e5dfc8"))
+ label.shaded=false
+ for s in [-1,1]:cylinder(p,V(s*(w*.5-.05),.072,.035),.009,.008,brushed,V(PI/2,0,0))
  return p
 
 func register(id,node,offset,ar,en,r=2.25):
@@ -2051,14 +2164,14 @@ func door(id,p,yaw,ar,en):
   box(leaf,V(1.307,1.084,side*.084),V(.132,.34,.028),brushed)
   lever(leaf,1.307,side,brushed)
   box(leaf,V(.73,.204,.063*side),V(1.36,.338,.022),brushed)
-  box(leaf,V(.73,1.88,.063*side),V(.93,.432,.031),steel3)
-  box(leaf,V(.73,1.88,.083*side),V(.864,.367,.017),placard)
-  mark(leaf,V(.73,1.88,.094*side),ar,en,.00185,ivory_color(),0 if side>0 else PI)
+  box(leaf,V(.73,1.826,.063*side),V(.507,.75,.03),brushed)
+  box(leaf,V(.73,1.826,.081*side),V(.451,.69,.012),ink)
+  for k in [-1,0,1]:box(leaf,V(.73+.11*k,1.826,.089*side),V(.008,.684,.007),steel3)
  box(root,V(0,2.607,0),V(1.67,.126,.31),steel3)
  box(leaf,V(.73,1.279,0),V(1.45,2.54,.114),mat)
  for y in [.34,1.24,2.28]:cylinder(leaf,V(0,y,0),.035,.152,brass3)
  connect_door(id,leaf)
- plaque(p+V(0,2.91,0)+V(0,0,.143).rotated(Vector3.UP,yaw),yaw,ar,en)
+ plaque(p+V(0,2.82,0)+V(0,0,.131).rotated(Vector3.UP,yaw),yaw,ar,en,1.23)
 
 func connect_door(id,leaf):
  var hit=solid(leaf,V(1.455,2.49,.128),V(.73,1.267,0))
@@ -2117,23 +2230,25 @@ func lamp_at(p,warm=false,power=2.55):
 func stairs():
  for j in range(-1,3):
   var y=j*4
-  var num=["B","G","1","2"][j+1]
   slab(6,8,-21,-13,y,tile,false)
   partition(y,-21,6,14,plaster)
   partition(y,-13,6,14,plaster)
   partition(y,14,-21,-13,plaster,-17,true,j>=0)
   partition(y,6,-21,-19.94,plaster,null,true)
   partition(y,6,-14.06,-13,plaster,null,true)
-  var msg=[["الأمن  ·  الكهرباء","Security  /  Power"],["الاستقبال  ·  الخروج","Reception  /  Exit"],["المرضى  ·  الأرشيف","Ward  /  Records"],["المشرحة","Mortuary"]][j+1]
-  plaque(V(7.13,y+1.79,-13.15),PI,num+"   "+msg[0],num+"   "+msg[1],2.08)
-  plaque(V(7.13,y+1.79,-20.85),0,num+"   "+msg[0],num+"   "+msg[1],2.08)
-  var captions=[["B    الأمن","B    SECURITY"],["G    الأرضي","G    LOBBY"],["1    الأرشيف","1    RECORDS"],["2    المشرحة","2    MORTUARY"]]
-  for d in [-1,1]:
+  # Split landings have no ceiling slab. Close the exposed joint above the windows.
+  for z in [-21,-13]:box(self,V(10,y+3.82,z),V(8,.36,.204),plaster,true)
+  box(self,V(14,y+3.82,-17),V(.204,.36,8),plaster,true)
+  var captions=[["الأمن","Security"],["الاستقبال","Reception"],["العنبر","Ward"],["المشرحة","Mortuary"]]
+  var post=V(8.,y+1.66,-17)
+  box(self,post,V(.126,3.32,1.18),rail,true)
+  for d in [-1,0,1]:
    if j+d< -1 or j+d>2:continue
    var c=captions[j+d+1]
-   var post=V(8.06,y+1.43,-17+d*.61)
-   plaque(post,-PI/2,("↑ " if d>0 else "↓ ")+c[0],("↑ " if d>0 else "↓ ")+c[1],1.18)
-   cylinder(self,post-V(0,.7,0),.025,1.4,steel3)
+   var way=["B","G","1","2"][j+d+1]+"   "
+   var q=plaque(post+V(-.088,d*.315,0),-PI/2,way+c[0],way+c[1],1.12)
+   if d:
+    for side in [-1,1]:box(q,V(.447*d,.024*side,.043),V(.082,.017,.007),cyan3).rotation.z=-.66*d*side
   light(V(7,y+2.55,-17),WARM,1.82,5.5)
   if j==2:break_stair_top(y)
   else:
@@ -2157,7 +2272,6 @@ func stairs():
       tube(self,p,p-Vector3.UP*.994,.022,brushed)
    box(self,V(10,y+2,-17),V(4,4,.162),plaster,true)
    light(V(12.81,y+4.19,-17),COLD,2.6,6.1)
-   plaque(V(10,y+2.57,-13.142),PI,num+"    →    "+["G","1","2"][j+1],num+"    →    "+["G","1","2"][j+1])
  slab(8,14,-21,-17,-4,tile,false)
  partition(-4,8,-21,-17,plaster,null,true)
  box(self,V(10,11.67,-17),V(8,.21,8),plaster,true)
@@ -2199,7 +2313,11 @@ func build_hospital():
  partition(0,-25,-6,6,plaster,0)
  partition(0,6,-13,-9,plaster,null,true)
  partition(0,6,-25,-21,plaster,null,true)
- partition(0,-6,-25,-20,plaster,null,true)
+ partition(0,-6,-25,-20,plaster,-22.46,true)
+ door("admissions",V(-6,0,-22.46),PI/2,"القبول","Admissions")
+ slab(-14,-6,-25,-20,0,tile)
+ partition(0,-14,-25,-20,plaster,null,true)
+ partition(0,-25,-14,-6,plaster)
  partition(0,-6,-20,-9,plaster,-15,true)
  door("lounge",V(-6,0,-15),PI/2,"الزوار","Visitors")
  slab(-14,-6,-20,-10,0,material("herringbone_parquet",Color("806654"),2.64))
@@ -2215,7 +2333,7 @@ func build_hospital():
  lamp_at(V(-2,0,-20))
  lamp_at(V(4,0,-18))
  plaque(V(5.87,1.93,-11.01),-PI/2,"الدرج   ←","STAIRS    ←")
- plaque(V(-1.6,2.44,-24.86),0,"الاستقبال","RECEPTION")
+ plaque(V(-2.,.61,-18.574),0,"الاستقبال","Reception",1.33)
  # B / service level
  slab(-6,6,-21,-13,-4,tile)
  partition(-4,-13,-6,6,tile)
@@ -2234,7 +2352,7 @@ func build_hospital():
  lamp_at(V(-10,-4,-17),true)
  lamp_at(V(0,-4,-17))
  lamp_at(V(2,-4,-26))
- for p in [V(-5,-1.62,-20.71),V(3,-1.54,-30.65),V(-10,-1.64,-20.71),V(4,2.32,-24.68)]:
+ for p in [V(-5,-1.62,-20.71),V(1.55,-1.54,-30.65),V(-10,-1.64,-20.71),V(4,2.32,-24.68)]:
   box(self,p,V(.52,.173,.23),material("",RED,1,1.62))
   emergency.append(light(p+V(0,-.25,.25),RED,1.62,5.4))
  # 1 / nursing bay, staff room and sealed records
@@ -2255,7 +2373,12 @@ func build_hospital():
  partition(4,-24,-10,6,plaster,1)
  door("archive",V(1,4,-24),0,"الأرشيف","Records")
  slab(-10,6,-33,-24,4,material("old_wood_floor",Color("705540"),1.94))
- for x in [-10,6]:partition(4,x,-33,-24,plaster,null,true)
+ partition(4,-10,-33,-24,plaster,null,true)
+ partition(4,6,-33,-24,plaster,-28.52,true)
+ door("cinema",V(6,4,-28.52),-PI/2,"غرفة العرض","Projection")
+ slab(6,14,-33,-24,4,desk_wood)
+ partition(4,14,-33,-24,rail,null,true)
+ for z in [-24,-33]:partition(4,z,6,14,plaster)
  partition(4,-33,-10,6,plaster,-3,false,true)
  for v in [V(-9,4,-15),V(-7,4,-22),V(1,4,-14),V(1,4,-22),V(2,4,-29),V(-7,4,-29)]:lamp_at(v,v.z< -21)
  # 2 / observation and autopsy hall
@@ -2274,9 +2397,9 @@ func build_hospital():
  partition(8,10,-38,-21,bone,-32,true,true)
  partition(8,-38,-14,10,bone)
  for v in [V(-7,8,-17),V(1,8,-17),V(-8,8,-34),V(-2,8,-35),V(6,8,-33),V(-8,8,-26),V(0,8,-26),V(6,8,-25)]:lamp_at(v,false,3.54)
- stairs_directory()
  equip_building()
  building_detail()
+ case_props()
  night_site()
  courtyard()
  group_solids(total,get_child_count())
@@ -2285,6 +2408,8 @@ func build_hospital():
   if n is VisualInstance3D:n.layers=128
   if n is Node3D and n.scene_file_path!="" and n not in [runner,doctor,double_actor,hall_ghost]:world_items.append(n)
   for mesh in n.find_children("*","VisualInstance3D",true,false):mesh.layers=128
+ for n in exterior.find_children("*","VisualInstance3D",true,false):n.layers=256
+ for tv in monitors:tv.screen.layers=512
  for l in local_lights:
   l.layers=255
   l.light_cull_mask=1 if l.position.z>25 else 254
@@ -2298,22 +2423,6 @@ func build_hospital():
  make_belt()
  score=audio("overture",-65,true)
  saved_mark=textlabel(hud,"",40,572,450,44,15,COLD,0)
-
-func stairs_directory():
- for level in [-4,0,4,8]:
-  var pos=V(5.84,level+2.35,-17)
-  var board=add(self,Node3D.new(),pos)
-  board.rotation.y=-PI/2
-  box(board,V(0,.35,0),V(6.7,.53,.105),placard)
-  var i=int(level/4)+1
-  var ar=["الأمن والكهرباء","الاستقبال","عنبر ١٤ والأرشيف","المشرحة"][i]
-  var en=["SECURITY & POWER","RECEPTION","WARD 14 & RECORDS","MORTUARY"][i]
-  mark(board,V(0,.34,.058),ar,en,.00345)
-  for side in [-1,1]:
-   if i+side not in range(4):continue
-   var num=["B","G","1","2"][i+side]
-   var way="↑ " if side==1 else "↓ "
-   mark(board,V(side*2.15,.34,.058),way+num,way+num,.004,GOLD)
 
 func courtyard():
  var facade=material("worn_plaster_wall",Color("516071"),3,.16)
@@ -2338,7 +2447,9 @@ func courtyard():
    box(exterior,V(x,levels*3.24+.56,z),V(3,1.12,3.58),steel3)
    tube(exterior,V(x,levels*3.24,z),V(x,levels*3.24+4,z),.053,steel3)
   for z in [-37,-23,-10]:pole(V(x*.58,-1.25,z),dir,glow)
- box(exterior,V(0,-1.46,-34),V(80,.23,50),tile)
+ # Leave the whole hospital footprint clear, including the basement ramps.
+ for x in [-28,28]:box(exterior,V(x,-1.46,-24),V(24,.23,76),tile)
+ for z in [-51,26]:box(exterior,V(0,-1.46,z),V(32,.23,20),tile)
 
 func counter_top(p,w=3.0):
  box(self,p+V(0,.468,0),V(w-.2,.936,.76),desk_wood,true)
@@ -2374,7 +2485,8 @@ func page_text(root,id):
  for k in 13:box(root,V(-.091+k*.004,-.122,.003),V(.00086+k%3*.00062,.017,.0007),ink)
 
 func item_shape(p,id):
- if records.has(id):
+ if id=="reel":make_reel(p)
+ elif records.has(id):
   page_text(p,id)
  elif id=="crowbar":
   var red=material("rusty_metal_02",Color("a93424"),.19)
@@ -2464,7 +2576,7 @@ func theatre(p):
  tube(unit,V(.58,2.77,.46),V(0,2.56,0),.046,brushed)
  cylinder(unit,V(0,2.49,0),.448,.153,brushed)
  for a in 8:cylinder(unit,V(.279*cos(a*PI/4),2.406,.279*sin(a*PI/4)),.076,.029,cyan3)
- light(p+V(0,2.16,0),COLD,1.26,3.25)
+ table_lights.append(light(p+V(0,2.16,0),COLD,1.26,3.25))
  for k in 11:cylinder(unit,V(.4+.15*sin(k*2),1.059+k*.0003,.126*cos(k)),.052+.035*sin(k),.004,maroon)
  contact(p,3.4,1.96)
 
@@ -2481,35 +2593,31 @@ func equip_building():
  cylinder(bell,V(0,.147,0),.031,.047,brushed)
  register("bell",bell,V(0,.1,0),"اضغط جرس الاستقبال","Ring the reception bell")
  light(V(-2.51,1.73,-18.64),WARM,1.62,3.18)
- page("log",V(-2.48,1.03,-18.79),"سجل المناوبة","Shift report","٠٣:١٧  انقطاع متكرر. مصهر الطوارئ في درج الأمن ٢ بالقبو. العتلة على طاولة المولّد.","03:17   Power failure. Spare fuse in security drawer 2 downstairs. Pry bar on generator bench.",[8])
+ page("log",V(-2.48,1.03,-18.79),"سجل المناوبة","Shift report","تبدأ المناوبة ٠٣:١٠ وتنتهي ٠٣:٤٠. نداء كل ثلاث دقائق. سجّلوا النداءات العشرة. مصهر الطوارئ في درج الأمن ٢ بالقبو.","Shift 03:10 to 03:40. A call every three minutes. Log all ten before leaving. Spare fuse downstairs in Security, drawer 2.",[8])
  model("vintage_telephone_wall_clock",V(2.5,1.38,-24.76),0,1.35)
  register("phone",self,V(2.5,1.44,-24.53),"سماعة الهاتف","Use telephone")
- plaque(V(2.5,2.3,-24.85),0,"تحويلة ١٤","EXTENSION 14")
+ plaque(V(2.5,2.3,-24.85),0,"تحويلة ١٤","Extension 14",1.38)
  for j in 3:
   var p=V(-7.74-2.14*j,0,-18.83)
   model("modern_arm_chair_01",p)
   solid(self,V(1.05,.94,.88),p+Vector3.UP*.48)
- model("Rockingchair_01",V(-12,0,-12.1),2.38)
+ moving["rock"]=model("Rockingchair_01",V(-12,0,-12.1),2.38)
+ solid(self,V(.78,1.13,.77),V(-12,.565,-12.1))
+ solid(self,V(.57,2.,.61),V(-8.26,1,-10.51))
  model("vintage_grandfather_clock_01",V(-8.26,0,-10.51),PI)
  counter_top(V(-10,0,-15),2.24)
  page("letter",V(-10,1.031,-15),"رسالة لم تُرسل","Unsent letter","كانوا يطفئون نور الممر بعد الزيارة. كنت أجلس تحت النافذة كي يعرف أنني ما زلت هنا. أمّك.","They switched off the hall light after visiting hours. I sat under his window so he knew I was still here. Mum.",[118,119])
  # Security desk, fuse holder, switch and generator.
  counter_top(V(-9.57,-4,-20.07),3.64)
- for j in 3:
-  var at=V(-10.56+j*.91,-2.62,-20.11)
-  box(self,at,V(.839,.67,.39),ink)
-  box(self,at+V(0,0,.201),V(.72,.511,.021),material("",Color("315b63") if j!=2 else Color("100f0f"),1,1.5))
-  for n in 12:box(self,at+V(0,.219-n*.04,.216),V(.713,.005,.009),ink)
- register("feeds",self,V(-9.57,-2.6,-19.86),"عرض الكاميرات","View cameras")
- feeds=[V(4.79,3.18,-11),V(8.82,11.28,-22.87)]
- for v in feeds:model("security_camera_01",v,1.02)
+ build_monitors()
  var cabinet=V(-8.1,-4,-16.)
  for j in 3:tray("drawer"+str(j),cabinet+V(0,.216+j*.342,0),.92,.68,.323,str(j+1))
  solid(self,V(1.,1.117,.68),cabinet+V(0,.556,-.355))
  box(self,cabinet+V(0,1.093,-.328),V(1.014,.06,.765),brushed)
  box(self,V(-8.1,-2.732,-16.46),V(1.04,.335,.12),desk_wood)
  plaque(V(-8.1,-2.732,-16.366),0,"الاحتياطي","SPARES",1.01)
- model("vintage_radio_transceiver",V(-11,-2.965,-20.1),0,.46)
+ counter_top(V(-11.92,-4,-20.07),1.)
+ model("vintage_radio_transceiver",V(-11.92,-2.965,-20.1),0,.46)
  model("portable_generator",V(-1.09,-4,-29.54),.19,1.38)
  solid(self,V(1.72,1.25,1.05),V(-1.09,-3.39,-29.54))
  for j in 4:
@@ -2532,7 +2640,7 @@ func equip_building():
  for i in [-1,1]:tube(switch,V(i*.136,0,0),V(i*.136,.32,.107),.031,brushed)
  tube(switch,V(-.17,.32,.107),V(.17,.32,.107),.056,maroon)
  register("switch",panel3,V(.376,0,.28),"اسحب القاطع","Pull main switch")
- plaque(V(2.97,-1.34,-30.84),0,"لوحة الطوارئ","EMERGENCY POWER")
+ plaque(V(2.97,-1.36,-30.84),0,"لوحة الطوارئ","Emergency power",1.58)
  # Children's ward. One pair of beds is marked with transposed names.
  for j in 4:
   var p=V(-6.43-1.955*j,4,-18.19)
@@ -2547,13 +2655,16 @@ func equip_building():
    field_item("band",p+V(0,.867,.871),"سوار نادر","Nadir’s wristband")
    light(p+V(0,1.62,.45),WARM,1.02,2.8)
  model("wheelchair_01",V(-13.1,4,-12),1.28)
+ solid(self,V(1.,.96,.81),V(-13.1,4.48,-12))
  counter_top(V(-7.65,4,-12.2),2.62)
  field_item("recording",V(-7.2,5.052,-12.09),"مسجّل الممرّضة","nurse recorder")
  model("binder_notebook",V(-8.28,5.03,-12.23))
  counter_top(V(-7,4,-23.32),3.75)
  model("vintage_electric_kettle",V(-8,5.024,-23.34))
  field_item("cup",V(-6.67,5.082,-23.14),"كوب قهوة","coffee mug")
- for k in 2:model("dining_chair_02",V(-8.4+k*1.57,4,-20.67),PI)
+ for k in 2:
+  model("dining_chair_02",V(-8.4+k*1.57,4,-20.67),PI)
+  solid(self,V(.59,.9,.57),V(-8.4+k*1.57,4.45,-20.67))
  for j in 3:
   var p=V(-8.73+j*2.35,4,-29.72)
   for d in [0,1]:
@@ -2561,16 +2672,19 @@ func equip_building():
   solid(self,V(1.69,2.23,1.31),p+V(0,1.113,.32))
  counter_top(V(1,4,-30.42),3.4)
  model("desk_lamp_arm_01",V(2.19,5.024,-30.61))
+ desk_lamps["records"]=light(V(2.1,5.67,-30.48),WARM,1.35,2.65)
  page("file",V(.95,5.033,-30.12),"أمر النقل","Transfer order","نادر ناصر. السوار ١٤. نُقل من السرير ١٤ إلى البراد ١٤. مفتاح سجلّ الوفيات مع متعلقاته. احتفظ بنسخة من طلب الأم.","Nadir Nasser. Band 14. Bed 14 to cold drawer 14. Registry key with personal effects. Keep a copy of the mother’s petition.",[76,77,78])
  barricade()
  # Mortuary with real sliding trays and washable workstations.
- for j in 4:model("dining_chair_02",V(-9.66+1.31*j,8,-17.5),PI)
+ for j in 4:
+  model("dining_chair_02",V(-9.66+1.31*j,8,-17.5),PI)
+  solid(self,V(.6,.95,.6),V(-9.66+1.31*j,8.475,-17.5))
  for i in 12:
   var number=10+i
   var p=V(-6.27+(i%6)*1.177,8.675+floori(i/6.)*.923,-35.77)
   tray("cold"+str(number),p,1.135,2.032,.883,str(number),true)
  solid(self,V(7.14,2.6,2.066),V(-3.32,9.3,-36.935))
- plaque(V(-3.32,10.56,-35.814),0,"حفظ الجثامين","COLD STORAGE",3.17)
+ plaque(V(-3.32,10.56,-35.814),0,"حفظ الجثامين","Cold storage",1.78)
  for x in [-9.28,-3.18,4.27]:
   theatre(V(x,8,-28.87))
   cart(add(self,Node3D.new(),V(x+1.35,8,-30.12)),0)
@@ -2647,7 +2761,7 @@ func save(slot="auto"):
  for id in doors:opened[id]=[doors[id].goal,doors[id].swing]
  var ext={}
  for id in drawers:ext[id]=drawers[id].want
- writefile(slot,{"version":4,"story":story,"bag":bag,"selected":held_id(),"x":x.x,"y":x.y,"z":x.z,"stage":stage,"facing":facing,"pitch":pitch,"flash":flashlight,"doors":opened,"drawers":ext,"date":Time.get_datetime_string_from_system(false,true)})
+ writefile(slot,{"version":5,"story":story,"bag":bag,"selected":held_id(),"x":x.x,"y":x.y,"z":x.z,"stage":stage,"facing":facing,"pitch":pitch,"flash":flashlight,"doors":opened,"drawers":ext,"date":Time.get_datetime_string_from_system(false,true)})
 
 func start_run(d={}):
  clear_action()
@@ -2723,6 +2837,7 @@ func start_run(d={}):
  actor_target=doctor.position
  air_time=18.
  danger_clock=0.
+ restore_case(d)
  refresh_items()
  refresh_power()
  Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
@@ -2771,6 +2886,7 @@ func make_belt():
   h.position=V(-.031,.057,-.096)
   h.rotation=V(1.25,0,.27)
   if records.has(id):h.position=V(-.091,.119,-.143);h.rotation=V(-.13,-.25,.25)
+  if id=="reel":h.rotation=V(.25,-.35,.2)
   if id=="crowbar":h.position=V(0,0,-.116);h.rotation=V(0,1.134,.73)
   if id=="cup":h.position=V(-.06,.046,-.057);h.rotation=V(.18,.67,.22)
   if id=="recording":h.rotation=V(1.18,0,.35)
@@ -2828,7 +2944,7 @@ func inventory():
  if bag.is_empty():textlabel(menu,t("الحقيبة فارغة","Nothing collected yet"),340,265,600,80)
  for i in bag.size():
   var id=bag[i]
-  btn(t(catalog[id][0],catalog[id][1]),144+(i%3)*335,150+floori(i/3.)*71,318,59,func():
+  btn(t(catalog[id][0],catalog[id][1]),78+(i%4)*284,150+floori(i/4.)*71,273,57,func():
    back()
    equip(id)
    if id in records:read_page(id)
@@ -2868,7 +2984,7 @@ func read_page(id):
 
 func play_recording():
  silence()
- sequence_voice([74,75,92,93,94,95])
+ sequence_voice([74,75,59,91] if not story.has("sync") else [74,75,92,93,94,95])
  story.listened=true
  save()
 
@@ -2882,6 +2998,7 @@ func refresh_items():
  moving["switch"].rotation.x=2.68 if story.has("power") else .23
 
 func _input(e):
+ if not is_instance_valid(loader) or loader.active or state=="loading":return
  var key=e.physical_keycode if e is InputEventKey and e.pressed and not e.echo else 0
  var click=e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT
  var wheel=0
@@ -2897,7 +3014,13 @@ func _input(e):
    paper_view.rotation.y=clampf(paper_view.rotation.y+.003*e.relative.x,-.61,.61)
    paper_view.rotation.x=clampf(paper_view.rotation.x+.003*e.relative.y,-.56,.56)
   return
+ if state=="hint":
+  if key in [KEY_ESCAPE,KEY_H,KEY_E,KEY_SPACE] or click:
+   prev="play"
+   resume()
+  return
  if key==KEY_ESCAPE:
+  if state=="rights":credits();return
   if state=="menu":return
   if state in ["done","credits"]:main_menu()
   elif state in ["play","intro","door","ending"]:pause_menu()
@@ -3000,7 +3123,9 @@ func required_key(id):
   "archive":return "" if freed(0) and freed(1) else "crowbar"
   "ward":return "" if story.has("power") else "power"
   "mortuary":return "" if story.has("file") and story.has("band") else "file"
-  "exit":return "" if story.has("named") else "register"
+  "exit":
+   if current_lead()!="exit":return "register"
+   return "" if missed()<0 else "shift"
  return ""
 
 func locked(id):
@@ -3011,7 +3136,8 @@ func locked(id):
   "crowbar":["انزع المسامير الأربعة بالعتلة من غرفة الكهرباء.","Use the pry bar from Power on all four nails."],
   "power":["أعد الكهرباء من القبو.","Restore power in the basement."],
   "file":["أحضر أمر النقل من الأرشيف وسوار السرير ١٤ بالطابق الأول.","Bring the transfer order and bed 14 wristband from floor 1."],
-  "register":["أكمل سجلّ الوفيات في المشرحة.","Finish the register in the mortuary."]}
+  "register":["أكمل التحقيق في ملف نادر.","Finish tracing Nadir’s file."],
+  "shift":["تابع النداءات حتى انتهاء المناوبة عند ٠٣:٤٠.","Answer the remaining calls through 03:40."]}
  var k=msg[id]
  info("مقفل. "+k[0],"Locked. "+k[1],5)
  audio("click",-16,false,.65)
@@ -3046,6 +3172,7 @@ func find_target():
   var diff=delta.cross(cam.basis.z).length()
   var allowed=.29 if id in pickup or id.begins_with("nail") or id in drawers else .57
   if id in doors:allowed=.84
+  if id.begins_with("tv"):allowed=.39
   if diff>allowed+maxf(0.,dist-1.6)*.09:continue
   var val=diff+dist*.082+(.23 if id in doors else .0)
   if val>=best or not visible_to(cam.position,at,[player.get_rid()]):continue
@@ -3056,8 +3183,10 @@ func find_target():
  if focus=="":return
  var ob=targets[focus]
  var title=t(ob[2],ob[3])
+ if focus=="projector" and not story.has("mount"):title=t("ركّب البكرة","Mount reel")
  if focus=="register" and story.has("unsealed"):
-  if not story.has("matched"):title=t("طابق السوار","Compare wristband")
+  if story.has("named"):title=t("راجع السجل","Read entry")
+  elif not story.has("matched"):title=t("طابق السوار","Compare wristband")
   elif not story.has("copy"):title=t("راجع طلب الأم","Review the petition")
   else:title=t("حدّد اسم المريض","Identify the patient")
  if focus in doors:
@@ -3131,6 +3260,8 @@ func move_parts(dt):
 func interact(id):
  if id=="" or cooldown>0 or not usable(id) or pry_id!="":return
  cooldown=.27
+ if id.begins_with("tv"):tune(int(id.right(1)));return
+ if extra_interact(id):return
  if id in doors:swing(id);return
  if id in drawers:
   var d=drawers[id]
@@ -3158,6 +3289,7 @@ func interact(id):
   if id=="band":sequence_voice([55,56])
   if id=="badge":say(38)
   if id=="key":say(84)
+  if id=="reel":say(26)
   refresh_items()
   if id in records:read_page(id)
   if id=="recording":play_recording()
@@ -3173,8 +3305,7 @@ func interact(id):
     audio("slam",-16,false,.67,V(0,0,-22))
     refresh_power()
     save("turn")
-    say(36)
-  "feeds":camera_screen(0)
+    say(7)
   "insert":
    if not "fuse" in bag:info("خذ المصهر من الدرج ٢ بمكتب الأمن.","Take the fuse from security drawer 2.");return
    if held_id()!="fuse":info("اختر المصهر بعجلة الفأرة أو من الحقيبة أولاً.","Equip the fuse with Tab or the wheel first.");return
@@ -3195,6 +3326,13 @@ func interact(id):
    if story.has("call"):say(13 if story.call==1 else 63);return
    choose("call")
   "register":
+   if current_lead() not in ["unsealed","matched","copy","named","exit"]:
+    var need=task()
+    info(need,need)
+    return
+   if story.has("named"):
+    info("حُفظ الاسم في السجل.","The name is on file.")
+    return
    if not "key" in bag:info("المفتاح مع متعلقات نادر في البراد ١٤.","The key is in cold drawer 14 with Nadir’s things.");return
    if not "band" in bag:locked("file");return
    if not story.has("unsealed"):
@@ -3217,7 +3355,7 @@ func choose(id):
  var rows={
   "call":[["أمّي على الخط","Mum is on the line"],["أصغي إليها","Stay on the line"],["أعد السماعة","Hang up"],["«سامر؟ لا تتركه وحده هذه المرّة.»","“Samir? Please don’t leave him alone this time.”"]],
   "copy":[["طلب تصحيح الاسم","Petition to amend a name"],["خذ النسخة الكربونية","Keep the carbon copy"],["اتركها في الملف","Leave it on file"],["اسم الأم في الأسفل، وفوق توقيعها ختم أحمر واحد. رُفض الطلب.","A single red stamp above your mother’s signature. Request denied."]],
-  "named":[["سجلّ الوفيات   /   ١٤","Death register   /   14"],["أصحح الاسم إلى نادر ناصر","Correct it to Nadir Nasser"],["أترك اسم سامر كما هو","Leave Samir’s name"],["السوار يحمل حرف ن، وأمر النقل باسم نادر. من كان المريض؟","The band reads N. The transfer order names Nadir. Who was the patient?"]]}
+  "named":[["سجلّ الوفيات   /   ١٤","Death register   /   14"],["أصحح الاسم إلى نادر ناصر","Correct it to Nadir Nasser"],["أترك اسم سامر كما هو","Leave Samir’s name"],["رقم الدخول ٨٦١، تاريخ الميلاد ٤ آب. اسم الزائر مكتوب فوق اسم المريض. لمن يعود الملف؟","Admission 861, born 4 August. The visitor’s name covers the patient’s. Whose chart is this?"]]}
  var line=rows[id]
  panel(t(line[0][0],line[0][1]),.78)
  rect(menu,231,173,818,261,Color("d8caab"))
@@ -3239,42 +3377,412 @@ func resolve_choice(id,i):
  if id=="named":sequence_voice([99,100,101] if i==1 else [64])
  save()
 
+const Casebook=preload("res://casebook.gd")
+const INTERVAL=180
+const LEVELS=["B","G","1","2"]
+
+func current_lead():
+ if story.has("legacy") and story.has("named"):return "exit"
+ if not owns_light():return "torch"
+ if not stage:return "door"
+ var classic=story.has("legacy")
+ for id in ["entered","bell","log","footage"]:
+  if classic and id in ["log","footage"]:continue
+  if not story.has(id):return id
+ if not story.has("badge") or not story.has("fuse"):return "spares"
+ for id in ["insert","power","crowbar","call","letter","index","band","recording","rota"]:
+  if classic and (id in ["letter","index","rota"] or (id in ["call","recording"] and story.has("file"))):continue
+  if not story.has(id):return id
+ if not classic and not story.has("cord"):return "second" if story.has("first_cord") else "cord"
+ if not freed(0) or not freed(1):return "nails"
+ for id in ["file","reel","mount","sync","witness","key","tag","unsealed","matched","copy","named"]:
+  if classic and id in ["reel","mount","sync","witness","tag"]:continue
+  if not story.has(id):return id
+ return "exit"
+
+func missed():
+ for i in Casebook.CALLS.size():
+  if not story.has("answer"+str(i)):return i
+ return -1
+
+func active_call():
+ var i=missed()
+ return i if i>=0 and story.get("seconds",0)>=(i+1)*INTERVAL else -1
+
+func next_clue():
+ var key=current_lead()
+ var i=missed()
+ if i>=0 and key=="exit":return Casebook.CALLS[i]
+ return Casebook.LEADS[key]
+
 func task():
- if not owns_light():return t("خذ المصباح عن الأرض قرب الكرسي المكسور","Pick up the flashlight beside the broken chair")
- if not stage:return t("اقترب من الباب المضيء في آخر القاعة","Approach the lit door across the hall")
- if not story.has("entered"):return t("افتح الباب بنفسك بمفتاح التفاعل","Open the door with E")
- if not story.has("bell"):return t("الأرضي  •  اضغط الجرس النحاسي على مكتب الاستقبال","G  •  Ring the brass bell at reception")
- if not story.has("badge") or not story.has("fuse"):return t("القبو  •  افتح درج الأمن ٢ وخذ البطاقة والمصهر","B  •  Open security drawer 2. Take both badge and fuse")
- if not story.has("power"):
-  if not story.has("insert"):return t("القبو  •  جهّز المصهر وركّبه في لوحة غرفة الكهرباء","B  •  Equip the fuse. Fit it into the panel inside Power")
-  return t("القبو  •  اسحب القاطع الأحمر بجانب المصهر","B  •  Pull the red switch next to the fuse")
- if not story.has("crowbar"):return t("القبو  •  خذ العتلة الحمراء من طاولة المولّد","B  •  Pick up the red pry bar on the generator workbench")
- if not story.has("call") and not story.has("band") and not story.has("file"):return t("الأرضي  •  ارفع سماعة الهاتف بجوار باب الخروج","G  •  Pick up the wall phone beside the exit")
- if not story.has("band"):return t("الأول  •  خذ السوار من طرف السرير ١٤ في العنبر","1  •  Take the wristband at the foot of bed 14")
- if not story.has("recording") and not story.has("file"):return t("الأول  •  خذ المسجّل من الطاولة مقابل الأسرّة","1  •  Take the recorder from the desk opposite the beds")
- if not freed(0) or not freed(1):
+ var key=current_lead()
+ var i=missed()
+ var row=Casebook.CALLS[i] if i>=0 and key=="exit" else Casebook.LEADS[key]
+ var line=t(row[1],row[2])
+ if key=="exit" and i>=0 and active_call()<0:
+  line=t("النداء القادم","Next call")+"   "+call_time(i)+"   ·   "+line
+ if key=="nails":
   var count=0
-  for i in 4:count+=int(story.has("nail"+str(i)))
-  return t("الأول  •  جهّز العتلة وانزع مسامير باب الأرشيف","1  •  Equip the pry bar and pull the archive nails")+"   %d / 4"%count
- if not story.has("file"):return t("الأول  •  خذ أمر النقل من مكتب الأرشيف","1  •  Take the transfer order on the archive desk")
- if not story.has("key"):return t("الثاني  •  افتح البراد ١٤ بالمشرحة وخذ المفتاح","2  •  Pull out cold drawer 14. Take the key inside")
- if not story.has("unsealed"):return t("الثاني  •  جهّز المفتاح وافتح السجل على يمين البرادات","2  •  Equip the key and unlock the register to the right of the drawers")
- if not story.has("matched"):return t("الثاني  •  جهّز سوار نادر وطابقه مع السجل المفتوح","2  •  Select Nadir’s band and match it to the open register")
- if not story.has("named"):return t("الثاني  •  راجع الطلب وسجّل اسم المريض في السجل","2  •  Review the petition and enter the patient’s name in the register")
- return t("الأرضي  •  افتح باب الخروج بجانب هاتف الاستقبال واعبره","G  •  Open the exit beside reception’s phone and walk through")
+  for n in 4:count+=int(story.has("nail"+str(n)))
+  line+="   %d / 4"%count
+ if key in ["torch","door","entered"]:return line
+ return LEVELS[row[0]+1]+"   ·   "+line
+
+func call_time(i):
+ return "03:%02d"%(10+int((i+1)*INTERVAL/60.))
 
 func direction_hint():
- var y=player.position.y
- var goal=0
- if story.has("bell") and (not story.has("power") or not story.has("crowbar")):goal=-1
- elif (story.has("call") or story.has("band") or story.has("file")) and not story.has("named"):goal=1 if not story.has("file") or not story.has("band") else 2
- if absf(goal*4-y)>1.3:
-  var up=goal*4>y
-  info("الدرج مقابل الأبواب الخضراء. اتبع سهم "+("الصعود ↑" if up else "النزول ↓")+" حتى "+["B","G","1","2"][goal+1],"Use the stairwell. Follow "+("↑ UP" if up else "↓ DOWN")+" to "+["B","G","1","2"][goal+1],6)
- elif goal==-1:info("مكتب الأمن مقابل الدرج. الخزانة وسطه. الكهرباء خلف الباب بجوار الضوء الأحمر.","Security faces the stairs. The cabinet is in the middle. Power is beside the red lamp.",6)
- elif goal==1:info("العنبر مقابل الدرج. الأرشيف عند نهاية الرواق خلف لوحين. بدّل الأدوات بعجلة الفأرة.","Ward opposite the stairs. Records behind two boards at the corridor end. Wheel selects tools.",6)
- elif goal==2:info("البراد ١٤ في الصف السفلي. قف جانبًا ليسحب الدرج بالكامل ثم انظر داخله.","14 is on the bottom row. Step back to let it slide out, then look down.",6)
- else:info(task(),task(),6)
+ state="hint"
+ panel("",.47)
+ var row=next_clue()
+ var floor_id=row[0]
+ var detail=t(row[3],row[4])
+ var route=t("الجناح ١٤","WARD 14")+"    /    "+night_clock()
+ if absf(floor_id*4.-player.position.y)>1.3:
+  var up=player.position.y<floor_id*4.
+  route+="    ·    "+(t("اصعد من يمين عمود الدرج","Take the right flight up") if up else t("انزل من يسار عمود الدرج","Take the left flight down"))+"   "+LEVELS[floor_id+1]
+ textlabel(menu,route,55,218,1170,53,19,Color("d4c7a5"))
+ rect(menu,563,281,154,1,Color("a98662"))
+ var headline=textlabel(menu,task(),40,313,1200,94,39,GOLD,1,true)
+ if headline.get_minimum_size().x>1170:headline.add_theme_font_size_override("font_size",30)
+ var body=textlabel(menu,detail,182,412,916,107,21,Color("eee9db"))
+ body.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ var i=missed()
+ if i>=0 and story.has("bell"):
+  var call=Casebook.CALLS[i]
+  var label=t("نداء محفوظ","Call waiting") if active_call()>=0 else t("النداء القادم","Next call")
+  textlabel(menu,label+"   "+call_time(i)+"    /    "+LEVELS[call[0]+1]+"   ·   "+t(call[1],call[2]),72,551,1136,41,17,Color("e7bc83"))
+  if current_lead()!="exit":
+   textlabel(menu,t(call[3],call[4]),45,591,1190,36,16,Color("d4c7a5"))
+ textlabel(menu,t("H    عودة","H    Return"),180,630,920,43,17,Color("aac0be"))
+
+
+# The call lamps are part of the room. Their state, like the reel and transfer
+# papers, is reconstructed solely from the current save.
+var call_points=[]
+var pulls=[]
+var table_lights=[]
+var projector_text
+var negative
+var projector_header
+var film_clock=0.
+var spool
+var valve_wheel
+var desk_lamps={}
+var chime_timer=-1.
+var chime_pos=Vector3.ZERO
+var flash_lamp
+var shift_label
+var terminal
+var last_display=-1
+
+func make_reel(parent):
+ cylinder(parent,Vector3.ZERO,.111,.044,dark3,V(PI/2,0,0))
+ for side in [-1,1]:
+  cylinder(parent,V(0,0,side*.025),.127,.008,brushed,V(PI/2,0,0))
+  ring(parent,V(0,0,side*.03),.123,.004,brass3)
+  for n in 6:
+   cylinder(parent,V(.077*cos(n*TAU/6),.077*sin(n*TAU/6),side*.029),.025,.004,ink,V(PI/2,0,0))
+  cylinder(parent,V(0,0,.033*side),.019,.009,steel3,V(PI/2,0,0))
+
+func call_point(p,yaw=0.,scale3=1.):
+ var i=call_points.size()
+ var root=mobile(add(self,Node3D.new(),p))
+ root.rotation.y=yaw
+ root.scale=Vector3.ONE*scale3
+ box(root,Vector3.ZERO,V(.178,.222,.063),brushed)
+ box(root,V(0,0,.034),V(.158,.202,.011),ink)
+ for n in 4:box(root,V(-.028,.051-.019*n,.041),V(.072,.009,.006),dark3)
+ cylinder(root,V(0,-.045,.055),.031,.037,brass3,V(PI/2,0,0))
+ var led=cylinder(root,V(.044,.045,.047),.013,.018,material("",Color("ffb849"),1,3.8),V(PI/2,0,0))
+ call_points.append(led)
+ var row=Casebook.CALLS[i]
+ register("echo"+str(i),root,V(0,0,.06),row[1],row[2],2.42)
+
+func case_props():
+ # Admissions. The visitor's date of birth and the ward's admission number
+ # are independent of bed assignment.
+ lamp_at(V(-10,0,-22.55),true)
+ counter_top(V(-9.7,0,-23.26),3.37)
+ model("binder_notebook",V(-10.52,1.027,-23.22),.14)
+ page("index",V(-9.48,1.04,-23.1),"إذن زيارة","Visitor pass","سامر ناصر. ٢٣ نيسان. زائر، مرافق نادر ناصر. رقم دخول نادر ٨٦١. كتبت الأم على الهامش «راجعوا تاريخ الميلاد».","Samir Nasser. 23 April. Visitor to Nadir Nasser, admission 861. A note from Mum in the margin reads “Check the birthday.”",[22])
+ model("desk_lamp_arm_01",V(-8.48,1.023,-23.5),-.71)
+ desk_lamps["admission"]=light(V(-8.61,1.65,-23.18),WARM,1.32,2.4)
+ register("admission",self,V(-8.48,1.31,-23.39),"مصباح القبول","Admissions lamp")
+ model("vintage_suitcase",V(-12.2,0,-21.2),.49)
+ solid(self,V(.89,.41,.58),V(-12.2,.205,-21.2))
+ for n in 3:
+  var s=V(-13.41,0,-20.96-1.42*n)
+  model("wooden_bookshelf_worn",s,PI/2)
+  solid(self,V(.67,2.,1.43),s+Vector3.UP)
+  for h in 4:box(self,s+V(.27,.204+h*.426,0),V(.29,.32,1.04),dark3 if h%2 else desk_wood)
+ # Hand over the call lead physically, at the end of each bed.
+ page("rota",V(-7.38,5.035,-23.19),"تسليم المناوبة","Handover","نادر ناصر، ٤ آب، ملف ٨٦١. بدء النداء من سرير ١٢. بعد نقله إلى ١٤ ظلّ المصباح الأول يومض. أعيدوا النداء بالترتيب.","Nadir Nasser, 4 August, chart 861. Call began at bed 12. The light stayed on after transfer to 14. Test both cords in order.",[39])
+ for j in 4:
+  var foot=V(-6.43-1.955*j+.48,4,-17.01)
+  cylinder(self,foot+V(0,.61,0),.017,1.22,brushed)
+  box(self,foot+V(0,1.24,0),V(.188,.165,.086),steel3)
+  var bulb=mobile(box(self,foot+V(0,1.246,.049),V(.134,.086,.016),material("",Color("ffb548"),1,2.02)))
+  var grip=mobile(add(self,Node3D.new(),foot+V(0,.997,.08)))
+  tube(grip,V(0,.265,0),Vector3.ZERO,.009,ivory3)
+  ring(grip,Vector3.ZERO,.058,.015,maroon)
+  register("pull"+str(j),grip,Vector3.ZERO,"اسحب حبل النداء  "+str(j+12),"Pull cord  "+str(j+12))
+  pulls.append([grip,bulb])
+ # Film sorting bench and records shelves.
+ counter_top(V(-6.46,4,-25.99),2.73)
+ field_item("reel",V(-6.58,5.067,-25.92),"بكرة العائلة","Family reel").rotation.x=-PI/2
+ model("vintage_video_camera",V(-7.22,5.04,-26),.64,.77)
+ for j in 3:
+  for side in [-1,1]:
+   for k in 4:
+    var origin=V(-8.73+j*2.35,4.264+.448*k,-29.39+.474*side)
+    for n in 7:
+     if (n+j+k)%5==0:continue
+     var center=origin+V(.171*(n-3),0,0)
+     box(self,center,V(.154,.365,.282),[rail,dark3,maroon,desk_wood][(j+n+k)%4])
+     box(self,center+V(0,.084,.144*side),V(.09,.097,.007),ivory3)
+     box(self,center+V(0,.087,.15*side),V(.06,.018,.006),ink)
+ lamp_at(V(11,4,-27.1),true,1.34)
+ counter_top(V(10,4,-28.43),2.45)
+ model("filmstrip_projector_8mm",V(9.58,5.029,-28.52),-.31,1.12)
+ spool=mobile(add(self,Node3D.new(),V(9.56,5.48,-28.21)))
+ make_reel(spool)
+ register("projector",self,V(9.59,5.28,-28.26),"جهاز العرض","Use projector")
+ var pos=V(10.7,5.13,-28.19)
+ box(self,pos,V(.467,.22,.326),ink)
+ cylinder(self,pos+V(0,.009,.17),.085,.06,brass3,V(PI/2,0,0))
+ mark(self,pos+V(0,.01,.205),"+1","+1",.0014).shaded=false
+ register("dial",self,pos+V(0,0,.2),"قدّم الصورة دقيقة","Advance film one minute")
+ box(self,V(10,5.97,-32.84),V(4.79,2.21,.096),ink)
+ box(self,V(10,5.97,-32.775),V(4.6,2.,.039),material("",Color("162223"),1,.58))
+ projector_header=mark(self,V(10,6.71,-32.74),"","",.0032,Color("d2c7af"))
+ projector_header.shaded=false
+ negative=add(self,MeshInstance3D.new(),V(9.03,5.875,-32.74))
+ negative.mesh=QuadMesh.new()
+ negative.mesh.size=Vector2(1.76,1.237)
+ negative.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ negative.material_override=ShaderMaterial.new()
+ negative.material_override.shader=preload("res://art/film.gdshader")
+ negative.material_override.set_shader_parameter("frame",preload("res://art/reel0.jpg"))
+ projector_text=mark(self,V(11.04,5.86,-32.73),"","",.0031,Color("fee1bb"))
+ projector_text.shaded=false
+ for i in 12:
+  box(self,V(7.96+i*.37,5.137,-32.745),V(.21,.084,.018),steel3)
+ for i in 3:
+  pos=V(8.52+1.54*i,4,-25.7)
+  model("dining_chair_02",pos,PI)
+  solid(self,V(.61,.96,.58),pos+V(0,.48,0))
+ # Viewing and cold room
+ var photo=V(-5.73,8.764,-17.165)
+ box(self,photo-V(0,.021,.063),V(.354,.375,.115),dark3)
+ light(photo+V(0,.61,.41),WARM,.54,1.8)
+ page("witness",photo,"ظهر الصورة","Back of the photo","أمسك سامر بقميص نادر حتى باب العمليات. دخلت الممرضة وحدها. قيل له إن نادر كان وحيدًا. في الزجاج أرى يد أمّي تمسك بيده.","Samir held Nadir’s shirt all the way to surgery. They said his brother went in alone. In the reflection I see Mum holding his hand.",[116,30]).rotation=V(-.02,.0,-.071)
+ for x in [-9.28,-3.18,4.27]:
+  var p=V(x,9.022,-28.34)
+  var id="lamp"+str([-9.28,-3.18,4.27].find(x))
+  if x== -3.18:continue
+  register(id,self,p,"مصباح التشريح","Theatre lamp")
+  box(self,p,V(.24,.116,.067),ink)
+  box(self,p+V(0,0,.042),V(.065,.092,.032),brass3)
+ register("xray",self,V(6.56,9.94,-37.62),"تفحّص صورة الأشعة","Inspect X-ray",2.55)
+ register("rock",self,V(-12,1.097,-12.1),"حرّك الكرسي","Rock the chair")
+ register("clock",self,V(1.97,2.27,-9.173),"اقرأ الساعة","Read the clock")
+ register("generator",self,V(-1.09,-3.21,-29.01),"افحص المولّد","Inspect generator")
+ register("desk",self,V(-3.23,1.29,-18.96),"مصباح الاستقبال","Reception lamp")
+ desk_lamps["desk"]=light(V(-3.17,1.51,-18.78),WARM,1.29,2.27)
+ # Call lamps are fastened to each station, never billboarded.
+ call_point(V(-11.92,-2.841,-19.67))
+ valve_wheel=mobile(add(self,Node3D.new(),V(4.81,-2.55,-30.46)))
+ tube(valve_wheel,V(0,0,-.192),Vector3.ZERO,.04,steel3)
+ ring(valve_wheel,Vector3.ZERO,.226,.025,maroon)
+ for j in 3:tube(valve_wheel,Vector3.ZERO,V(.22*cos(j*TAU/3),.22*sin(j*TAU/3),0),.017,maroon)
+ call_point(valve_wheel.position+V(0,0,.043),0,.72)
+ call_point(V(-8.26,1.12,-10.77),PI,.71)
+ box(self,V(-9.7,1.55,-24.76),V(.422,.61,.211),steel3,true)
+ for j in 5:box(self,V(-9.7,1.764-j*.026,-24.65),V(.289,.017,.024),ink)
+ call_point(V(-9.7,1.458,-24.618))
+ call_point(V(-8,5.111,-23.175),0,.54)
+ call_point(V(-12.69,4.713,-12.23),1.25,.68)
+ call_point(V(2.19,5.124,-30.41),0,.75)
+ call_point(V(-8.58,8.85,-20.846))
+ call_point(V(-3.18,9.023,-28.311),0,.6)
+ call_point(V(0,.83,-1.49),0,.73)
+ # Standalone status display on the desk. No screen overlays in the room.
+ var at=V(-4.84,1.25,-18.83)
+ box(self,at,V(.78,.44,.28),ink)
+ terminal=mark(self,at+V(0,.005,.146),"","",.00147,Color("aaf3de"))
+ terminal.shaded=false
+ register("terminal",self,at+V(0,0,.16),"سجلّ النداءات","Call log")
+ flash_lamp=light(V(10,6.21,-31.44),WARM,0,4)
+ shift_label=textlabel(ui,"",0,0,630,43,15,Color("e2be86"),2)
+ shift_label.visible=false
+
+func restore_case(d):
+ if not d.is_empty() and int(d.get("version",4))<5:
+  # No elapsed clock was recorded in 1.1. Preserve all old decisions. Don't
+  # lock returning players into another shift or conjure items in their bag.
+  for i in Casebook.CALLS.size():story["answer"+str(i)]=true
+  story.legacy=true
+  story.seconds=1800.
+ chime_timer=-1.
+ last_display=-1
+ film_clock=0.
+ negative.set_meta("last",7)
+ refresh_case()
+
+func refresh_case():
+ var minutes=int(story.get("dial",0))
+ var ready=story.has("sync")
+ var loaded=story.has("mount")
+ spool.visible=loaded
+ negative.visible=loaded
+ if loaded:negative.material_override.set_shader_parameter("frame",load("res://art/reel%d.jpg"%minutes))
+ projector_header.text=t("ملف ٨٦١     /     كاميرا الجناح","CHART 861   /   WARD CAMERA")
+ if ready:
+  projector_text.text=t("٠٣:١٧\nمفتاح العمليات","03:17\nTHEATRE KEY")
+ elif loaded:
+  projector_text.text=t("الصوت     03:17\nالصورة     03:%02d","AUDIO    03:17\nFILM       03:%02d")%(10+minutes)
+ else:projector_text.text=t("لا توجد بكرة","NO REEL")
+ flash_lamp.light_energy=2.3 if loaded else 0.
+ for j in 4:
+  pulls[j][1].visible=(j==0 and story.has("first_cord")) or (j in [0,2] and story.has("cord"))
+ for k in desk_lamps:desk_lamps[k].light_energy=0. if story.get("off"+k,false) else 1.38
+ for i in 3:table_lights[i].light_energy=0. if story.get("offlamp"+str(i),false) else 1.26
+ valve_wheel.rotation.z=PI*.5 if story.has("answer1") else 0.
+ terminal.text=night_clock()
+
+func time_tick(dt):
+ shift_label.visible=false
+ if state!="play" or loader.active:return
+ var sec=story.get("seconds",0.)+dt
+ story.seconds=sec
+ if film_clock>0.:
+  film_clock=maxf(0.,film_clock-dt)
+  var frame=7+clampi(int((7.-film_clock)/1.8),0,2)
+  if film_clock==0.:frame=7
+  if frame!=negative.get_meta("last",7):
+   negative.set_meta("last",frame)
+   negative.material_override.set_shader_parameter("frame",load("res://art/reel%d.jpg"%frame))
+ if chime_timer>=0.:
+  chime_timer-=dt
+  if chime_timer<0.:audio("key",-21,false,.62,chime_pos)
+ if int(sec)!=last_display:
+  terminal.text=night_clock()
+  if int(sec/INTERVAL)>int(maxi(0,last_display)/INTERVAL) and sec<=(INTERVAL*10+1):
+   var idx=clampi(int(sec/INTERVAL)-1,0,9)
+   chime_pos=cam.position-cam.basis.z*.66
+   audio("key",-19,false,.83,chime_pos)
+   chime_timer=.32
+   var row=Casebook.CALLS[idx]
+   if not closeup:info("نداء من الجناح     •     "+row[1],"Ward call     •     "+row[2],6.)
+  last_display=int(sec)
+ for i in call_points.size():
+  call_points[i].visible=sec>=(i+1)*INTERVAL and not story.has("answer"+str(i)) and fmod(sec,1.56)<1.07
+ if not story.has("bell") or closeup:return
+ var idx=missed()
+ if idx<0:return
+ var row=Casebook.CALLS[idx]
+ var pending=active_call()>=0
+ var dims=get_viewport().get_visible_rect().size
+ place(shift_label,dims.x-649,64,628,43)
+ shift_label.visible=pending or story.has("named")
+ shift_label.text=night_clock()+"   ·   "+(LEVELS[row[0]+1]+"   "+t(row[1],row[2]) if pending else t("النداء القادم   ","Next call   ")+call_time(idx))
+
+func extra_interact(id):
+ if id.begins_with("echo"):
+  var i=int(id.trim_prefix("echo"))
+  audio("click",-16,false,.84)
+  if i==8:toggle_bulb("lamp1")
+  if story.get("seconds",0.)<(i+1)*INTERVAL:
+   var stamp=call_time(i)
+   info("الخط صامت. موعد النداء   "+stamp,"The line is quiet until   "+stamp)
+   return true
+  var row=Casebook.CALLS[i]
+  story["answer"+str(i)]=true
+  silence()
+  sequence_voice(row[7])
+  info(row[5],row[6],7)
+  match i:
+   1:
+    create_tween().tween_property(valve_wheel,"rotation:z",PI*.5,.75)
+    audio("Gate_Open",-18,false,.6,valve_wheel.position)
+   2:audio("tick",-12,false,.52)
+   4:audio("Blood_Drip",-16,false,1.6)
+   5:audio("Gate_Open",-23,false,1.7)
+   6:story.offrecords=false;desk_lamps["records"].light_energy=1.38
+   7:audio("step2",-17,false,.88,cam.position+cam.basis.z*1.1)
+   9:audio("open",-18,false,.76,V(0,1.21,-9))
+  save()
+  return true
+ if id.begins_with("pull"):
+  var i=int(id.right(1))
+  var grip=pulls[i][0]
+  create_tween().tween_property(grip,"position:y",4.997,.39).from(4.898).set_trans(Tween.TRANS_BACK)
+  audio("key",-13,false,1.07+.079*i)
+  if story.has("cord"):return true
+  if i==0:
+   story.first_cord=true
+   info("نداء ١٢. أُحيل إلى سرير آخر.","Call 12. Transferred to another bed.")
+  elif i==2 and story.has("first_cord"):
+   story.cord=true
+   sequence_voice([54,59])
+   info("السريران موصولان باسم واحد. نادر ناصر.","Both calls are under one name. Nadir Nasser.")
+  else:
+   story.erase("first_cord")
+   info("انقطع النداء. الترتيب في ورقة تسليم المناوبة بالاستراحة.","Call lost. Check the sequence on the break room handover.")
+  refresh_case()
+  save()
+  return true
+ if id in ["projector","dial"]:
+  audio("click",-14,false,1.16)
+  if not story.has("mount"):
+   if not story.has("reel"):info("البكرة على طاولة الفرز في الأرشيف.","The reel is on the sorting bench in Records.");return true
+   if held_id()!="reel":info("اختر البكرة من الحقيبة أولًا.","Select the reel in your bag first.");return true
+   bag.erase("reel")
+   equip("torch")
+   story.mount=true
+   sequence_voice([85,86])
+  elif story.has("sync"):film_clock=7.;sequence_voice([92,93])
+  elif id=="dial":
+   story.dial=(int(story.get("dial",0))+1)%10
+   spool.rotation.z+=.47
+  elif story.get("dial",0)==7:
+   story.sync=true
+   film_clock=7.
+   sequence_voice([87,88,89,90])
+   create_tween().tween_property(spool,"rotation:z",spool.rotation.z+TAU*3,5.)
+  else:info("صوت المزلاج يسبق حركة اليد. قدّم الصورة بالقرص.","The click comes before the hand moves. Advance the picture with the dial.")
+  refresh_case()
+  save()
+  return true
+ if id in desk_lamps or id in ["lamp0","lamp2"]:
+  toggle_bulb(id)
+  return true
+ match id:
+  "xray":info("رقم الملف ٨٦١. تاريخ الميلاد ٤ آب. في السجل ٢٣ نيسان.","Chart 861. Born 4 August. The register says 23 April.",6)
+  "rock":
+   var motion=create_tween()
+   for angle in [-.11,.074,-.039,.02,0.]:motion.tween_property(moving.rock,"rotation:x",angle,.49).set_trans(Tween.TRANS_SINE)
+   say(9)
+  "clock":info("ساعة الاستقبال    "+night_clock(),"Reception clock    "+night_clock())
+  "generator":
+   audio("Gate_Open",-20,false,.64)
+   if story.has("power"):info("الضغط مستقر.","Pressure steady.")
+   else:info("المصهر مفقود من لوحة الطوارئ.","The emergency board is missing a fuse.")
+  "terminal":
+   var i=missed()
+   if i<0:info("انتهت المناوبة. جميع النداءات مسجّلة.","End of shift. All calls are logged.")
+   else:
+    var row=Casebook.CALLS[i]
+    info(call_time(i)+"    ·    "+row[1],call_time(i)+"    ·    "+row[2])
+  _:return false
+ return true
+
+func toggle_bulb(id):
+ story["off"+id]=not story.get("off"+id,false)
+ audio("click",-18,false,1.23)
+ refresh_case()
 
 var patrol=0
 var actor_target=Vector3.ZERO
@@ -3310,11 +3818,12 @@ func ambience_tick(dt):
   effect.volume_db=-21.+linear_to_db(opt.amb*.01)
 
 func systems(dt):
+ time_tick(dt)
  performance_tick(dt)
  update_belt()
  meter_tick(dt)
  saved_mark.visible=state=="play" and time<mark_until and not voice.playing
- if state=="feed" and is_instance_valid(feed_view) and frame_count%5==0:feed_view.render_target_update_mode=SubViewport.UPDATE_ONCE
+ cctv_tick(dt)
  if state=="play":
   save_age+=dt
   if save_age>20 and player.is_on_floor() and danger<.25 and not closeup and pry_id=="" and runner_time<0:save()
@@ -3438,7 +3947,7 @@ func mission_tick(dt):
  encounters(dt)
  scare=maxf(danger,move_toward(scare,0.,dt*.6))
  find_target()
- if player.position.z< -26.32 and absf(player.position.x)<2.9 and absf(player.position.y)<.64 and story.has("named"):
+ if player.position.z< -26.32 and absf(player.position.x)<2.9 and absf(player.position.y)<.64 and required_key("exit")=="":
   finish_start()
 
 func finish_start():
@@ -3500,15 +4009,11 @@ func ending():
   panel([t("١   /   مناوبة أخرى","I    /    Another shift"),t("٢   /   النور في الممرّ","II    /    Hall light"),t("٣   /   نسخة طبق الأصل","III    /    Certified copy")][ending_id],.84)
   textlabel(menu,[t("قائمة الزوّار فارغة. على ورقة المناوبة توقيعك بخطّ طفل.","No visitors. Your signature on the rota, in a child’s handwriting."),t("تطلع الشمس. بقيت أمك عند السرير، وظلّ اسم أخيك غائباً عن السجلّ.","At dawn she is still beside you. Your brother’s name is still missing."),t("عند الصباح حملتما النسخة إلى السجلّ المدني. وللمرّة الأولى كُتب اسمه صحيحاً.","At dawn you took the copy to the registrar together. At last his name was right.")][ending_id],30,189,1220,85,21)
   textlabel(menu,t("النهايات المكتشفة","Endings found")+"     %d  /  3"%unlocked.size(),300,319,680,43,20,GOLD)
-  if readfile("turn").size():btn(t("العودة إلى أول قرار","Return to first decision"),407,396,466,54,func():start_run(readfile("turn")))
-  btn(t("قبل الباب الأخير","Before the last door"),407,466,466,54,func():start_run(readfile("before")))
+  if readfile("turn").size():btn(t("العودة إلى أول قرار","Return to first decision"),407,396,466,54,func():load_run(readfile("turn")))
+  btn(t("قبل الباب الأخير","Before the last door"),407,466,466,54,func():load_run(readfile("before")))
   btn(t("القائمة الرئيسية","Main menu"),407,536,466,54,main_menu)
 
 func building_detail():
- # Suspended direction boards, ceiling hangers and data conduits.
- for level in [-4,0,4,8]:
-  for side in [-1,1]:
-   tube(self,V(5.84,level+2.96,-17+side*2.84),V(5.84,level+3.67,-17+side*2.84),.024,steel3)
  for i in 2:
   var left=V(-13.54,11.27-i*.18,-22.02)
   tube(self,left,left+V(22.84,0,0),.059,brushed)
@@ -3526,7 +4031,7 @@ func building_detail():
  model("binder_notebook",V(-.791,1.023,-19.046),.3)
  model("wheelchair_01",V(4.782,0,-22.76),-.9)
  solid(self,V(.87,.86,.92),V(4.782,.43,-22.76))
- model("wall_clock",V(0,2.38,-9.173),PI,1.48)
+ model("wall_clock",V(1.97,2.27,-9.173),PI,1.48)
  for j in 4:
   model("cardboard_box_01",V(4.56+(j%2)*.73,-3.976,-28.3+.64*floori(j/2.)),.24*j)
  solid(self,V(1.52,.62,1.58),V(4.9,-3.69,-28.02))

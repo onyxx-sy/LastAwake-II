@@ -9,14 +9,20 @@ Import the project first. Run from game/ with an isolated user directory. The st
 
 ```sh
 export XDG_DATA_HOME="$PWD/../test-data"
+godot --headless --fixed-fps 60 --script ../extras/startup.gd
+godot --headless --fixed-fps 60 --script ../extras/routes.gd
 godot --headless --fixed-fps 60 --script ../extras/path.gd
 godot --headless --fixed-fps 60 --script ../extras/logic.gd
 godot --headless --fixed-fps 60 --script ../extras/circuits.gd
 godot --headless --script ../extras/test.gd
 ```
 
-- path.gd checks both directions on every staircase and door, then tests aiming at 47 targets from reachable standing positions.
-- logic.gd exercises the story, manual interactions, save round trips and three ending branches in both languages.
+- startup.gd runs the boot scene and the menu loading transition.
+- routes.gd samples walkable floor space at 34 cm intervals with the player capsule and checks sight lines from the connected area on each level. It assumes doors are open and drawers 2 and 14 are extended.
+- path.gd checks both directions on every staircase and door, then tests aiming at 80 targets from reachable standing positions.
+- logic.gd exercises the story, manual interactions, save round trips and three ending branches in both languages. It advances the simulated shift clock near the final call boundary and checks importing an older checkpoint.
 - circuits.gd exercises the 15 drawers at 20, 60 and 144 simulation steps per second, obstruction, cancelling a nail pull and paper language changes.
 - test.gd uses a recorded signal on the muted audio bus. Test with an actual device separately.
 - For screenshots run world.gd with a display and LAST_AWAKE_QA set to an existing output directory ending with a slash. To capture the opening, use --fixed-fps 24 --write-movie intro.avi --script ../extras/intro_preview.gd.
+
+To regenerate the film stills, run negatives.gd with a display and LAST_AWAKE_QA set to an output directory ending in a slash. Review reel0.jpg through reel9.jpg before copying them into game/art/.

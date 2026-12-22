@@ -11,8 +11,10 @@ config_version=5
 [application]
 
 config/name="LastAwake - II"
-config/version="1.1.0"
-run/main_scene="res://main.tscn"
+config/version="1.2.0"
+run/main_scene="res://boot.tscn"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.018, 0.024, 0.029, 1)
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://art/emblem.svg"
 config/windows_native_icon="res://art/emblem.ico"

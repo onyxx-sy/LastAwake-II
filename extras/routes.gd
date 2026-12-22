@@ -1,0 +1,80 @@
+extends SceneTree
+# Search accessible floor space with the player's capsule. Each destination
+# must be aimable from a point connected to its floor's stair landing.
+var g
+var cells={}
+var missed=[]
+const GRID=.34
+func _initialize():call_deferred("test")
+func point(x,z,y):return Vector3(x*GRID,y+.035,z*GRID)
+func search(y):
+ var open=[Vector2i(19,-44)]
+ var reached={}
+ var seen={}
+ var allowed=Rect2i(-45,-113,89,156)
+ var query=PhysicsRayQueryParameters3D.new()
+ query.collision_mask=1
+ query.exclude=[g.player.get_rid()]
+ var space=g.get_world_3d().direct_space_state
+ while open.size():
+  var k=open.pop_back()
+  if k in seen:continue
+  seen[k]=true
+  if not allowed.has_point(k):continue
+  var base=point(k.x,k.y,y)
+  query.from=base+Vector3.UP*.15
+  query.to=base-Vector3.UP*.14
+  if space.intersect_ray(query).is_empty():continue
+  if g.player.test_move(Transform3D(Basis.IDENTITY,base),Vector3.ZERO):continue
+  reached[k]=base
+  for dir in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+   if not seen.has(k+dir):open.append(k+dir)
+ print("Connected cells ",y," ",reached.size())
+ cells[y]=reached
+func can_aim(id):
+ var target=g.targets[id]
+ var pos=target[0].to_global(target[1])
+ var y=4*floori((pos.y+.24)/4.)
+ var delta=Vector2i(roundi(pos.x/GRID),roundi(pos.z/GRID))
+ for a in range(-7,8):
+  for b in range(-7,8):
+   var k=delta+Vector2i(a,b)
+   if not cells[y].has(k):continue
+   var base=cells[y][k]
+   if base.distance_to(pos)>3.:continue
+   for h in [1.6,.79]:
+    var view=base+Vector3.UP*h
+    if view.distance_to(pos)>target[4]:continue
+    if absf(view.direction_to(pos).y)>.98:continue
+    g.cam.position=view
+    g.cam.look_at(pos)
+    g.find_target()
+    if g.focus==id:return true
+ return false
+func test():
+ g=load("res://main.tscn").instantiate()
+ root.add_child(g)
+ g.replay_test=true
+ g.start_run()
+ g.wake()
+ g.set_process(false)
+ g.set_physics_process(false)
+ g.stage=1
+ for d in g.doors.values():
+  d.goal=1.
+  d.turn=.94
+ for id in g.drawers:g.drawers[id].want=1. if id in ["drawer1","cold14"] else 0.
+ for j in 128:g.move_parts(.02)
+ for i in 4:await physics_frame
+ for y in [-4,0,4,8]:search(y)
+ for id in g.targets:
+  if g.usable(id) and not can_aim(id):missed.append(id)
+ print("Unreachable from landings ",missed)
+ for child in g.get_children():
+  if child is AudioStreamPlayer or child is AudioStreamPlayer3D:child.stop()
+ for n in 14:
+  OS.delay_msec(12)
+  await process_frame
+ g.free()
+ await process_frame
+ quit(int(not missed.is_empty()))

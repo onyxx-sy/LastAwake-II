@@ -50,7 +50,9 @@ func test():
  g.silence()
  for child in g.get_children():
   if child is AudioStreamPlayer or child is AudioStreamPlayer3D:child.stop()
- await create_timer(.2).timeout
+ for n in 14:
+  OS.delay_msec(12)
+  await process_frame
  g.free()
  await process_frame
  quit(int(not failures.is_empty()))

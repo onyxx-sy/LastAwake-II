@@ -127,3 +127,6 @@ https://huggingface.co/hexgrad/Kokoro-82M
 https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
 https://github.com/thewh1teagle/kokoro-onnx
 All takes are synthesized with dialogue processing and amplitude envelopes for facial animation. Model weights are not included. Other speech files retain the earlier attributions.
+
+TITLE LETTERING
+Cinzel, Copyright 2020 The Cinzel Project Authors. Wordmark converted to outlines. SIL Open Font License 1.1 included in CINZEL.txt.
