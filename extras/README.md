@@ -32,3 +32,28 @@ To regenerate the film stills, run negatives.gd with a display and LAST_AWAKE_QA
 After faces.py run sculpt.py once, then kick.py /path/to/74_04.bvh from extras/ with NumPy, SciPy and bvh installed. These tools update the actor meshes and bake the right leg from CMU subject 74, trial 04 to strike.gltf and strike.bin. See game/licenses/ATTRIBUTION.txt for the source and credits. The game already includes the baked output.
 
 Run review.gd with LAST_AWAKE_QA set to an output directory ending with a slash to capture the cast, inventory, new rooms, street and individual moments of the kick. thumbnails.gd renders the models for the inventory.
+
+## Android
+
+Use Godot 4.4.1 Standard and its Android release template. Configure Java and the Android SDK in Godot. From the repository root, stage a disposable project so the Windows imports stay unchanged. Choose an empty directory outside game/. The staged project keeps the source artwork intact and limits imported mipmapped textures to 1024 px, with a 2048 px skyline.
+
+```sh
+python3 extras/android.py build/phone
+godot --headless --path build/phone --import
+godot --headless --path build/phone --export-release Android ../unsigned.apk
+python3 extras/android_icon.py build/unsigned.apk
+zipalign -P 16 -f 4 build/unsigned.apk build/aligned.apk
+apksigner sign --ks "$ANDROID_KEYSTORE" --ks-key-alias lastawake --out build/LastAwake-II-v1.3.0-Android.apk build/aligned.apk
+apksigner verify --verbose build/LastAwake-II-v1.3.0-Android.apk
+```
+
+Sign in a trusted environment. Keep the release keystore and its password outside the repository. Existing Android installs require the original signer, the same package name and an increased version code for the next update.
+
+For desktop simulation from game/ use a separate user directory as above. The touch test exercises two concurrent contacts, quick slots, tool holds, page zoom, hints and menus. The story test can drive the touch actions in both languages.
+
+```sh
+godot --headless --fixed-fps 60 --script ../extras/touch.gd -- --touch-test
+godot --headless --fixed-fps 60 --script ../extras/logic.gd -- --touch-test
+```
+
+For layout captures use a display without --headless and set LAST_AWAKE_QA to an existing output directory ending in a slash. Check device-specific performance, interruptions and installation separately on physical hardware.

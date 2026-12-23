@@ -45,6 +45,12 @@ Move with WASD. Shift runs, C or Ctrl crouches, E or left click interacts, F tog
 
 Follow the current objective at the top right. B is Security and Power, G is Reception, 1 holds the ward and records, and 2 houses the mortuary. Face the stair pillar. Go right to climb and left to descend. In Security press E on the brass button beneath a monitor to cycle channels. Watch the actual screens. The game saves every 20 seconds when safe on solid ground and at story milestones. Optional local microphone detection is off by default. In the first-floor ward, the doctor can hear loud sounds and running. No microphone audio is recorded or sent.
 
+### Android ARM64
+
+على أندرويد، العب بالعرض. اسحب على اليسار للمشي وعلى اليمين للنظر. اضغط على «ركض» أو «انحنِ» للتبديل، أو اضغط على مربع الغرض لحمله. استخدم «حقيبة» لعرض كل الأغراض، و«تفاعل» عند التصويب على شيء قريب. اضغط مطوّلًا لانتزاع المسمار. عند قراءة ورقة، اسحب لتدويرها وباعد بين إصبعين للتكبير. «إعادة» تُرجع الورقة إلى الحقيبة. من زر الإيقاف أعلى اليسار يمكنك الحفظ وتعديل الإعدادات. صوت حركة اللاعب يؤثّر في الطبيب. هذه النسخة لا تستخدم الميكروفون.
+
+Play in landscape on Android ARM64. Drag on the left to walk, on the right to look. Toggle Run or Duck. Tap an item in the bottom belt or select it from Bag. Aim and tap Use, holding it to pry a nail. Drag to turn a document and pinch to zoom. Tap Lower to return it. Pause in the upper left to save or change settings. The doctor responds to movement. This build does not request the microphone or network permission.
+
 ## Development
 
 Open game/project.godot in Godot 4.4.1 Standard, let imports finish and press F5. For export, install the matching Windows x64 template and configure rcedit for the icon and Windows version metadata. Use Wine with rcedit on Linux. Export the Windows Desktop preset with the PCK embedded.

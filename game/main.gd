@@ -442,12 +442,19 @@ func waiting_room():
   for h in [4.1,4.35,4.67]:
    box(self,V(x,h,2.43),V(.15,.14,22.9),steel)
 
+var touch_mode=OS.get_name()=="Android" or "--touch-test" in OS.get_cmdline_user_args()
+var pad
+
 func _ready():
  rng.seed=317
+ if touch_mode:
+  opt.merge({"scale":75,"smart":1,"floor":55,"target":0,"limit":0,"shadow":1,"aa":0,"dust":0,"grain":0,"draw":0,"sens":50},true)
+  get_tree().quit_on_go_back=false
  replay_test=args.has("test") and not OS.get_environment("LAST_AWAKE_QA").is_empty()
  var saved=readfile("config")
  for key in opt:
   if saved.has(key):opt[key]=int(saved[key])
+ if touch_mode:opt.mic=0
  if replay_test:
   opt.scale=95
   opt.aa=0
@@ -528,6 +535,14 @@ func _ready():
   dust.append(d)
  build_ui()
  build_hospital()
+ if touch_mode:
+  pad=add(ui,preload("res://touch.gd").new())
+  pad.attach(self)
+  saved_mark.position=Vector2(45,146)
+  performance.position=Vector2(270,43)
+  dot.add_theme_font_size_override("font_size",24)
+  objective.add_theme_font_size_override("font_size",21)
+  prompt.add_theme_font_size_override("font_size",23)
  rainfall=audio("rain",-19,true)
 
  air=audio("breath",-20,true)
@@ -618,7 +633,7 @@ func writefile(slot,d):
  if DirAccess.rename_absolute(tmp,path)!=OK:push_warning("Could not commit "+slot)
 
 func apply_settings(window=false):
- if window and not replay_test:
+ if window and not replay_test and not touch_mode:
   DisplayServer.window_set_mode([DisplayServer.WINDOW_MODE_WINDOWED,DisplayServer.WINDOW_MODE_FULLSCREEN,DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN][opt.screen])
   if opt.screen!=1:
    DisplayServer.window_set_size(RES[opt.res])
@@ -900,12 +915,12 @@ func pause_menu():
  btn(t("تحميل","Load"),445,312,390,50,func():slots(false))
  btn(t("الإعدادات","Settings"),445,376,390,50,func():settings(0))
  btn(t("القائمة الرئيسية","Main menu"),445,440,390,50,main_menu)
- textlabel(menu,t("حركة  WASD     •     ركض  Shift     •     تفاعل  E     •     مصباح  F     •     تلميح  H","WASD   Move     •     Shift   Run     •     E   Interact     •     F   Light     •     H   Hint"),40,579,1200,56,19,GOLD)
+ textlabel(menu,t("يسار للحركة     •     يمين للنظر     •     المس غرضًا لحمله     •     ثبّت زر التفاعل لنزع المسمار","Left to move     •     Right to look     •     Tap an item to equip     •     Hold Use to pry") if touch_mode else t("حركة  WASD     •     ركض  Shift     •     تفاعل  E     •     مصباح  F     •     تلميح  H","WASD   Move     •     Shift   Run     •     E   Interact     •     F   Light     •     H   Hint"),40,579,1200,56,19,GOLD)
 
 func resume():
  state=prev
  menu.visible=false
- Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+ if not touch_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 func slots(saving):
  if state!="slots":settings_origin=state
@@ -979,6 +994,7 @@ func explain_settings(tab):
  help_text=textlabel(menu,"",118,538,1040,54,17,Color("98c6be"))
  help_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
  help_text.text=t("مرّر المؤشر على علامة الاستفهام بجانب الخيار لشرح وظيفته.","Hover over a question mark beside an option for an explanation.")
+ if touch_mode:help_text.text=t("المس علامة الاستفهام بجانب الخيار لشرح وظيفته.","Tap the question mark next to a setting to learn more.")
  if tab==5:
   option_help("mic")
   var name=AudioServer.input_device
@@ -997,8 +1013,8 @@ func settings(tab):
  state="settings"
  last_tab=tab
  panel(t("الإعدادات","Settings"),.9)
- for i in 6:
-  btn([t("العرض","Display"),t("الرسوم","Graphics"),t("الصوت","Sound"),t("اللعب","Game"),t("الأداء","Performance"),t("الميكروفون","Microphone")][i],103+i*180,132,174,48,settings.bind(i),tab==i)
+ for i in (5 if touch_mode else 6):
+  btn([t("العرض","Display"),t("الرسوم","Graphics"),t("الصوت","Sound"),t("اللعب","Game"),t("الأداء","Performance"),t("الميكروفون","Microphone")][i],(193 if touch_mode else 103)+i*180,132,174,48,settings.bind(i),tab==i)
  var rez=[]
  for r in RES:rez.append(str(r.x)+" × "+str(r.y))
  var rows=[
@@ -1009,6 +1025,8 @@ func settings(tab):
  [["smart",t("دقّة ديناميكية","Adaptive resolution")],["target",t("الإطارات المستهدفة","Target FPS"),["30","45","60","90"]],["floor",t("أدنى دقة ديناميكية","Minimum scale"),50,90,5],["draw",t("مدى الرؤية","View distance"),["24 m","40 m","65 m"]],["meter",t("عداد الأداء","Performance HUD")],["haze",t("كثافة الضباب","Mist density"),[t("خفيف","Thin"),t("متوسط","Medium"),t("كثيف","Dense")]]],
  [["mic",t("السماح بسماع الميكروفون","Allow microphone")],["threshold",t("الحساسية بالديسيبل تحت الصفر","Sensitivity below 0 dB"),20,60,1]]
  ][tab]
+ if touch_mode and tab==0:rows=rows.slice(2,5)
+ if touch_mode and tab==3:rows[1][1]=t("حساسية اللمس","Touch sensitivity")
  for i in rows.size():
   var row=rows[i]
   var y=189+i*57
@@ -1036,6 +1054,8 @@ func change(row,dir):
 
 func info(a,b,length=4):
  notice.text=t(a,b)
+ if touch_mode:
+  notice.text=notice.text.replace(" أو بعجلة الفأرة","").replace(" أو بالعجلة","").replace("بعجلة الفأرة أو من الحقيبة","من الحقيبة").replace("with Tab or the wheel","from the bag")
  hint_time=length
 
 func _exit_tree():
@@ -1046,6 +1066,17 @@ func _exit_tree():
    child.stream=null
 
 func _notification(what):
+ if what==NOTIFICATION_WM_GO_BACK_REQUEST and is_instance_valid(pad):
+  if state=="menu":get_tree().quit()
+  elif closeup:pad.action("lower")
+  else:
+   var key=InputEventKey.new()
+   key.pressed=true
+   key.physical_keycode=KEY_ESCAPE
+   _input(key)
+ if what==NOTIFICATION_APPLICATION_PAUSED and is_instance_valid(pad):
+  pad.cancel()
+  if state=="play":pause_menu()
  if what==NOTIFICATION_APPLICATION_FOCUS_OUT and state=="play" and not replay_test:pause_menu()
 
 func _physics_process(dt):
@@ -1055,13 +1086,14 @@ func _physics_process(dt):
  if Input.is_physical_key_pressed(KEY_S):move.z+=1
  if Input.is_physical_key_pressed(KEY_A):move.x-=1
  if Input.is_physical_key_pressed(KEY_D):move.x+=1
+ if touch_mode:move=V(pad.stick.x,0,pad.stick.y)
  if stamina<=.05:exhausted=true
  if stamina>1.3:exhausted=false
- crouch_want=Input.is_physical_key_pressed(KEY_CTRL) or Input.is_physical_key_pressed(KEY_C)
- var sprint=not crouch_want and Input.is_physical_key_pressed(KEY_SHIFT) and not exhausted and move.length()>0
+ crouch_want=pad.crouch if touch_mode else (Input.is_physical_key_pressed(KEY_CTRL) or Input.is_physical_key_pressed(KEY_C))
+ var sprint=not crouch_want and (pad.sprint if touch_mode else Input.is_physical_key_pressed(KEY_SHIFT)) and not exhausted and move.length()>0
  stamina=clampf(stamina+dt*(-1 if sprint else .49),0,4)
  var fall_speed=player.velocity.y
- player.velocity=move.normalized().rotated(Vector3.UP,facing)*(4.15 if sprint else 1.28 if crouch_want else 2.45)
+ player.velocity=move.limit_length(1.).rotated(Vector3.UP,facing)*(4.15 if sprint else 1.28 if crouch_want else 2.45)
  player.velocity.y=-.23 if player.is_on_floor() else maxf(-16.,fall_speed-9.81*dt)
  player.move_and_slide()
  if story.has("sealed") and absf(player.position.y)<1. and absf(player.position.x)<1.48:player.position.z=minf(-9.51,player.position.z)
@@ -1404,6 +1436,18 @@ func _process(dt):
  objective.visible=state in ["play","intro"] and not closeup and kick_age<0
  objective.text=t("تخطّي     Space","Skip     Space") if state=="intro" else task()
  subtitles.visible=active
+ if touch_mode:
+  pad.sync()
+  if state=="intro":objective.visible=false
+  if closeup:prompt.visible=false
+  if state=="play":
+   var dims=get_viewport().get_visible_rect().size
+   subtitles.position=Vector2((dims.x-730)*.5,dims.y-170)
+   subtitles.size.x=730
+   subtitles.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+  else:
+   subtitles.position=(get_viewport().get_visible_rect().size-Vector2(1280,720))*.5+Vector2(20,557)
+   subtitles.size.x=1240
  air.volume_db=linear_to_db(opt.fx*.01)+(-29+scare*12+(4-stamina)*1.75 if fps else -75)
 
 func preset(high):
@@ -2995,6 +3039,10 @@ func save(slot="auto"):
  writefile(slot,{"version":6,"story":story,"bag":bag,"selected":held_id(),"x":x.x,"y":x.y,"z":x.z,"stage":stage,"facing":facing,"pitch":pitch,"flash":flashlight,"doors":opened,"drawers":ext,"date":Time.get_datetime_string_from_system(false,true)})
 
 func start_run(d={}):
+ if touch_mode:
+  pad.cancel()
+  pad.sprint=false
+  pad.crouch=false
  clear_action()
  close_feed()
  stop_mic()
@@ -3071,7 +3119,7 @@ func start_run(d={}):
  restore_case(d)
  refresh_items()
  refresh_power()
- Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+ if not touch_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 func wake():
  state="play"
@@ -3081,7 +3129,8 @@ func wake():
  reveal=0
  veil.color=Color.BLACK
  say(3)
- info("تحرّك WASD     •     تفاعل E     •     المصباح F     •     الحقيبة Tab","WASD   Move     •     E   Interact     •     F   Light     •     Tab   Bag",6)
+ if touch_mode:info("اسحب يسار الشاشة للمشي ويمينها للنظر. وجّه النقطة واضغط تفاعل.","Drag left to walk, right to look. Aim the dot and tap Use.",6)
+ else:info("تحرّك WASD     •     تفاعل E     •     المصباح F     •     الحقيبة Tab","WASD   Move     •     E   Interact     •     F   Light     •     Tab   Bag",6)
  save()
 
 func door_scene():
@@ -3261,6 +3310,11 @@ func refresh_items():
 
 func _input(e):
  if not is_instance_valid(loader) or loader.active or state=="loading":return
+ if touch_mode and is_instance_valid(pad):
+  if e is InputEventScreenTouch or e is InputEventScreenDrag:
+   if pad.handle(e):get_viewport().set_input_as_handled()
+   return
+  if e is InputEventMouseButton or e is InputEventMouseMotion:return
  var key=e.physical_keycode if e is InputEventKey and e.pressed and not e.echo else 0
  var click=e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT
  var wheel=0
@@ -3337,7 +3391,8 @@ func barricade():
 
 func advance_pry(dt):
  if pry_id=="":return
- var held=Input.is_physical_key_pressed(KEY_E) or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or pry_started
+ var held=pry_started or (pad.held.values().has("use") if touch_mode else (Input.is_physical_key_pressed(KEY_E) or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)))
+ if touch_mode:pad.queue_redraw()
  pry_age=clampf(pry_age+dt*(1. if held else -2.),0.,1.)
  pry_started=false
  if pry_age<=0.:
@@ -3452,7 +3507,7 @@ func find_target():
  if focus in drawers and drawers[focus].want>0:title=t("أغلق الدرج","Close drawer")
  if focus in drawers:title+="   "+(focus.trim_prefix("cold") if focus.begins_with("cold") else str(int(focus.right(1))+1))
  if focus.begins_with("nail"):title=t("اضغط باستمرار لانتزاع المسمار","Hold to pry out this nail")
- prompt.text="[ E ]   "+title
+ prompt.text=title if touch_mode else "[ E ]   "+title
 
 func swing(id):
  var d=doors[id]
@@ -3682,12 +3737,18 @@ func task():
  return LEVELS[row[0]+1]+"   ·   "+line
 
 
+func touch_hint(detail):
+ if opt.lang==0:
+  return detail.replace("بضغط E","بزر الإعادة").replace(" E،"," زر التفاعل،").replace(" E."," زر التفاعل.").replace(" E "," زر التفاعل ").replace("بعجلة الفأرة","من الحقيبة").replace("بالعجلة","من الحقيبة")
+ return detail.replace("Lower it with E.","Tap Lower to put it away.").replace("with Tab","from the bag").replace(" E."," Use.").replace(" E "," Use ").replace("with the wheel","from the bag")
+
 func direction_hint():
  state="hint"
  panel("",.47)
  var row=next_clue()
  var floor_id=row[0]
  var detail=t(row[3],row[4])
+ if touch_mode:detail=touch_hint(detail)
  var route=t("الجناح ١٤","WARD 14")+"    /    "+night_clock()
  if absf(floor_id*4.-player.position.y)>1.3:
   var up=player.position.y<floor_id*4.
@@ -3698,7 +3759,7 @@ func direction_hint():
  if headline.get_minimum_size().x>1170:headline.add_theme_font_size_override("font_size",30)
  var body=textlabel(menu,detail,182,412,916,107,21,Color("eee9db"))
  body.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
- textlabel(menu,t("H    عودة","H    Return"),180,630,920,43,17,Color("aac0be"))
+ textlabel(menu,t("المس للعودة","Tap to return") if touch_mode else t("H    عودة","H    Return"),180,630,920,43,17,Color("aac0be"))
 
 
 var call_points=[]
@@ -4728,4 +4789,3 @@ func visions_tick(dt):
   vision_id=-1
   vision_seen=false
   last_fright=3.
-

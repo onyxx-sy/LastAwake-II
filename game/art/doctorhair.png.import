@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6gkpjceyhjs0"
 path.s3tc="res://.godot/imported/doctorhair.png-a9cf8498151970d10287c461d2aada4b.s3tc.ctex"
+path.etc2="res://.godot/imported/doctorhair.png-a9cf8498151970d10287c461d2aada4b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/doctorhair.png"
-dest_files=["res://.godot/imported/doctorhair.png-a9cf8498151970d10287c461d2aada4b.s3tc.ctex"]
+dest_files=["res://.godot/imported/doctorhair.png-a9cf8498151970d10287c461d2aada4b.s3tc.ctex", "res://.godot/imported/doctorhair.png-a9cf8498151970d10287c461d2aada4b.etc2.ctex"]
 
 [params]
 

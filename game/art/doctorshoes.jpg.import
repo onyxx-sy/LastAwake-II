@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://jfh7f15wiry8"
 path.s3tc="res://.godot/imported/doctorshoes.jpg-e7b924015ec0b110bdc22ed2f8b312be.s3tc.ctex"
+path.etc2="res://.godot/imported/doctorshoes.jpg-e7b924015ec0b110bdc22ed2f8b312be.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/doctorshoes.jpg"
-dest_files=["res://.godot/imported/doctorshoes.jpg-e7b924015ec0b110bdc22ed2f8b312be.s3tc.ctex"]
+dest_files=["res://.godot/imported/doctorshoes.jpg-e7b924015ec0b110bdc22ed2f8b312be.s3tc.ctex", "res://.godot/imported/doctorshoes.jpg-e7b924015ec0b110bdc22ed2f8b312be.etc2.ctex"]
 
 [params]
 

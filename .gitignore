@@ -21,3 +21,12 @@ __pycache__/
 Thumbs.db
 .env
 .env.*
+
+# Local Android builds and signing material
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+*.p12
+/game/android/build/

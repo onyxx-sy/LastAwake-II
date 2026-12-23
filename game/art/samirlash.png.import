@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://w76wifp1bvsx"
 path.s3tc="res://.godot/imported/samirlash.png-8e4a951c5548bde994fc9e6faa34cdee.s3tc.ctex"
+path.etc2="res://.godot/imported/samirlash.png-8e4a951c5548bde994fc9e6faa34cdee.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/samirlash.png"
-dest_files=["res://.godot/imported/samirlash.png-8e4a951c5548bde994fc9e6faa34cdee.s3tc.ctex"]
+dest_files=["res://.godot/imported/samirlash.png-8e4a951c5548bde994fc9e6faa34cdee.s3tc.ctex", "res://.godot/imported/samirlash.png-8e4a951c5548bde994fc9e6faa34cdee.etc2.ctex"]
 
 [params]
 

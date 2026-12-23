@@ -8,12 +8,33 @@ func check(v,n):
   print("FAIL ",n)
 func tap(id):
  g.cooldown=0
- g.interact(id)
+ if not g.touch_mode:
+  g.interact(id)
+  return
+ g.focus=id
+ g.pad.sync()
+ check(g.pad.buttons.has("use"),"no touch action at "+id)
+ if not g.pad.buttons.has("use"):return
+ contact(g.pad.buttons.use[0],true)
+ if not id.begins_with("nail"):contact(Vector2.ZERO,false)
+func contact(p,down):
+ var ev=InputEventScreenTouch.new()
+ ev.position=p
+ ev.index=1
+ ev.pressed=down
+ g._input(ev)
 func collect_page(id):
  tap(id)
  check(g.closeup,"page "+id)
  press(KEY_E)
 func press(key):
+ if g.touch_mode:
+  g.pad.sync()
+  if key==KEY_TAB and g.state=="inventory":g.back();return
+  var id={KEY_TAB:"bag",KEY_E:"lower",KEY_H:"hint"}[key]
+  contact(g.pad.buttons[id][0] if g.pad.buttons.has(id) else Vector2(640,360),true)
+  contact(Vector2.ZERO,false)
+  return
  var ev=InputEventKey.new()
  ev.physical_keycode=key
  ev.pressed=true
@@ -89,7 +110,7 @@ func test():
   collect_page("index")
   tap("uv")
   check("uv" in g.bag,"safe")
-  for k in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+  for k in ([] if g.touch_mode else [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]):
    var e=InputEventMouseButton.new()
    e.button_index=k
    e.pressed=true
@@ -122,6 +143,7 @@ func test():
    Input.flush_buffered_events()
    tap("nail"+str(n))
    tick()
+   if g.touch_mode:contact(Vector2.ZERO,false)
   var up=InputEventMouseButton.new()
   up.button_index=MOUSE_BUTTON_LEFT
   up.pressed=false
