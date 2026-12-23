@@ -3,15 +3,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.3.0"><img src="docs/windows-link.svg" width="30%" alt="تحميل نسخة Windows x64"></a>
+  <a href="https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.4.0"><img src="docs/windows-link.svg" width="30%" alt="تحميل نسخة Windows x64"></a>
   &nbsp;
-  <a href="https://github.com/onyxx-sy/LastAwake-II/releases/download/android-v1.3.0/LastAwake-II-v1.3.0-Android.apk"><img src="docs/android-link.svg" width="30%" alt="تحميل APK لأجهزة Android ARM64"></a>
+  <a href="https://github.com/onyxx-sy/LastAwake-II/releases/download/android-v1.4.0/LastAwake-II-v1.4.0-Android.apk"><img src="docs/android-link.svg" width="30%" alt="تحميل APK لأجهزة Android ARM64"></a>
   &nbsp;
   <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><img src="docs/trailer-link.svg" width="30%" alt="شاهد الإعلان بالصوت — MP4"></a>
 </p>
 
 <p align="center">
-  <b>v1.3.0</b> &nbsp; · &nbsp; رعب نفسي وألغاز &nbsp; · &nbsp; لاعب واحد &nbsp; · &nbsp; العربية والإنجليزية
+  <b>v1.4.0</b> &nbsp; · &nbsp; رعب نفسي وألغاز &nbsp; · &nbsp; لاعب واحد &nbsp; · &nbsp; العربية والإنجليزية
   <br>
   <sub>فكرة وإخراج &nbsp; <strong>Ram Suleiman</strong></sub>
 </p>
@@ -34,7 +34,7 @@
 <p align="center">
   <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><img src="docs/ward14.webp" width="82%" alt="مقتطف من اللعب داخل قاعة الانتظار وغرفة الأمن"></a>
   <br>
-  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><b>▶ شاهد الإعلان بالصوت</b></a>
+  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><b>▶ شاهد إعلان v1.3.0 بالصوت</b></a>
   &nbsp; · &nbsp; <sub>20s &nbsp; / &nbsp; 6.4 MB &nbsp; / &nbsp; Arabic audio · English subtitles</sub>
 </p>
 
@@ -50,12 +50,20 @@
   تنقّل بين أربعة طوابق واستعمل ما تجمعه لحلّ الألغاز. يلتفت الطبيب إلى صوت ركضك، وقد يتغيّر الممرّ حين تدير ظهرك. من أول مكالمة هاتفية إلى آخر توقيع، تؤثر قراراتك في أيٍّ من <strong>ثلاث نهايات</strong> ستراها.
 </p>
 
+## جديد v1.4.0
+
+| ![منضدة فرز الغسيل](docs/laundry.jpg) | ![قائمة متابعة من داخل اللعبة](docs/runs.jpg) |
+| :---: | :---: |
+| **خلف غرفة الكهرباء**<br>لاحظ ما تركه العمّال بين الثياب. | **جولة لكل قرار**<br>سمّ كل جولة باسم تختاره ثم عد إليها من «متابعة». |
+
+يمكن أن تنتهي الحكاية في المستشفى نفسه. تتغيّر المشاهد والخطوات التي تلعبها بحسب ردّك على المكالمة، والورقة التي تحتفظ بها، والاسم الذي تكتبه في السجل.
+
 ## التحميل واللعب
 
-- **ويندوز 64 بت** &nbsp; [النسخة المضغوطة 95 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.3.0/LastAwake-II-v1.3.0-Windows-x64.7z) أو [ملف التشغيل 189 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.3.0/LastAwake-II-v1.3.0-Windows-x64.exe). يكفي ملف واحد. فكّ ضغط الأرشيف قبل التشغيل. ملف ويندوز غير موقّع رقميًا.
-- **أندرويد ARM64** &nbsp; [ملف APK الموقّع 106 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/android-v1.3.0/LastAwake-II-v1.3.0-Android.apk) · [صفحة إصدار الجوال](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.3.0). يتطلب OpenGL ES 3.0. جرى اختبار اللمس بالمحاكاة داخل المحرك، وما زال الأداء على هاتف فعلي بحاجة إلى اختبار.
+- **ويندوز 64 بت** &nbsp; [النسخة المضغوطة 123 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.4.0/LastAwake-II-v1.4.0-Windows-x64.7z) أو [ملف التشغيل 221 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.4.0/LastAwake-II-v1.4.0-Windows-x64.exe). يكفي ملف واحد. فكّ ضغط الأرشيف قبل التشغيل. ملف ويندوز غير موقّع رقميًا.
+- **أندرويد ARM64** &nbsp; [ملف APK الموقّع 136 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/android-v1.4.0/LastAwake-II-v1.4.0-Android.apk) · [صفحة إصدار الجوال](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.4.0). يتطلب OpenGL ES 3.0. جرى اختبار اللمس بالمحاكاة داخل المحرك، وما زال الأداء على هاتف فعلي بحاجة إلى اختبار.
 
-ابدأ **لعبة جديدة** لتجربة المسار كاملًا. للاحتفاظ بجولتك السابقة احفظها في خانة يدوية أولًا. يمكن متابعة الحفظ القديم، وقد يتخطّى بعض الألغاز الجديدة.
+ابدأ **لعبة جديدة** لتجربة المسار كاملًا. لكل جولة حفظها المستقل. من **متابعة** اختر الجولة أو اكتب لها اسمًا أو احذفها بعد التأكيد. تُنقل ملفات الحفظ السليمة تلقائيًا عند أول تشغيل للتحديث.
 
 <details>
 <summary><b>مفاتيح التحكم ونصائح البداية</b></summary>
@@ -69,7 +77,7 @@
 | اختيار غرض | <kbd>Tab</kbd> أو العجلة | المس صورة الغرض أو افتح الحقيبة |
 | التلميح | <kbd>H</kbd> | تلميح |
 
-اتبع الهدف الصغير أعلى اليمين. إذا توقّف الدرج قبل أن ينفتح بالكامل، تراجع خطوة. ولخلع لوحٍ خشبي، جهّز العتلة واستمر بالضغط على كل مسمار على حدة. يمكنك مراجعة الأوراق، بينما يعمل التسجيل مرة واحدة.
+بعد إغلاق التلميح اتبع النقطة الذهبية. يوجّهك السهم عند المنعطفات والدرج حتى يتغير الهدف أعلى اليمين. إذا توقّف الدرج قبل أن ينفتح بالكامل، تراجع خطوة. ولخلع لوحٍ خشبي، جهّز العتلة واستمر بالضغط على كل مسمار على حدة. يمكنك مراجعة الأوراق، بينما يعمل التسجيل مرة واحدة.
 
 [دليل اللعب الكامل](game/README.md) · [سجل التحديثات](CHANGELOG.md)
 
@@ -80,9 +88,9 @@
 
 **LastAwake II** is a first-person psychological horror game by **Ram Suleiman**. You fell asleep at home. Now a nurse’s recording and a security feed disagree by seven minutes. Your brother’s name is missing from the hospital register. His wristband was registered under yours.
 
-Explore four floors, develop an X-ray and piece together the night of the transfer. Decisions made along the way lead to three endings. Start a new game for the complete investigation. Back up older progress in a manual save first.
+Explore four floors, develop an X-ray and piece together the night of the transfer. Decisions made along the way lead to three endings. Start a new game for the complete investigation. Continue opens your list of independent, renamable saves. Your old slots are copied automatically. Close a clue and follow the gold marker until the objective changes.
 
-[Windows x64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.3.0) · [Android ARM64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.3.0) · [Watch the trailer](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4) · [Player guide](game/README.md)
+[Windows x64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.4.0) · [Android ARM64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.4.0) · [Watch the trailer](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4) · [Player guide](game/README.md)
 
 Use **E** to interact, **F** for the flashlight, **Tab** for your bag and **H** for a clue. On Android, drag on the left to walk and on the right to look. Tap a slot to equip an item and pinch to zoom in on a document.
 
@@ -95,7 +103,7 @@ The Windows executable is unsigned. The signed Android APK requires OpenGL ES 3.
 
 افتح [game/project.godot](game/project.godot) باستخدام **Godot 4.4.1 Standard**. انتظر اكتمال الاستيراد ثم اضغط <kbd>F5</kbd>. نماذج الشخصيات وحركاتها جاهزة للتشغيل.
 
-- [كود ويندوز عند الإصدار](https://github.com/onyxx-sy/LastAwake-II/tree/v1.3.0) · [كود إصدار أندرويد](https://github.com/onyxx-sy/LastAwake-II/tree/android-v1.3.0)
+- [كود ويندوز عند الإصدار](https://github.com/onyxx-sy/LastAwake-II/tree/v1.4.0) · [كود إصدار أندرويد](https://github.com/onyxx-sy/LastAwake-II/tree/android-v1.4.0)
 - [أدوات التحريك والاختبارات وبناء أندرويد](extras/README.md) · [دليل النشر](docs/RELEASING.md)
 - [مصادر الرسوم والصوت والحركة](game/licenses/ATTRIBUTION.txt) · [شروط الصوت العربي](game/licenses/ARABIC-VOICE.txt)
 
@@ -105,4 +113,4 @@ The Windows executable is unsigned. The signed Android APK requires OpenGL ES 3.
 
 <p align="center"><img src="docs/ward-line.svg" width="65%" alt=""></p>
 
-<p align="center" dir="rtl"><sub>تحتوي اللعبة على دماء وأضواء وامضة وأصوات مفاجئة. الميكروفون اختياري على ويندوز ويُقاس الصوت محليًا. لا تطلب نسخة الهاتف هذا الإذن.<br>هذه النسخة للاستخدام الشخصي غير التجاري.</sub></p>
+<p align="center" dir="rtl"><sub>تحتوي اللعبة على إصابات ظاهرة في المشرحة ودماء وأضواء وامضة وأصوات مفاجئة. الميكروفون اختياري على ويندوز ويُقاس الصوت محليًا. لا تطلب نسخة الهاتف هذا الإذن.<br>هذه النسخة للاستخدام الشخصي غير التجاري.</sub></p>

@@ -209,28 +209,45 @@ func test():
   tap("register")
   check(g.state=="choice","copy")
   g.resolve_choice("copy",1)
-  tap("register")
-  g.resolve_choice("named",1)
-  check(g.required_key("exit")=="" and "carbon" in g.bag,"register")
-  tap("exit")
-  tick()
-  for end in [0,1,2]:
-   g.story.named=2 if end==0 else 1
+  var point=g.readfile("auto")
+  for end in [0,2,1]:
+   g.start_run(point)
    g.story.call=1 if end==2 else 2
-   g.state="play"
-   g.player.position=Vector3(0,.01,-26.44)
-   g.play(.033)
-   check(g.state=="play","manual crash bar")
-   g.player.position=Vector3(0,.01,-31.44)
-   tap("release")
+   g.player.position=Vector3(5.83,8.02,-34.)
+   tap("register")
+   check(g.state=="choice","last choice")
+   g.resolve_choice("named",2 if end==0 else 1)
+   if end==1:
+    check(g.required_key("exit")=="" and "carbon" in g.bag,"register")
+    tap("exit")
+    tick()
+    g.player.position=Vector3(0,.01,-26.44)
+    g.play(.033)
+    check(g.state=="play","manual crash bar")
+    g.player.position=Vector3(0,.01,-31.44)
+    tap("release")
+   elif end==2:
+    check(g.current_lead()=="print" and g.required_key("exit")!="","appeal")
+    g.equip("carbon")
+    tap("projector")
+    check(g.current_lead()=="pair","print")
+    g.start_run(g.readfile("auto"))
+    for j in 3:tap("tv1")
+    check(g.current_lead()=="amend","feeds")
+    g.equip("carbon")
+    tap("terminal")
+    check(g.current_lead()=="callback","record")
+    g.player.position=Vector3(2.42,.01,-23.48)
+    tap("phone")
    check(g.state=="ending" and g.ending_id==end,"ending "+str(end))
-   for s in [.1,2.,4.7,6.,9.,15.,20.,23.]:
+   for s in [.1,2.,4.7,6.,9.,12.,15.,20.,23.,28.,31.]:
+    if g.state=="done":break
     g.timer=s
     g.silence()
     g.ending()
    check(g.state=="done","finished "+str(end))
    g.start_run(g.readfile("before"))
-   check(g.player.position.z> -25.,"checkpoint")
+   check(g.player.position.z> -25. or (end==0 and g.current_lead()=="named"),"checkpoint")
   var old=g.readfile("before")
   old.version=4
   for k in ["seconds","sync","answer5","log","witness","rota","index"]:old.story.erase(k)

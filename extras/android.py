@@ -14,7 +14,7 @@ for meta in (dest / 'art').rglob('*.import'):
     text = meta.read_text()
     if 'importer="texture"' not in text or 'mipmaps/generate=true' not in text:
         continue
-    ceiling = 2048 if meta.name == 'city.jpg.import' else 1024
+    ceiling = 4096 if meta.name == 'city.jpg.import' else 1024
     def limit(match):
         current = int(match[1]) or ceiling
         return 'process/size_limit=' + str(min(ceiling, current))

@@ -12,9 +12,10 @@ func go():
  g.opt.scale=100
  g.opt.lang=0
  g.opt.vsync=0
- g.opt.shadow=2
+ g.opt.shadow=1
  g.apply_settings()
- root.size=Vector2i(992,558)
+ root.size=Vector2i(800,450)
+ g.main_menu()
  g.replay_test=true
  await snap("menu")
  g.credits()
@@ -32,6 +33,12 @@ func go():
  g.silence()
  g.story.entered=true
  var views=[
+ ["operator",-10,8,-30.58,-9.3,9.17,-28.87],["registryseat",3.,8,-30.3,4.24,9.24,-27.86],
+ ["laundry",-7,-4,-27.1,-11,-3,-28.3],["wash",-10.89,-4,-26.91,-13.1,-3.15,-28.18],
+ ["linen",-10.6,-4,-26.47,-9.41,-3.1,-21.45],
+ ["tableA",-9,8,-26.91,-9.27,9.21,-28.96],["tableB",4.45,8,-25.72,4.27,9.21,-27.96],
+ ["lab",12.,8,-26.44,12.95,9.33,-29.47],["sterile",16.,8,-31.2,13.,9.,-34.],
+ ["quiet",-11.86,8,-17.25,-15.58,9.46,-18.16],["river",-12.63,0,-15,-19.2,1.9,-14.5],
  ["hall",1,0,9,0,1.1,-9],["lobby",1,0,-12,-2,1,-20],
  ["stairs",4,0,-17,9,1.3,-17],["stairdown",8.,0,-19,13,-1.2,-19],
  ["stairup",8,-4,-15,13,-1,-15],["b",4,-4,-17,-5,-2.62,-18],
@@ -72,6 +79,33 @@ func go():
  g.apply_settings()
  g.direction_hint()
  await snap("hint_en")
+ g.start_run()
+ g.wake()
+ g.veil.color.a=0
+ g.direction_hint()
+ g.prev="play"
+ g.resume()
+ await snap("route")
+ g.set_process(false)
+ for id in [0,1,2]:
+  g.start_run()
+  g.wake()
+  g.veil.color.a=0
+  g.stage=1
+  g.story.torch=true
+  g.bag=["torch"]
+  g.story.power=true
+  g.refresh_power()
+  g.reveal=1.
+  g.cam.position=Vector3(0,1.62,-31.5)
+  g.finish_start(id)
+  for sec in [[3.5],[3.1,6.51,15.2],[6.,10.,15.,20.,25.]][id]:
+   g.timer=sec
+   g._process(.01)
+   await snap("end"+str(id)+"-"+str(sec))
+ g.main_menu()
+ g.slots(false)
+ await snap("saves")
  g.silence()
  g.free()
  await process_frame

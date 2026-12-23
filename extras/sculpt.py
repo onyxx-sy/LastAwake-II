@@ -36,6 +36,31 @@ for role in ['samir','sleep','mother','doctor']:
    for j in range(4):np.add.at(w,(ids,joints[:,j]),ws[:,j])
    w/=w.sum(1,keepdims=True).clip(min=1e-8)
    for _ in range(3):w=.46*w+.54*(A@w/area)
+   # Keep the collar independent from jaw/head turns. Blend the cuff toward
+   # the forearm, so the wrist cannot drag the edge of the sleeve out.
+   w[:,1]+=w[:,2];w[:,2]=0
+   for bone in (8,14):
+    w[:,bone-1]+=w[:,bone]
+    w[:,bone]=0
+   # Blend loose panels toward the same weights across coincident seams.
+   from scipy.spatial import cKDTree
+   dist,near=cKDTree(uniq).query(uniq,k=7)
+   mix=np.exp(-(dist/.021)**2)
+   w=.37*w+.63*(w[near]*mix[:,:,None]).sum(1)/mix.sum(1,keepdims=True)
+   # Rest-space garment tint travels with the skin (no swimming or stretched
+   # shirt print on the legs, even in seated and kneeling poses).
+   top,bottom={'doctor':([.41,.46,.43],[.075,.082,.08]),'mother':([.155,.079,.063],[.054,.077,.081])}.get(role,([.144,.179,.195],[.042,.059,.071]))
+   t=np.clip((y-.015)/.026,0.,1.)[:,None]
+   color=t*top+(1-t)*bottom
+   rgba=np.c_[color[ids],np.ones(len(ids))].astype('<f4')
+   attr['COLOR_0']=len(g['accessors'])
+   g['accessors'].append(dict(bufferView=len(g['bufferViews']),componentType=5126,count=len(ids),type='VEC4'))
+   g['bufferViews'].append(dict(buffer=0,byteOffset=len(data),byteLength=rgba.nbytes,target=34962))
+   data=bytearray(data+rgba.tobytes())
+   # Rebind writable arrays after growing the buffer.
+   pos=read(attr['POSITION']);nor=read(attr['NORMAL'])
+   joints=read(attr['JOINTS_0']);ws=read(attr['WEIGHTS_0'])
+   mat['pbrMetallicRoughness']['baseColorFactor']=[1,1,1,1]
    order=np.argsort(-w,axis=1)[:,:4]
    weights=np.take_along_axis(w,order,axis=1)
    joints[:]=order[ids]
@@ -56,5 +81,6 @@ for role in ['samir','sleep','mother','doctor']:
   nor[:]=(nr/np.linalg.norm(nr,axis=1,keepdims=True).clip(min=1.e-10))[ids]
   q=g['accessors'][attr['POSITION']]
   q['min']=pos.min(0).tolist();q['max']=pos.max(0).tolist()
+ g['buffers'][0]['byteLength']=len(data)
  path.with_suffix('.bin').write_bytes(data)
  path.with_suffix('.gltf').write_text(json.dumps(g,separators=(',',':')))

@@ -65,8 +65,22 @@ func test():
   d.turn=.94
  for id in g.drawers:g.drawers[id].want=1. if id in ["drawer1","cold14"] else 0.
  for j in 128:g.move_parts(.02)
+ if "--bake" in OS.get_cmdline_user_args():
+  for door in g.doors.values():door.hit.collision_layer=0
  for i in 4:await physics_frame
  for y in [-4,0,4,8]:search(y)
+ if "--bake" in OS.get_cmdline_user_args():
+  var data={}
+  for y in cells:
+   var ids=[]
+   for cell in cells[y]:
+    if cell.x*GRID>7.72 and cell.y*GRID> -21. and cell.y*GRID< -13.:continue
+    ids.append((cell.y+113)*109+cell.x+54)
+   ids.sort()
+   data[str(y)]=ids
+  var out=FileAccess.open("res://waypoints.json",FileAccess.WRITE)
+  out.store_string(JSON.stringify(data))
+  out.close()
  for id in g.targets:
   if g.usable(id) and not can_aim(id):missed.append(id)
  g.story.cipher=true

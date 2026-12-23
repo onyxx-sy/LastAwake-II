@@ -2,6 +2,10 @@ extends RefCounted
 
 # level, short objective AR/EN, field cue AR/EN
 const LEADS={
+ "print":[1,"افحص النسخة تحت جهاز العرض","Backlight the petition","جهّز النسخة الكربونية. ادخل الأرشيف ومنه إلى غرفة العرض. ضع النسخة أمام عدسة الجهاز.","Equip the petition. Enter Projection through Records and use the projector lens."],
+ "pair":[-1,"طابق بثّ الاستقبال والمشرحة","Pair the two camera feeds","في الأمن اضبط شاشة اليسار على القناة 01 والوسطى على 02 بالأزرار تحت الزجاج. اضغط مجدداً للعودة إلى أول قناة.","In Security, use the buttons below the glass. Set the left TV to 01, the middle TV to 02. Channels wrap around."],
+ "amend":[0,"صحّح سجل الزوار","Correct the visitor log","جهّز نسخة الطلب وتوجّه إلى الشاشة الصغيرة في الطرف الأيسر من مكتب الاستقبال، قرب مصباح المكتب.","Equip the petition. Use the small terminal at the left end of Reception by the desk lamp."],
+ "callback":[0,"اتصل بأمّك","Call Mum back","الهاتف تحت الساعة بجوار باب الخروج في الطابق الأرضي. ارفع السماعة واسمع الاسمين.","Pick up the receiver under the clock beside the ground floor exit. Listen for both names."],
  "handle":[-1,"ابحث عن عجلة الصمام","Find the valve wheel","اتبع المواسير خلف الحاجز في غرفة الكهرباء إلى باب المغسلة. فتّش طاولة طيّ الشراشف تحت المصباح.","Follow the pipes around the partition in Power to Laundry. Check the linen sorting bench under the lamp."],
  "vent":[-1,"خفّض ضغط المولّد","Bleed the generator line","ثبّت عجلة الصمام على الأنبوب يمين لوحة المصهر. أدرها مرتين حتى تصل الإبرة للشريط الأخضر.","Fit the wheel to the pipe right of the fuse box. Turn it twice to bring the needle into the green."],
  "cipher":[0,"افتح خزانة القبول","Open the Admissions safe","عند نافذة الدرج المكسورة فوق الأرضي بقليل ثلاثة أرقام داكنة. أدر أقراص الخزانة في القبول من اليسار إلى اليمين واضغط المزلاج.","Look on the wall at the cracked stair window just above G. Read the stain from left to right. Set the three wheels in Admissions and push the latch."],

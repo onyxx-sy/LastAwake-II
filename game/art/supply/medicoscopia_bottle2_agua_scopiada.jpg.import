@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://diw23g6t57p2x"
+path="res://.godot/imported/medicoscopia_bottle2_agua_scopiada.jpg-590ff2a70c33588d331bca7356fb4316.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "9e328555ae6c0fab6a41a78cdc2c9dc2"
+}
+
+[deps]
+
+source_file="res://art/supply/medicoscopia_bottle2_agua_scopiada.jpg"
+dest_files=["res://.godot/imported/medicoscopia_bottle2_agua_scopiada.jpg-590ff2a70c33588d331bca7356fb4316.ctex"]
+
+[params]
+
+compress/mode=1
+compress/high_quality=false
+compress/lossy_quality=0.82
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
