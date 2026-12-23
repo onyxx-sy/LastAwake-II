@@ -3,75 +3,86 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.0"><img src="docs/windows-link.svg" width="30%" alt="تحميل نسخة Windows x64"></a>
+  <a href="https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.5.0/LastAwake-II-v1.5.0-Windows-x64.7z"><img src="docs/windows-link.svg" width="30%" alt="تحميل نسخة Windows x64 المضغوطة 408 MB"></a>
   &nbsp;
   <a href="https://github.com/onyxx-sy/LastAwake-II/releases/download/android-v1.5.0/LastAwake-II-v1.5.0-Android.apk"><img src="docs/android-link.svg" width="30%" alt="تحميل APK لأجهزة Android ARM64"></a>
   &nbsp;
-  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><img src="docs/trailer-link.svg" width="30%" alt="شاهد الإعلان بالصوت — MP4"></a>
-</p>
-
-<p align="center">
-  <b>v1.5.0</b> &nbsp; · &nbsp; رعب نفسي وألغاز &nbsp; · &nbsp; لاعب واحد &nbsp; · &nbsp; العربية والإنجليزية
-  <br>
-  <sub>فكرة وإخراج &nbsp; <strong>Ram Suleiman</strong></sub>
-</p>
-
-<h2 align="center" dir="rtl">«أمّي قالت لي أترك الباب مواربًا.»</h2>
-
-<p align="center" dir="rtl">
-  آخر شيء يتذكّره سامر هو صوت أمّه قبل أن ينام. حين يفتح عينيه، يجد نفسه بين عشرات الكراسي.<br>
-  في آخر القاعة باب مفتوح. ما إن يقترب منه حتى يُغلق من الداخل.
+  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><img src="docs/trailer-link.svg" width="30%" alt="إعلان v1.3.0 بالصوت — MP4"></a>
 </p>
 
 <p align="center" dir="rtl">
-  <strong>الساعة ٠٣:١٧.</strong> في تسجيل الممرّضة تسمع المزلاج. على شاشة المراقبة، الباب ما زال مغلقًا.<br>
-  وبين توقيتَين يفصل بينهما سبع دقائق، اختفى اسم أخيك نادر من سجلّ المستشفى.<br><br>
-  <strong>إذا كنتَ هنا زائرًا، فلماذا سجّلوا سوار نادر باسمك؟</strong>
+  <b>رعب نفسي من منظور الشخص الأول</b>　·　لاعب واحد　·　العربية والإنجليزية<br>
+  <sub>فكرة وإخراج <b>Ram Suleiman</b>　 ·　 <bdi>v1.5.0</bdi></sub>
 </p>
 
-<p align="center"><img src="docs/ward-line.svg" width="88%" alt=""></p>
+<h2 align="center" dir="rtl">جئتَ لزيارة أخيك. لماذا يحمل سواره اسمك؟</h2>
+
+<p align="center" dir="rtl">
+  قبل أن تنام، تمنّيت لأمّك ليلة سعيدة. حين تفتح عينيك، تجد نفسك وحدك بين صفوف من الكراسي.<br>
+  في آخر القاعة باب موارب. تقترب منه، فينخفض المقبض ببطء ويُغلق الباب من الجهة الأخرى.
+</p>
+
+<p align="center" dir="rtl">
+  بين أوراق المستشفى تعثر على إذن زيارة قديم. تعرف خطّ أمّك على الهامش.
+  <br><br>
+  <strong>«راجعوا تاريخ الميلاد»</strong>
+</p>
+
+<p align="center"><img src="docs/ward-line.svg" width="72%" alt=""></p>
+
+<p align="center" dir="rtl"><b>من سجلّ المناوبة　/　٠٣:١٧</b><br>
+  «اختفى طلب النقل. راجعوا الكاميرا ٣.»
+</p>
 
 <p align="center">
-  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><img src="docs/ward14.webp" width="82%" alt="مقتطف من اللعب داخل قاعة الانتظار وغرفة الأمن"></a>
-  <br>
-  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><b>▶ شاهد إعلان v1.3.0 بالصوت</b></a>
-  &nbsp; · &nbsp; <sub>20s &nbsp; / &nbsp; 6.4 MB &nbsp; / &nbsp; Arabic audio · English subtitles</sub>
+  <a href="docs/security.jpg"><img width="88%" src="docs/security.jpg" alt="شاشتا مراقبة في قبو المستشفى وشاشة ثالثة معطّلة"></a>
 </p>
-
-## داخل الجناح ١٤
-
-| ![شاشات غرفة الأمن](docs/security.jpg) | ![ساحة المدينة ليلًا من النافذة](docs/city.jpg) |
-| :---: | :---: |
-| **القبو · غرفة الأمن**<br>غيّر القناة من زرّ الشاشة نفسها. انتبه لما يتحرّك خلف الأسرّة. | **بعد منتصف الليل**<br>ما زالت السيارات تمرّ تحت النوافذ. من هنا، لا يسمعك أحد. |
-| ![برّادات المشرحة](docs/mortuary.jpg) | ![أزرار اللمس والمقتنيات في نسخة الهاتف](docs/android.jpg) |
-| **الطابق الثاني · المشرحة**<br>طابق سوار المعصم مع ملفّ الأشعة قبل أن تضع الختم. | **في يدك**<br>جرّب ضوء المصباح البنفسجي على أثر حبرٍ ممسوح. بعض الأدلة يختفي بعد قراءته. |
 
 <p dir="rtl">
-  تنقّل بين أربعة طوابق واستعمل ما تجمعه لحلّ الألغاز. يلتفت الطبيب إلى صوت ركضك، وقد يتغيّر الممرّ حين تدير ظهرك. من أول مكالمة هاتفية إلى آخر توقيع، تؤثر قراراتك في أيٍّ من <strong>ثلاث نهايات</strong> ستراها.
+  تلعب بشخصية سامر. تبحث في أربعة طوابق عن أثر أخيك نادر ليلة نقله من الجناح ١٤. في القبو، بدّل قنوات المراقبة بيدك. في غرفة العرض، أدر البكرة حتى تتطابق الصورة مع صوت الممرّضة. سبع دقائق تفصل بينهما. ماذا حدث لأخيك خلالها؟
 </p>
 
-## جديد v1.5.0 · ثلاث طرق للعودة
+<p dir="rtl">
+  مرّر الضوء البنفسجي فوق جدول النداءات بجانب الأسرّة. تحت الحبر الممسوح يظهر توقيع تعرفه. خذ وقتك في قراءته، فالطبيب يسمع وقع خطواتك إذا ركضت في العنبر.
+</p>
 
-| ![سامر في المشهد الافتتاحي](docs/samir.jpg) | ![الأم في المشهد الافتتاحي](docs/mum.jpg) |
-| :---: | :---: |
-| **سامر**<br>«أمي، لماذا تركت الصورة هنا؟» | **أمّه**<br>«أنت الذي وضعتها هنا يا سامر.» |
-| ![المغسلة في القبو](docs/laundry.jpg) | ![مصباح الطوارئ في غرفة الكهرباء](docs/power.jpg) |
-| **المغسلة**<br>لماذا بقي معطف السائق هنا؟ | **غرفة الكهرباء**<br>هل تقدر تطفئ آخر ضوء؟ |
+<p align="center">
+  <a href="docs/city.jpg"><img width="49%" src="docs/city.jpg" alt="المطر خلف زجاج المستشفى ليلًا"></a>
+  <a href="docs/power.jpg"><img width="49%" src="docs/power.jpg" alt="مصباح يدوي يضيء لوحة الطوارئ في القبو"></a><br>
+  <a href="docs/laundry.jpg"><img width="49%" src="docs/laundry.jpg" alt="غرفة الغسيل في القبو"></a>
+  <a href="docs/mortuary.jpg"><img width="49%" src="docs/mortuary.jpg" alt="صفوف البرادات في المشرحة"></a>
+  <br><sub>لقطات من داخل اللعبة　·　v1.5.0</sub>
+</p>
 
-بعد ختم السجل، أمامك ثلاثة خيوط في غرفة العائلة والتعقيم والعرض. افتح التلميح مرة ثانية لتغيير الخيط الذي يدلّك عليه السهم. يبدأ الطريق حين تتفاعل مع أول دليل فيه. بعد النهاية تقدر ترجع لنقطة التفرّع وتجرّب طريقًا ثانيًا.
+<h2 align="center" dir="rtl">ثلاث طرق للعودة</h2>
 
-تتغيّر أماكن بعض الأدوات عند بدء جولة جديدة. تُحفظ أماكنها مع تقدّمك. الورقة التي تقرؤها تبقى في مكانها، وتقدر ترجع لها متى احتجتها.
+<p dir="rtl">
+  لكل طريق أماكنه وألغازه ونهايته. طريق واحد فقط يمرّ بباب المستشفى. بعد النهاية، يمكنك الرجوع إلى مفترق الطرق لتتبع دليلًا آخر، أو بدء ليلة جديدة تتغيّر فيها أماكن ١٢ غرضًا. لكل ليلة ملف حفظ مستقل تجده تحت «متابعة».
+</p>
 
-### للأجهزة بذاكرة 8 GB
+<p align="center">
+  <a href="docs/android.jpg"><img src="docs/android.jpg" width="78%" alt="واجهة اللمس والمصباح وشريط الأدوات في نسخة أندرويد"></a><br>
+  <sub>Android　·　اسحب للأعلى حتى السهم لتثبيت الركض. المس صورة الأداة لتضعها في يدك.</sub>
+</p>
 
-ابدأ على **720p** وحدّ **30 إطارًا** وتفاصيل الشخصيات **تلقائية**. تعمل هذه الإعدادات عند التشغيل الأول على أجهزة مثل GT 635M. من قائمة الرسوم، يمكن تحميل نماذج أعلى كثافة عند الاقتراب. [قياسات ذاكرة الرسوم وحدود الاختبار](docs/1.5.0.md).
+<h2 dir="rtl">تحميل اللعبة</h2>
 
-## التحميل واللعب
+| المنصّة | الملف | التشغيل |
+| :--- | :--- | ---: |
+| **Android** · ARM64 | [APK · 416 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/android-v1.5.0/LastAwake-II-v1.5.0-Android.apk) | ثبّت الحزمة الموقّعة والعب بالعرض. يتطلّب OpenGL ES 3.0 |
+| **Windows** · x64 | [7Z · 408 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.5.0/LastAwake-II-v1.5.0-Windows-x64.7z) | أصغر تنزيل للكمبيوتر. فكّ الضغط ثم شغّل اللعبة |
+| **Windows** · x64 | [EXE · 650 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.5.0/LastAwake-II-v1.5.0-Windows-x64.exe) | نفس اللعبة في ملف يعمل مباشرة دون فكّ الضغط |
 
-- **ويندوز 64 بت** &nbsp; [النسخة المضغوطة 7z](https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.5.0/LastAwake-II-v1.5.0-Windows-x64.7z) أو [ملف التشغيل 650 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.5.0/LastAwake-II-v1.5.0-Windows-x64.exe). يكفي ملف واحد. فكّ ضغط الأرشيف قبل التشغيل. ملف ويندوز غير موقّع رقميًا.
-- **أندرويد ARM64** &nbsp; [ملف APK الموقّع 416 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/android-v1.5.0/LastAwake-II-v1.5.0-Android.apk) · [صفحة إصدار الجوال](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.0). يتطلب OpenGL ES 3.0. جرى اختبار اللمس بالمحاكاة داخل المحرك، وما زال الأداء على هاتف فعلي بحاجة إلى اختبار.
+<p dir="rtl">
+  يكفي تنزيل ملف واحد. ملف ويندوز غير موقّع رقميًا. اختُبر تحكّم أندرويد بالمحاكاة داخل المحرّك.<br>
+  لجهاز بذاكرة 8 GB وبطاقة GT 635M، جرّب دقّة 720p وحدّ 30 إطارًا وتفاصيل الشخصيات «تلقائية». لم يُقَس الأداء على هذه البطاقة أو على هاتف فعلي.
+</p>
 
-ابدأ **لعبة جديدة** لتجربة المسار كاملًا. لكل جولة حفظها المستقل. من **متابعة** اختر الجولة أو اكتب لها اسمًا أو احذفها بعد التأكيد. تُنقل ملفات الحفظ السليمة تلقائيًا عند أول تشغيل للتحديث.
+<p align="center">
+  <a href="game/README.md">دليل اللعب</a>　·　
+  <a href="docs/1.5.0.md">تغييرات الإصدار واختبارات الأداء</a>　·　
+  <a href="https://github.com/onyxx-sy/LastAwake-II/releases">كل الإصدارات</a>
+</p>
 
 <details>
 <summary><b>مفاتيح التحكم ونصائح البداية</b></summary>
@@ -92,17 +103,30 @@
 </details>
 
 <details>
-<summary><b>English · Story, downloads and controls</b></summary>
+<summary><b>الإعلان الأول بالصوت · ٢٠ ثانية</b></summary>
 
-**LastAwake II** is a first-person psychological horror game by **Ram Suleiman**. You fell asleep at home. Now a nurse’s recording and a security feed disagree by seven minutes. Your brother’s name is missing from the hospital register. His wristband was registered under yours.
+<p align="center">
+  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><img src="docs/ward14.webp" width="80%" alt="معاينة متحركة من إعلان اللعبة الأول"></a><br>
+  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4">▶ إعلان v1.3.0 · MP4 · 6.4 MB</a><br>
+  <sub>صوت عربي وترجمة إنجليزية. صُوّر الإعلان في إصدار سابق.</sub>
+</p>
 
-Explore four floors, develop an X-ray and piece together the night of the transfer. The family room, sterilization room and projector lead to three distinct routes after the register. Start a new game for the complete investigation. Continue opens your list of independent, renamable saves. Your old slots are copied automatically. Close a clue and follow the gold marker until the objective changes.
+</details>
 
-[Windows x64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.0) · [Android ARM64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.0) · [Watch the trailer](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4) · [Player guide](game/README.md)
+<details>
+<summary><b>English · Story and quick start</b></summary>
 
-Use **E** to interact, **F** for the flashlight, **Tab** for your bag and **H** for a clue. On Android, drag on the left to walk and on the right to look. Slide up to sprint and keep going to lock it. Touch the stick again to cancel. Tap a slot to equip an item and pinch to zoom in on a document.
+**You came to visit your brother. Why is your name on his wristband?**
 
-The Windows executable is unsigned. The signed Android APK requires OpenGL ES 3.0. Touch controls were tested in Godot. Physical device testing is pending. Expect blood, flashing lights and sudden sounds. This edition is for personal, noncommercial use.
+You remember saying goodnight to your mother. Now you’re sitting in an empty hospital waiting room. As you reach the only open door, someone turns the handle from the other side and pulls it shut.
+
+In **LastAwake II**, a first-person psychological horror game by **Ram Suleiman**, you play as Samir on the night his brother disappeared from Ward 14. Match a nurse’s recording to footage that runs seven minutes behind. Watch the security monitors, listen for the doctor and follow one of three paths through the hospital. Only one takes you through the front door.
+
+[Windows x64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.0) · [Android ARM64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.0) · [Player guide](game/README.md)
+
+Press **E** to interact, **F** for the flashlight, **Tab** for your bag and **H** for directions. On Android, drag on the left to walk and on the right to look. Push up to sprint and slide to the arrow to lock it. Tap a slot to equip an item. Every new run has its own save.
+
+The Windows executable is unsigned. The signed Android APK requires OpenGL ES 3.0. Touch controls were tested in Godot by simulation. Expect blood, flashing lights and sudden sounds. Personal, noncommercial use only.
 
 </details>
 
