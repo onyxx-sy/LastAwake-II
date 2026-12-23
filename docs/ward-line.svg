@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="35" viewBox="0 0 820 35">
+ <title>Ward 14</title>
+ <defs><linearGradient id="pulse"><stop stop-color="#70bfb9" stop-opacity="0"/><stop offset=".31" stop-color="#70bfb9"/><stop offset=".49" stop-color="#ee6355"/><stop offset=".53" stop-color="#ee6355"/><stop offset=".72" stop-color="#70bfb9"/><stop offset="1" stop-color="#70bfb9" stop-opacity="0"/></linearGradient></defs>
+ <path d="M0 19H370l7-6 7 6h13l5 4 7-20 6 29 7-18 6 5h10q6-10 14 0H820" stroke="url(#pulse)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

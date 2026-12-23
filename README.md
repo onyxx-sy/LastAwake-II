@@ -1,55 +1,108 @@
-# LastAwake - II
+<p align="center">
+  <img src="docs/lastawake-ii.png" width="100%" alt="LastAwake II — كرسي متحرّك أمام باب الجناح ١٤">
+</p>
 
-## آخر طلب نقل · v1.3.0
+<p align="center">
+  <a href="https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.3.0"><img src="docs/windows-link.svg" width="30%" alt="تحميل نسخة Windows x64"></a>
+  &nbsp;
+  <a href="https://github.com/onyxx-sy/LastAwake-II/releases/download/android-v1.3.0/LastAwake-II-v1.3.0-Android.apk"><img src="docs/android-link.svg" width="30%" alt="تحميل APK لأجهزة Android ARM64"></a>
+  &nbsp;
+  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><img src="docs/trailer-link.svg" width="30%" alt="شاهد الإعلان بالصوت — MP4"></a>
+</p>
 
-**فكرة وإخراج Ram Suleiman**
+<p align="center">
+  <b>v1.3.0</b> &nbsp; · &nbsp; رعب نفسي وألغاز &nbsp; · &nbsp; لاعب واحد &nbsp; · &nbsp; العربية والإنجليزية
+  <br>
+  <sub>فكرة وإخراج &nbsp; <strong>Ram Suleiman</strong></sub>
+</p>
 
-في تسجيل الممرّضة صوت باب يفتح. في صورة الكاميرا، الباب ما زال مغلقًا. عُد إلى جناح ١٤ واعرف من كان هناك ليلة نقل أخيك نادر.
+<h2 align="center" dir="rtl">«أمّي قالت لي أترك الباب مواربًا.»</h2>
 
-ابحث عن الأدلة بنفسك، من الصمام المفقود في المغسلة إلى الصورة السالبة في مختبر المشرحة. تتقدم القصة بأفعالك، ويمكنك الوصول إلى ثلاث نهايات. ابدأ **لعبة جديدة** لخوض المسار كاملًا. يمكنك استكمال حفظ قديم وسيتجاوز بعض الألغاز المضافة.
+<p align="center" dir="rtl">
+  آخر شيء يتذكّره سامر هو صوت أمّه قبل أن ينام. حين يفتح عينيه، يجد نفسه بين عشرات الكراسي.<br>
+  في آخر القاعة باب مفتوح. ما إن يقترب منه حتى يُغلق من الداخل.
+</p>
 
-[ويندوز x64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.3.0) · [أندرويد ARM64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.3.0) · [دليل اللعب والتحكم](game/README.md) · [سجل التحديثات](CHANGELOG.md)
+<p align="center" dir="rtl">
+  <strong>الساعة ٠٣:١٧.</strong> في تسجيل الممرّضة تسمع المزلاج. على شاشة المراقبة، الباب ما زال مغلقًا.<br>
+  وبين توقيتَين يفصل بينهما سبع دقائق، اختفى اسم أخيك نادر من سجلّ المستشفى.<br><br>
+  <strong>إذا كنتَ هنا زائرًا، فلماذا سجّلوا سوار نادر باسمك؟</strong>
+</p>
 
-![شاشات المراقبة داخل غرفة الأمن](docs/security.jpg)
+<p align="center"><img src="docs/ward-line.svg" width="88%" alt=""></p>
 
-![قاعة التشريح والبرادات في المشرحة](docs/mortuary.jpg)
+<p align="center">
+  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><img src="docs/ward14.webp" width="82%" alt="مقتطف من اللعب داخل قاعة الانتظار وغرفة الأمن"></a>
+  <br>
+  <a href="https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4"><b>▶ شاهد الإعلان بالصوت</b></a>
+  &nbsp; · &nbsp; <sub>20s &nbsp; / &nbsp; 6.4 MB &nbsp; / &nbsp; Arabic audio · English subtitles</sub>
+</p>
 
-![خزانة القبول](docs/admissions.jpg)
+## داخل الجناح ١٤
 
-![مباني المدينة من داخل الجناح](docs/city.jpg)
+| ![شاشات غرفة الأمن](docs/security.jpg) | ![ساحة المدينة ليلًا من النافذة](docs/city.jpg) |
+| :---: | :---: |
+| **القبو · غرفة الأمن**<br>غيّر القناة من زرّ الشاشة نفسها. انتبه لما يتحرّك خلف الأسرّة. | **بعد منتصف الليل**<br>ما زالت السيارات تمرّ تحت النوافذ. من هنا، لا يسمعك أحد. |
+| ![برّادات المشرحة](docs/mortuary.jpg) | ![أزرار اللمس والمقتنيات في نسخة الهاتف](docs/android.jpg) |
+| **الطابق الثاني · المشرحة**<br>طابق سوار المعصم مع ملفّ الأشعة قبل أن تضع الختم. | **في يدك**<br>جرّب ضوء المصباح البنفسجي على أثر حبرٍ ممسوح. بعض الأدلة يختفي بعد قراءته. |
 
-## اللعب على ويندوز
+<p dir="rtl">
+  تنقّل بين أربعة طوابق واستعمل ما تجمعه لحلّ الألغاز. يلتفت الطبيب إلى صوت ركضك، وقد يتغيّر الممرّ حين تدير ظهرك. من أول مكالمة هاتفية إلى آخر توقيع، تؤثر قراراتك في أيٍّ من <strong>ثلاث نهايات</strong> ستراها.
+</p>
 
-- اختر ملفًا واحدًا من صفحة الإصدار. ملف `.7z` أصغر حجمًا ويحتاج إلى فك الضغط، وملف `.exe` يعمل مباشرة على Windows x64. ملف التشغيل غير موقّع رقميًا.
-- اختر العربية أو الإنجليزية من القائمة. تظهر المهمة أعلى اليمين. اضغط **H** للتوجيه و**Tab** للحقيبة و**R** لمراجعة ما تمسكه من أوراق. تُسمع التسجيلات مرة واحدة.
-- الميكروفون اختياري ومغلق افتراضيًا. عند تفعيله تقيس اللعبة مستوى الصوت محليًا من دون حفظ تسجيلات أو إرسالها.
-- تحتوي اللعبة على مشاهد رعب ودماء وأضواء وامضة وأصوات مفاجئة.
+## التحميل واللعب
 
-## اللعب على أندرويد
+- **ويندوز 64 بت** &nbsp; [النسخة المضغوطة 95 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.3.0/LastAwake-II-v1.3.0-Windows-x64.7z) أو [ملف التشغيل 189 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/v1.3.0/LastAwake-II-v1.3.0-Windows-x64.exe). يكفي ملف واحد. فكّ ضغط الأرشيف قبل التشغيل. ملف ويندوز غير موقّع رقميًا.
+- **أندرويد ARM64** &nbsp; [ملف APK الموقّع 106 MB](https://github.com/onyxx-sy/LastAwake-II/releases/download/android-v1.3.0/LastAwake-II-v1.3.0-Android.apk) · [صفحة إصدار الجوال](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.3.0). يتطلب OpenGL ES 3.0. جرى اختبار اللمس بالمحاكاة داخل المحرك، وما زال الأداء على هاتف فعلي بحاجة إلى اختبار.
 
-حمّل ملف APK من [إصدار الهاتف](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.3.0) لأجهزة Android ARM64 التي تدعم OpenGL ES 3.0. العب بالعرض، واسحب على اليسار للمشي وعلى اليمين للنظر. اضغط على صورة الغرض لحمله أو افتح الحقيبة. يدعم قارئ الأوراق التكبير بإصبعين. لا يحتاج التطبيق إلى الميكروفون أو الاتصال بالإنترنت.
+ابدأ **لعبة جديدة** لتجربة المسار كاملًا. للاحتفاظ بجولتك السابقة احفظها في خانة يدوية أولًا. يمكن متابعة الحفظ القديم، وقد يتخطّى بعض الألغاز الجديدة.
 
-![التحكم باللمس وشريط المقتنيات](docs/android.jpg)
+<details>
+<summary><b>مفاتيح التحكم ونصائح البداية</b></summary>
 
-## العمل على المشروع
+| الحركة | Windows | Android |
+| ---: | :---: | ---: |
+| المشي والنظر | <kbd>WASD</kbd> والفأرة | اسحب يسار الشاشة للمشي ويمينها للنظر |
+| الركض والانحناء | <kbd>Shift</kbd> · <kbd>Ctrl</kbd> | ركض · انحنِ |
+| التفاعل | <kbd>E</kbd> أو النقرة اليسرى | تفاعل |
+| المصباح | <kbd>F</kbd> | ضوء |
+| اختيار غرض | <kbd>Tab</kbd> أو العجلة | المس صورة الغرض أو افتح الحقيبة |
+| التلميح | <kbd>H</kbd> | تلميح |
 
-افتح [game/project.godot](game/project.godot) في **Godot 4.4.1 Standard**. انتظر اكتمال استيراد الملفات، ثم اضغط **F5**. لا تحتاج إلى Blender لتشغيل اللعبة.
+اتبع الهدف الصغير أعلى اليمين. إذا توقّف الدرج قبل أن ينفتح بالكامل، تراجع خطوة. ولخلع لوحٍ خشبي، جهّز العتلة واستمر بالضغط على كل مسمار على حدة. يمكنك مراجعة الأوراق، بينما يعمل التسجيل مرة واحدة.
 
-| المسار | المحتوى |
-| --- | --- |
-| [game/](game/) | المشروع وكود اللعبة والمشاهد والصوت والرسوم |
-| [extras/](extras/README.md) | ملفات Blender وأدوات التحريك والاختبارات |
-| [game/licenses/](game/licenses/) | حقوق الأصول وشروط استخدامها |
-| [docs/RELEASING.md](docs/RELEASING.md) | ترقيم التحديثات ونشرها |
+[دليل اللعب الكامل](game/README.md) · [سجل التحديثات](CHANGELOG.md)
 
-هذه النسخة للاستخدام الشخصي غير التجاري وفق [شروط الصوت العربي](game/licenses/ARABIC-VOICE.txt). راجع [حقوق بقية الأصول](game/licenses/ATTRIBUTION.txt) قبل إعادة التوزيع.
+</details>
 
-## English
+<details>
+<summary><b>English · Story, downloads and controls</b></summary>
 
-LastAwake - II is a bilingual first-person psychological horror game. Explore four floors, recover physical evidence and uncover three endings. Created and directed by Ram Suleiman. Progress is driven by evidence and actions. Start a new game for the full investigation. Older saves can skip some steps. The optional microphone measures volume locally and starts disabled. Expect flashing lights, sudden sounds and blood.
+**LastAwake II** is a first-person psychological horror game by **Ram Suleiman**. You fell asleep at home. Now a nurse’s recording and a security feed disagree by seven minutes. Your brother’s name is missing from the hospital register. His wristband was registered under yours.
 
-On Android ARM64, install the signed APK from the [Android release](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.3.0). See [touch controls](game/README.md) and [mobile build steps](extras/README.md). Android uses movement noise and requires no microphone access.
+Explore four floors, develop an X-ray and piece together the night of the transfer. Decisions made along the way lead to three endings. Start a new game for the complete investigation. Back up older progress in a manual save first.
 
-On Windows x64, choose the smaller 7z archive or the standalone unsigned executable from [Releases](https://github.com/onyxx-sy/LastAwake-II/releases). To run the source, import `game/project.godot` with Godot 4.4.1 Standard and press **F5** after import. See the [player and build guide](game/README.md) and [animation and test notes](extras/README.md).
+[Windows x64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.3.0) · [Android ARM64](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.3.0) · [Watch the trailer](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4) · [Player guide](game/README.md)
 
-Personal, noncommercial use only for this edition. See [asset credits](game/licenses/ATTRIBUTION.txt) and [Arabic voice terms](game/licenses/ARABIC-VOICE.txt).
+Use **E** to interact, **F** for the flashlight, **Tab** for your bag and **H** for a clue. On Android, drag on the left to walk and on the right to look. Tap a slot to equip an item and pinch to zoom in on a document.
+
+The Windows executable is unsigned. The signed Android APK requires OpenGL ES 3.0. Touch controls were tested in Godot. Physical device testing is pending. Expect blood, flashing lights and sudden sounds. This edition is for personal, noncommercial use.
+
+</details>
+
+<details>
+<summary><b>للمطوّرين · الكود والبناء وحقوق الأصول</b></summary>
+
+افتح [game/project.godot](game/project.godot) باستخدام **Godot 4.4.1 Standard**. انتظر اكتمال الاستيراد ثم اضغط <kbd>F5</kbd>. نماذج الشخصيات وحركاتها جاهزة للتشغيل.
+
+- [كود ويندوز عند الإصدار](https://github.com/onyxx-sy/LastAwake-II/tree/v1.3.0) · [كود إصدار أندرويد](https://github.com/onyxx-sy/LastAwake-II/tree/android-v1.3.0)
+- [أدوات التحريك والاختبارات وبناء أندرويد](extras/README.md) · [دليل النشر](docs/RELEASING.md)
+- [مصادر الرسوم والصوت والحركة](game/licenses/ATTRIBUTION.txt) · [شروط الصوت العربي](game/licenses/ARABIC-VOICE.txt)
+
+الغلاف رسم دعائي مولّد بالذكاء الاصطناعي. صُوّرت المعاينة ومشاهد الإعلان داخل اللعبة مع إخفاء واجهة اللعب. موسيقى الإعلان من مقطوعة **Horror Music (Overture)** لـ **Lisboa**. مؤثرات **Little Robot Sound Factory** بموجب [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)، مع أصوات **qubodup** و**GboxMikeFozzy**. جرى قصّ الأصوات ومزجها للإعلان.
+
+</details>
+
+<p align="center"><img src="docs/ward-line.svg" width="65%" alt=""></p>
+
+<p align="center" dir="rtl"><sub>تحتوي اللعبة على دماء وأضواء وامضة وأصوات مفاجئة. الميكروفون اختياري على ويندوز ويُقاس الصوت محليًا. لا تطلب نسخة الهاتف هذا الإذن.<br>هذه النسخة للاستخدام الشخصي غير التجاري.</sub></p>
