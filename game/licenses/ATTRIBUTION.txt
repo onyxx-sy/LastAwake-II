@@ -94,7 +94,7 @@ https://opengameart.org/content/rain-0
 https://creativecommons.org/licenses/by/4.0/
 Ticking Clock by bart, CC0, normalized and transcoded
 https://opengameart.org/content/ticking-clock
-Family portrait prop created with OpenAI image generation.
+Framed photograph in v1.5.0 • Children's Hospital, Oliksiy Yakovlyev, Poly Haven CC0. Camera crop and paper tint applied in the scene.
 MakeHuman HM08 face targets, eyelashes and eyebrows adapted into rigged animation meshes (CC0).
 
 EDITION III • THE LOST WARD
@@ -118,7 +118,7 @@ C4 sample excerpted, normalized, faded, retuned and transcoded for the music box
 https://creativecommons.org/licenses/by/3.0/
 English en_US-ryan-medium • https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ryan/medium
 English en_US-lessac-medium • https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/lessac/medium
-Character rig and clothing use MakeHuman community assets under CC0 as credited above. Original fictional cast portraits generated with OpenAI, mapped to new facial UV coordinates for this release. Original vector emblem and item display.
+MakeHuman assets credited above remain in the first person hand and the kick animation. The legacy portrait mapping has been retired.
 
 Ward 14 dialogue update v1.1.0
 Arabic • 96 new takes. FastPitch multi-speaker and HiFi-GAN. See ARABIC-VOICE.txt.
@@ -175,5 +175,116 @@ https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/
 https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/medicoscopia_bottle2.zip
 https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/suv2.zip
 https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/van.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/bague.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/basic_camera.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/ceiling-lamp.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/clothes-basket.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/clothes-horse.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/clothes-rack.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/coffee_machine.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/cup.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/desk_lamp1.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/desk_lamp2.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/door.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/electricWheelchair.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/foldedNewspaper.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/glass_door.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/inkjet_and_scanner_printer.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/intercom_with_screen.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/keys.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/medicoscopia_bottle.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/medicoscopia_box.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/newspapersPile.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/office_chair.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/open-cardboard-box.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/paperTowelHolder.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/penbox.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/phone.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/step-ladder-metal.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/tubular_chair.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/water_cooler.zip
 
-The two clothed mortuary cases adapt the MakeHuman meshes credited above. Posing, garments and injuries are fictional.
+CAST AND MOVEMENT • v1.5.0
+Microsoft Rocketbox Avatar Library, copyright (c) 2020 Microsoft, MIT.
+See ROCKETBOX.txt • https://github.com/microsoft/Microsoft-Rocketbox
+Male_Adult_09, Female_Adult_14, Male_Adult_11, Medical_Male_03, Medical_Male_04.
+Adapted rig, visemes, walk and breathing takes. Full close-up meshes refined
+for cinematics. Ward clothing, poses and fictional injuries adapted for play.
+
+ADDITIONAL SCANS • v1.5.0
+Poly Haven, CC0 1.0 • https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/a/crowbar_01
+https://polyhaven.com/a/power_box_01
+https://polyhaven.com/a/security_light
+https://polyhaven.com/a/signal_flashlight
+https://polyhaven.com/a/bleach_bottle
+https://polyhaven.com/a/screwdriver
+https://polyhaven.com/a/pliers
+https://polyhaven.com/a/metal_tool_chest
+https://polyhaven.com/a/tool_cart
+https://polyhaven.com/a/lightbulb_01
+https://polyhaven.com/a/childrens_hospital
+https://polyhaven.com/a/burned_ground_01
+https://polyhaven.com/a/painted_plaster_wall
+https://polyhaven.com/a/peeling_painted_wall
+https://polyhaven.com/a/dark_paneled_wood
+
+MODULAR INTERIORS AND EQUIPMENT • v1.5.0
+Component sources and triangle counts are recorded in art/modules/manifest.json.
+Models were imported, separated, resized, oriented, fitted and retextured.
+The layouts, collisions, labels, material settings and gameplay are specific
+to this game. All attributions for the supplied parts still apply.
+
+Scopia Visual Interfaces Systems, s.l. and Space Mushrooms via Sweet Home 3D.
+Creative Commons Attribution 3.0 https://creativecommons.org/licenses/by/3.0/
+Poly Haven scans and Kenney Building, Factory, Furniture, City Roads, Car
+and Splat Pack assets are CC0. https://creativecommons.org/publicdomain/zero/1.0/
+Kenney https://kenney.nl/
+https://github.com/microsoft/Microsoft-Rocketbox/tree/master/Assets/Avatars/Adults/Male_Adult_09
+https://polyhaven.com/a/metal_office_desk
+https://polyhaven.com/a/modular_pipes
+https://polyhaven.com/a/modular_wooden_pier
+https://polyhaven.com/a/office_notepads
+https://polyhaven.com/a/postcard_set_01
+https://polyhaven.com/a/vintage_flashlight
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/border.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/column.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/floor.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/plating.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/stairs-closed.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/wall.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/debris-bolt.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-roads/road-straight.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/button-floor-round-small.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/lever-double.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/lampRoundTable.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/paneling.glb
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/rugRectangle.glb
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/bed1.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/curtain.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/desk_table.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/iron_bed.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/office_furniture1.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/square-switch.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/tablet.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/tray.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/wall-flat-tv.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/window_2x1_with_sliders.zip
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/window_3x1.zip
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Splat%20Pack/Double%20(512px)/splat03.png
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Splat%20Pack/Double%20(512px)/splat12.png
+https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Splat%20Pack/Double%20(512px)/splat29.png
+
+Fuse_1206_3216Metric.wrl © 2020 KiCad StepUp. Converted to OBJ,
+contacts isolated, normalized and oriented for the game. The adapted
+fuse.obj and contacts.obj are licensed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://github.com/KiCad/kicad-packages3D/blob/master/Fuse.3dshapes/Fuse_1206_3216Metric.wrl
+
+Radiographs from the NIH Clinical Center ChestX-ray14 collection, NIH public
+data, via TorchXRayVision. Tint applied in the game. The characters and
+stories in this work are fictional and unrelated to the subjects of the images.
+Wang et al. ChestX-ray8, CVPR 2017, DOI 10.1109/CVPR.2017.369.
+https://nihcc.app.box.com/v/ChestXray-NIHCC
+https://github.com/mlmed/torchxrayvision/blob/master/tests/00000001_000.png
+https://github.com/mlmed/torchxrayvision/blob/master/tests/00027426_000.png

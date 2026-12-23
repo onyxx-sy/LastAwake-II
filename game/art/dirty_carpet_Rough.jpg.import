@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckpu0la7a0c01"
-path="res://.godot/imported/dirty_carpet_Rough.jpg-226bc0e42c958f88f86bd8011ff0ff19.ctex"
+path.s3tc="res://.godot/imported/dirty_carpet_Rough.jpg-226bc0e42c958f88f86bd8011ff0ff19.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/dirty_carpet_Rough.jpg"
-dest_files=["res://.godot/imported/dirty_carpet_Rough.jpg-226bc0e42c958f88f86bd8011ff0ff19.ctex"]
+dest_files=["res://.godot/imported/dirty_carpet_Rough.jpg-226bc0e42c958f88f86bd8011ff0ff19.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.84
 compress/hdr_compression=1

@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvu7ei21fittq"
-path="res://.godot/imported/decrepit_wallpaper_Rough.jpg-5a4196d755293632defaf5fc8776df39.ctex"
+path.s3tc="res://.godot/imported/decrepit_wallpaper_Rough.jpg-5a4196d755293632defaf5fc8776df39.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/decrepit_wallpaper_Rough.jpg"
-dest_files=["res://.godot/imported/decrepit_wallpaper_Rough.jpg-5a4196d755293632defaf5fc8776df39.ctex"]
+dest_files=["res://.godot/imported/decrepit_wallpaper_Rough.jpg-5a4196d755293632defaf5fc8776df39.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.87
 compress/hdr_compression=1

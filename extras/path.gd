@@ -52,14 +52,20 @@ func test():
  ids.sort_custom(func(a,b):return int(a in g.pickup)<int(b in g.pickup))
  for id in ids:
   if id in ["badge","fuse","key","tag"]:
-   var which="drawer1" if id in ["badge","fuse"] else "cold14"
+   var which=g.compartment(id)
    g.drawers[which].want=1.
    for f in 128:g.move_parts(1./60)
    await physics_frame
   if id=="uv":
    g.story.cipher=true
    g.safe_front.rotation.y=-1.42
-  if id=="release":g.story.named=1
+   # Opening is animated in play. Let physics receive the new static
+   # transform before ray casting through the open door.
+   for f in 3:await physics_frame
+  if id=="release":g.story.named=1;g.story.exit_open=true
+  if id=="lamp1":
+   g.story.route="echo"
+   for k in ["rocking","night_call","cutoff"]:g.story[k]=true
   if id=="seal":
    g.drawers.labdrawer.want=1.
    for f in 128:g.move_parts(1./60)
@@ -76,12 +82,14 @@ func test():
     var y=4.*floorf((pos.y+.24)/4.)
     base.y=y+.035
     if g.player.test_move(Transform3D(Basis.IDENTITY,base),Vector3.ZERO):continue
-    g.cam.position=base+Vector3.UP*1.6
-    g.cam.look_at(pos)
-    g.find_target()
-    if g.focus==id:
-     ok=true
-     break
+    for height in [1.6,.79]:
+     g.cam.position=base+Vector3.UP*height
+     g.cam.look_at(pos)
+     g.find_target()
+     if g.focus==id:
+      ok=true
+      break
+    if ok:break
    if ok:break
   if not ok:
    print("NOT FOUND ",id," ",pos)

@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hj2cmf8epw5s"
-path="res://.godot/imported/dirty_tiles_Diffuse.jpg-2327453cbf5266132c2e93aaa2d80836.ctex"
+path.s3tc="res://.godot/imported/dirty_tiles_Diffuse.jpg-2327453cbf5266132c2e93aaa2d80836.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/dirty_tiles_Diffuse.jpg"
-dest_files=["res://.godot/imported/dirty_tiles_Diffuse.jpg-2327453cbf5266132c2e93aaa2d80836.ctex"]
+dest_files=["res://.godot/imported/dirty_tiles_Diffuse.jpg-2327453cbf5266132c2e93aaa2d80836.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.87
 compress/hdr_compression=1

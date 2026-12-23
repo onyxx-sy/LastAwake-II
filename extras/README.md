@@ -1,6 +1,6 @@
 Use game/ as the Godot project. Everything required for gameplay is included. See game/README.md and game/licenses.
 In Blender 4.3 open Performance.blend to inspect the timed property curves on the controller objects. These channels are applied to the character rigs inside intro() at runtime. Run blender -b -P direct.py from extras/ to rebuild the original controls and curves.json. This writes both files. The controllers do not include the actor meshes, which are in game/art.
-The glTF files can be imported directly in Blender for editing. Extras/raw contains the pre-expression skinned geometry buffers and glTF structures. These use the textures in game/art. If you want to rebuild facial UV sets and morphs for these particular models, run python faces.py with NumPy from extras/. This writes the four actor files back into game/art. The two fictional portraits are in game/art/cast.png and are mapped to the actors by skin.gdshader.
+The current cast is under game/art/cast. Older MakeHuman conversion scripts and raw buffers remain for historical builds. Do not run faces.py to rebuild the v1.5 cast.
 Dialogue waveforms are ready to use. No inference weights or training data are required or included.
 
 ## Ward 14 regression checks
@@ -19,13 +19,13 @@ godot --headless --script ../extras/test.gd
 
 - startup.gd runs the boot scene and the menu loading transition.
 - routes.gd samples walkable floor space at 34 cm intervals with the player capsule and checks sight lines from the connected area on each level. It assumes doors are open and drawers 2 and 14 are extended.
-- path.gd checks both directions on every staircase and door, then tests aiming at 102 targets from reachable standing positions.
+- path.gd checks both directions on every staircase and door, then tests aiming at 106 targets from reachable standing and crouched positions.
 - logic.gd exercises the story, manual interactions, save round trips and three ending branches in both languages. It also verifies the one-shot recordings, sealed entrance, mouse wheel, physical puzzles and backup recovery.
 - circuits.gd exercises the 16 drawers at 20, 60 and 144 simulation steps per second, obstruction, cancelling a nail pull and paper language changes.
 - test.gd uses a recorded signal on the muted audio bus. Test with an actual device separately.
 - For screenshots run world.gd with a display and LAST_AWAKE_QA set to an existing output directory ending with a slash. To capture the opening, use --fixed-fps 24 --write-movie intro.avi --script ../extras/intro_preview.gd.
 
-To regenerate the film stills, run negatives.gd with a display and LAST_AWAKE_QA set to an output directory ending in a slash. Review reel0.jpg through reel9.jpg before copying them into game/art/.
+The v1.5 projector renders one on-demand camera exposure per dial position. Earlier versions used negatives.gd. The old reel JPEGs are excluded from both exports.
 
 ## v1.3.0 assets and visual checks
 
@@ -43,8 +43,8 @@ godot --headless --path build/phone --import
 godot --headless --path build/phone --export-release Android ../unsigned.apk
 python3 extras/android_icon.py build/unsigned.apk
 zipalign -P 16 -f 4 build/unsigned.apk build/aligned.apk
-apksigner sign --ks "$ANDROID_KEYSTORE" --ks-key-alias lastawake --out build/LastAwake-II-v1.4.0-Android.apk build/aligned.apk
-apksigner verify --verbose build/LastAwake-II-v1.4.0-Android.apk
+apksigner sign --ks "$ANDROID_KEYSTORE" --ks-key-alias lastawake --out build/LastAwake-II-v1.5.0-Android.apk build/aligned.apk
+apksigner verify --verbose build/LastAwake-II-v1.5.0-Android.apk
 ```
 
 Sign in a trusted environment. Keep the release keystore and its password outside the repository. Existing Android installs require the original signer, the same package name and an increased version code for the next update.
@@ -71,3 +71,18 @@ godot --headless --fixed-fps 60 --script ../extras/profiles.gd
 ```
 
 The Sweet Home 3D models in art/supply are imported from the credited OBJ packages with Blender, using negative Z forward and Y up. Export to GLB with Y up. The furnishing helper normalizes each object's bounds. See the in-game licences for original archives.
+
+## v1.5.0
+
+- Run `settings.gd` to exercise music, effects, ambience, speech, rendering and adaptive workload thresholds. Set LEGACY_SLOT to a copy of a v1.4 save for the optional migration check.
+- Run `renderbench.gd` with an OpenGL display to report visible draw counts and wall time for 1,800 interaction queries. Set LAST_AWAKE_QA to an existing output directory ending in a slash for PNG frames. Use `showcase.gd` there to inspect the opening, held objects, apparition and ending card.
+- The scheduler indexes interaction points including their entire range of motion. `routes.gd` covers every possible drawer assignment. The dynamic resolution switch is separate from instancing, visibility and scheduling.
+- To rebuild the cast, use the [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) source tree. Run Blender 4.3 in its root with `blender -b -P /path/to/extras/rocketbox_extract.py`. Then run `python3 /path/to/extras/rocketbox_build.py /path/to/game/art/cast` with NumPy 2, SciPy and Pillow. Include the MIT notice.
+- `polyhaven.txt` lists the additional 1k glTF sets. For Scopia downloads, the original OBJ archives are listed in game/licenses/ATTRIBUTION.txt. Put them into an assets/props folder next to game and run `blender -b -P ../extras/supply_pack.py` from assets. The game already includes the adapted files.
+
+### Models and memory
+
+- Run `python3 extras/audit_models.py` from the repository root. The [component inventory](../game/art/modules/manifest.json) links each normalized mesh to its original file or catalog entry. Triangle counts, primitive indices, axis changes and SHA-256 are included. The OBJ components are ready for Godot. Rebuilding the FBX cast or redownloading the libraries is optional.
+- From the game folder, run `godot --headless --fixed-fps 60 --script ../extras/placement.gd` to test 200 runs. The test checks JSON round-trips and the placement fallback for old runs.
+- With a GL display, run `godot --audio-driver Dummy --fixed-fps 30 --script ../extras/detail.gd` to exercise close-up loading, facial morph retention, material retention, the 8 GB profile and eviction. Run `gatecheck.gd` the same way for frame comparisons. For screenshots, run `inspect.gd` with LAST_AWAKE_QA set to an output folder with a trailing slash. Use a separate test data directory.
+- Windows imports S3TC assets. The Android staging script enables ETC2 import, keeps the full 4K burn maps and limits other mobile surfaces. Near character meshes are streamed on demand. The Auto setting keeps the standard models on mobile and on entry-level devices.

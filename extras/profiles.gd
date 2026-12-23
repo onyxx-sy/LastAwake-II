@@ -66,7 +66,13 @@ func run():
  check(g.readfile(id+"_auto").is_empty() and g.readfile("turn").is_empty(),"delete")
  print("Profiles + all clue routes ",misses)
  g.silence()
- for i in 10:await process_frame
+ for child in g.get_children():
+  if child is AudioStreamPlayer or child is AudioStreamPlayer3D:
+   child.stop()
+   child.stream=null
+ for i in 16:
+  OS.delay_msec(12)
+  await process_frame
  g.free()
  await process_frame
  quit(int(not misses.is_empty()))

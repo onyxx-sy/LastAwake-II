@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cv7jcx2p14foi"
+path="res://.godot/imported/dial.obj-8ccf3ea38bb5d08dd08c84ddadbd464b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/dial.obj-8ccf3ea38bb5d08dd08c84ddadbd464b.mesh"]
+
+source_file="res://art/modules/dial.obj"
+dest_files=["res://.godot/imported/dial.obj-8ccf3ea38bb5d08dd08c84ddadbd464b.mesh", "res://.godot/imported/dial.obj-8ccf3ea38bb5d08dd08c84ddadbd464b.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

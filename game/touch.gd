@@ -6,6 +6,7 @@ var points={}
 var origin=Vector2.ZERO
 var stick=Vector2.ZERO
 var sprint=false
+var locked=false
 var crouch=false
 var buttons={}
 var mode=""
@@ -25,6 +26,8 @@ func attach(host):
  sync()
 
 func cancel():
+ sprint=false
+ locked=false
  held.clear()
  points.clear()
  stick=Vector2.ZERO
@@ -43,6 +46,10 @@ func sync():
  if focus!=ready_to_use or flash!=game.flashlight:
   ready_to_use=focus
   flash=game.flashlight
+  queue_redraw()
+ var label=game.prompt.text if focus and game.prompt.text!="" else game.t("استخدام","Use")
+ if buttons.has("use") and buttons.use[2]!=label:
+  buttons.use[2]=label
   queue_redraw()
  if next==mode and extent==dims and locale==game.opt.lang:return
  cancel()
@@ -68,17 +75,21 @@ func sync():
  button("hint",pad+100,74,40,"تلميح","Hint")
  button("bag",w-pad,h-89,48,"حقيبة","Bag")
  button("light",w-pad-117,h-89,48,"ضوء","Light")
- button("use",w-pad-35,h-235,67,"تفاعل","Use")
+ button("use",w-pad-35,h-235,67,label,label)
  button("duck",pad+213,h-85,44,"انحنِ","Duck")
- button("run",pad+213,h-192,44,"ركض","Run")
  origin=Vector2(pad+55,h-148)
 
 func lit(id):
- return held.values().has(id) or (id=="run" and sprint) or (id=="duck" and crouch) or (id=="light" and flash) or (id=="use" and ready_to_use)
+ return held.values().has(id) or (id=="duck" and crouch) or (id=="light" and flash) or (id=="use" and ready_to_use)
 
 func _draw():
  if not visible:return
  if mode=="play":
+  if locked or held.values().has("walk"):
+   var tip=origin-Vector2(0,142)
+   var accent=ACTIVE if sprint else WHITE
+   draw_polyline(PackedVector2Array([tip+Vector2(-10,6),tip-Vector2(0,5),tip+Vector2(10,6)]),accent,3.,true)
+   draw_string(game.font,tip-Vector2(95,18),game.t("ركض ثابت","Locked") if locked else game.t("اسحب للقفل","Slide to lock"),HORIZONTAL_ALIGNMENT_CENTER,190,17,accent)
   draw_circle(origin,85,Color("07121853"))
   draw_arc(origin,85,0,TAU,64,EDGE,1.9,true)
   draw_circle(origin+stick*57,33,Color("adbabf66"))
@@ -97,6 +108,7 @@ func _draw():
   else:
    var fs=27 if id=="use" else 21
    var font=game.font
+   while fs>12 and font.get_string_size(b[2],HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x>2*r-9:fs-=1
    var y=(font.get_ascent(fs)-font.get_descent(fs))*.5
    draw_string(font,p+Vector2(-r,y),b[2],HORIZONTAL_ALIGNMENT_CENTER,2*r,fs,ACTIVE if live else WHITE)
 
@@ -111,13 +123,12 @@ func action(id):
     game.audio("click",-14,false,1.51)
   "pause":game.pause_menu()
   "bag":game.inventory()
-  "run":
-   sprint=not sprint
-   if sprint:crouch=false
   "duck":
    crouch=not crouch
-   if crouch:sprint=false
-  "lower":game.closeup=false;game.paper_view.visible=false
+   if crouch:
+    sprint=false
+    if locked:stick=Vector2.ZERO;locked=false
+  "lower":game.closeup=false;game.paper_view.visible=false;game.refresh_items()
   "skip":game.wake()
 
 func touch_slot(p):
@@ -125,11 +136,7 @@ func touch_slot(p):
  for n in 5:
   var tile=game.belt[n][0]
   if not tile.visible or not tile.get_global_rect().has_point(p):continue
-  var count=mini(5,game.bag.size())
-  var start=clampi(game.bag.find(game.held_id())-2,0,game.bag.size()-count)
-  var id=game.bag[start+n]
-  game.equip(id)
-  if id in game.records:game.read_page(id)
+  game.equip(tile.get_meta("item"))
   return true
  return false
 
@@ -138,7 +145,9 @@ func handle(e):
  var p=e.position
  if e is InputEventScreenTouch and (not e.pressed or e.canceled):
   var old=held.get(i,"")
-  if old=="walk":stick=Vector2.ZERO
+  if old=="walk":
+   stick=Vector2.UP if locked else Vector2.ZERO
+   sprint=locked
   held.erase(i)
   points.erase(i)
   queue_redraw()
@@ -165,6 +174,8 @@ func handle(e):
    points[i]=p
   if mode!="play" or touch_slot(p):return true
   if p.x<extent.x*.4 and not held.values().has("walk"):
+   locked=false
+   sprint=false
    held[i]="walk"
    origin=p
    stick=Vector2.ZERO
@@ -176,6 +187,9 @@ func handle(e):
   "walk":
    var delta=p-origin
    stick=delta.limit_length(86.)/86.
+   locked=delta.y<=-142. and absf(delta.x)<79.
+   sprint=locked or (delta.y<=-69. and stick.y<-.63)
+   if sprint:crouch=false
    if stick.length()<.09:stick=Vector2.ZERO
    queue_redraw()
   "look":

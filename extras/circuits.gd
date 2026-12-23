@@ -26,9 +26,9 @@ func test():
     check(absf(tray.hinge.rotation.x-tray.tilt*target)<.002,id+" face")
  check(not g.usable("badge") and not g.usable("key"),"contents hidden")
  g.player.position=Vector3(-8.1,-3.98,-15.57)
- g.drawers.drawer1.want=1.
+ g.drawers[g.compartment("badge")].want=1.
  for i in 60:g.move_parts(1./60)
- check(g.drawers.drawer1.f<.4,"blocked by player")
+ check(g.drawers[g.compartment("badge")].f<.4,"blocked by player")
  g.player.position.z=-14.42
  for i in 90:g.move_parts(1./60)
  check(g.usable("badge"),"step back")

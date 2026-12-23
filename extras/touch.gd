@@ -60,7 +60,7 @@ func start():
   touch(1,Vector2(801,322),true)
   drag(0,Vector2(154,417),Vector2(0,-101))
   drag(1,Vector2(840,311),Vector2(39,-11))
-  check(g.pad.stick.y<-.9 and g.facing!=yaw,"move + look")
+  check(g.pad.sprint and not g.pad.locked and g.pad.stick.y<-.9 and g.facing!=yaw,"move + look")
   var z=g.player.position.z
   for i in 12:
    await physics_frame
@@ -69,8 +69,11 @@ func start():
   touch(1,Vector2.ZERO,false)
   touch(0,Vector2.ZERO,false)
   check(g.pad.stick==Vector2.ZERO,"release")
-  hit("run")
-  check(g.pad.sprint,"run")
+  check(not g.pad.buttons.has("run"),"no separate sprint button")
+  touch(0,Vector2(154,518),true)
+  drag(0,Vector2(154,346),Vector2(0,-172))
+  touch(0,Vector2.ZERO,false)
+  check(g.pad.sprint and g.pad.locked and g.pad.stick==Vector2.UP,"lock sprint")
   hit("duck")
   check(g.pad.crouch and not g.pad.sprint,"crouch")
   hit("duck")
@@ -83,19 +86,36 @@ func start():
   hit("light")
   g.veil.color.a=0.
   g.stage=1
+  g.story.entered=true
+  g.story.seats=true
+  g.story.sealed=true
+  g.story.bell=true
+  g.story.power=true
   g.reveal=1.
   g.player.position=Vector3(-11.2,.03,-16.46)
   g.facing=PI/2.
   g.pitch=-.036
   g.hint_time=0.
-  g.bag=["torch","band","crowbar","log","seal"]
+  g.bag=["torch","band","crowbar","key","seal"]
   g.tool_timer=0.
   g._process(.04)
   await shot("mobile"+str(lang))
   var tile=g.belt[3][0].get_global_rect().get_center()
   touch(1,tile,true)
   touch(1,tile,false)
-  check(g.closeup,"read")
+  check(g.held_id()=="crowbar","belt offset")
+  g.player.position=Vector3(-7.52,.025,-15.)
+  var target=g.targets.lounge
+  var direction=(target[0].to_global(target[1])-g.player.position-Vector3.UP*1.6).normalized()
+  g.facing=atan2(-direction.x,-direction.z)
+  g.pitch=asin(direction.y)
+  g._process(.03)
+  check(g.pad.buttons.use[2]==g.t("فتح الباب","Open door"),"contextual door")
+  await shot("doorbutton"+str(lang))
+  g.focus="log"
+  g.cooldown=0.
+  hit("use")
+  check(g.closeup and not g.bag.has("log"),"read")
   if g.closeup:
    touch(0,Vector2(520,305),true)
    touch(1,Vector2(720,305),true)

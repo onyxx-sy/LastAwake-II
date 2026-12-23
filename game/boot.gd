@@ -21,6 +21,7 @@ func _ready():
   while n<count and waiting.size()<batch_size:
    var p=paths[n]
    n+=1
+   if p.ends_with("_close.gltf"):continue
    if ResourceLoader.has_cached(p):continue
    if ResourceLoader.load_threaded_request(p)==OK:waiting.append(p)
   for p in waiting.duplicate():

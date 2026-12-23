@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bi4w8hv78bhnw"
-path="res://.godot/imported/denim_fabric_Rough.jpg-1e6a6bc9dd2bac6a359eccfad1210ffa.ctex"
+path.s3tc="res://.godot/imported/denim_fabric_Rough.jpg-1e6a6bc9dd2bac6a359eccfad1210ffa.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/denim_fabric_Rough.jpg"
-dest_files=["res://.godot/imported/denim_fabric_Rough.jpg-1e6a6bc9dd2bac6a359eccfad1210ffa.ctex"]
+dest_files=["res://.godot/imported/denim_fabric_Rough.jpg-1e6a6bc9dd2bac6a359eccfad1210ffa.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.87
 compress/hdr_compression=1

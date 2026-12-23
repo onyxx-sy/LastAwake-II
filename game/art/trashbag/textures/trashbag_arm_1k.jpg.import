@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btwb1ar7eqpug"
-path="res://.godot/imported/trashbag_arm_1k.jpg-ea3828c5a3745c9a04749a130896d6b0.ctex"
+path.s3tc="res://.godot/imported/trashbag_arm_1k.jpg-ea3828c5a3745c9a04749a130896d6b0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/trashbag/textures/trashbag_arm_1k.jpg"
-dest_files=["res://.godot/imported/trashbag_arm_1k.jpg-ea3828c5a3745c9a04749a130896d6b0.ctex"]
+dest_files=["res://.godot/imported/trashbag_arm_1k.jpg-ea3828c5a3745c9a04749a130896d6b0.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.82
 compress/hdr_compression=1

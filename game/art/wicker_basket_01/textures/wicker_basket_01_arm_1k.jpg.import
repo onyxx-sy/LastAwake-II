@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7ts6c1yfwx2t"
-path="res://.godot/imported/wicker_basket_01_arm_1k.jpg-640b44d505fdecf745f9e23ae7d31d70.ctex"
+path.s3tc="res://.godot/imported/wicker_basket_01_arm_1k.jpg-640b44d505fdecf745f9e23ae7d31d70.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/wicker_basket_01/textures/wicker_basket_01_arm_1k.jpg"
-dest_files=["res://.godot/imported/wicker_basket_01_arm_1k.jpg-640b44d505fdecf745f9e23ae7d31d70.ctex"]
+dest_files=["res://.godot/imported/wicker_basket_01_arm_1k.jpg-640b44d505fdecf745f9e23ae7d31d70.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.82
 compress/hdr_compression=1

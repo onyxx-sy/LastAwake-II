@@ -42,16 +42,26 @@ func nearest(map,point):
  return null
 
 func choose_target(g,key):
+ if key=="fork":return g.START_POINTS[maxi(g.suggestion,0)]
+ if key=="night_call":return "pull"+str([3,1,0][clampi(int(g.story.get("echo_step",0)),0,2)])
+ if key in g.STEPS:return g.STEPS[key]
  match key:
+  "seats":
+   for i in 3:
+    if not g.aligned(i):return "seat"+str(i)
+   return "start"
   "spares":
-   if g.drawers.drawer1.f<.65:return "drawer1"
-   return "fuse" if g.story.has("badge") else "badge"
+   var object="fuse" if g.story.has("badge") else "badge"
+   var slot=g.compartment(object)
+   return slot if g.drawers[slot].f<.65 else object
   "nails":
    for i in 4:
     if not g.story.has("nail"+str(i)):return "nail"+str(i)
   "sync":return "projector" if g.story.get("dial",0)==7 else "dial"
   "developed":return "bath"+str([1,2,0][clampi(int(g.story.get("bath",0)),0,2)])
-  "key","tag":return "cold14" if g.drawers.cold14.f<.65 else key
+  "key","tag":
+   var slot=g.compartment(key)
+   return slot if g.drawers[slot].f<.65 else key
   "seal":
    if not g.story.has("answer7"):return "echo7"
    return "labdrawer" if g.drawers.labdrawer.f<.65 else "seal"
@@ -103,7 +113,7 @@ func follow(g,dt):
  age-=dt
  if age<=0.:
   waypoint=route(g)
-  age=.19
+  age=.14+g.scheduler.pressure*.014 if g.walking else .22+g.scheduler.pressure*.04
  var dims=get_viewport_rect().size
  var center=dims*.5
  var p=g.cam.to_local(waypoint)

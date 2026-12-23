@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxex8xw7upohe"
-path="res://.godot/imported/worn_plaster_wall_Rough.jpg-0ad540159cb1752b21b446a4ca63e9f6.ctex"
+path.s3tc="res://.godot/imported/worn_plaster_wall_Rough.jpg-0ad540159cb1752b21b446a4ca63e9f6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/worn_plaster_wall_Rough.jpg"
-dest_files=["res://.godot/imported/worn_plaster_wall_Rough.jpg-0ad540159cb1752b21b446a4ca63e9f6.ctex"]
+dest_files=["res://.godot/imported/worn_plaster_wall_Rough.jpg-0ad540159cb1752b21b446a4ca63e9f6.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.87
 compress/hdr_compression=1

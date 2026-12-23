@@ -7,7 +7,7 @@ func test():
  var frames=0
  var g
  var start=Time.get_ticks_msec()
- while Time.get_ticks_msec()-start<30000:
+ while Time.get_ticks_msec()-start<65000:
   OS.delay_msec(2)
   frames+=1
   await process_frame

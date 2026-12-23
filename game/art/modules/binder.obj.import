@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dqvw6nj2wuujk"
+path="res://.godot/imported/binder.obj-fef4b3cf77cf20a48b64494f603d4ccf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/binder.obj-fef4b3cf77cf20a48b64494f603d4ccf.mesh"]
+
+source_file="res://art/modules/binder.obj"
+dest_files=["res://.godot/imported/binder.obj-fef4b3cf77cf20a48b64494f603d4ccf.mesh", "res://.godot/imported/binder.obj-fef4b3cf77cf20a48b64494f603d4ccf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,1156 @@
+{
+  "wall": {
+    "source": "building_wall",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/wall.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      90,
+      0
+    ],
+    "triangles": 10,
+    "sha256": "b354a443dca31a418e05e0ceec5c00732c83e7c38d5f92b6475361dc4b959e9d"
+  },
+  "floor": {
+    "source": "building_floor",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/floor.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 12,
+    "sha256": "d056694bca8a09351262118ef297f5884a01b9993cfd54688fbc644462405772"
+  },
+  "column": {
+    "source": "building_column",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/column.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 38,
+    "sha256": "d1a006b085131415be9ac8c124117a136ae555ee1690513af6f7d5f21490765d"
+  },
+  "moulding": {
+    "source": "building_border",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/border.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      90,
+      0
+    ],
+    "triangles": 20,
+    "sha256": "c69b471da8f393fec6f03f720839a4ac7c2ae268a34ae1c38c35f275ce6b710d"
+  },
+  "stair": {
+    "source": "building_stairs-closed",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/stairs-closed.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      90,
+      0
+    ],
+    "triangles": 148,
+    "sha256": "89b052b7ac350ede640b4eb4f6e6c40950fb2dc65bcac28b2b3e22d6a539544a"
+  },
+  "sidewalk": {
+    "source": "building_floor",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/floor.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 12,
+    "sha256": "43184bf5838ae6398cc391c68fd2db73bf2b6385e538d07b97cdead00150e201"
+  },
+  "rug": {
+    "source": "furniture_rugRectangle",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/rugRectangle.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 20,
+    "sha256": "604cfce36d007fe7ca559200370d49a6bfba76dfefe8a8fcaaf07b5f2cf6f7a8"
+  },
+  "road": {
+    "source": "city-roads_road-straight",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/city-roads/road-straight.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 44,
+    "sha256": "7dbe37b7c931d7ee848bb9e93fa92a5b77c00318e5c311b1b73bbaee40f49dc5"
+  },
+  "panel": {
+    "source": "furniture_paneling",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/paneling.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 40,
+    "sha256": "1dfcf5d65f6dd1740d2461c7670dd62e0d5b6db583f0ffd1a417b6d68d394040"
+  },
+  "plating": {
+    "source": "building_plating",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/building/plating.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 140,
+    "sha256": "39a4337d89e0f3956e91dcd5b903616e494d3578e062927e7d4c80ec690f4841"
+  },
+  "hinges": {
+    "source": "door",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/door.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 180,
+    "sha256": "6ed2f48e2c7da40147bb40276bd0c198315335bdee9473056c46ed9a6b4b4a65"
+  },
+  "doorcase": {
+    "source": "door",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/door.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 112,
+    "sha256": "6d6bd344dc986fa891bde461b29566838f78901c4b910ae0269011d940401605"
+  },
+  "knob": {
+    "source": "door",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/door.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      3
+    ],
+    "group": 1,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1280,
+    "sha256": "c295c7f06a203a69044a7449e108e7fd94b2af729be28e5016b3a86cb9a594e7"
+  },
+  "rear_knob": {
+    "source": "door",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/door.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      3
+    ],
+    "group": 0,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1280,
+    "sha256": "d3c08f44df80ea1252b8f25dd3de239519f58a616c76bfdc4c28568a808b2f1e"
+  },
+  "window": {
+    "source": "window_3x1",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/window_3x1.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1456,
+    "sha256": "87ed0393aa5baa59add093d39297d1be2edde2ec2553c0cfda4914d4f9fe49a0"
+  },
+  "runner": {
+    "source": "window_2x1_with_sliders",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/window_2x1_with_sliders.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 164,
+    "sha256": "89a60588c9cb0b2416f106c2bd00c2e3c744034a60b03ebcce2b83b4c9777bcb"
+  },
+  "curtain": {
+    "source": "curtain",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/curtain.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2896,
+    "sha256": "cae185dd03ea77fda1b7d4350680c0c58e6a9d7297237a124455ef02b546d3f6"
+  },
+  "quilt": {
+    "source": "bed1",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/bed1.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 6072,
+    "sha256": "4ccfcda64d412b0e95b6b9752cec30f1a4af40be4d897f8ff1db5a977528a0c6"
+  },
+  "pillow": {
+    "source": "adjustable-hospital-bed",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/adjustable-hospital-bed.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      15
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 320,
+    "sha256": "f174c11fe521ecf7b775c81a2c527f6366bda2f534c18bf6d3136bd89b2c9793"
+  },
+  "mattress": {
+    "source": "iron_bed",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/iron_bed.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      2
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 44,
+    "sha256": "f6537424112d77d0b5b0665db84faa74b757b6da7a7047c6a439f1654d3267cd"
+  },
+  "bedbase": {
+    "source": "adjustable-hospital-bed",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/adjustable-hospital-bed.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      0,
+      1,
+      4
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      90,
+      0
+    ],
+    "triangles": 2088,
+    "sha256": "ffee2d3fe413639693f48f3d5fcf082be0cbf946e755bf5960602785775f1d7d"
+  },
+  "counter": {
+    "source": "desk_table",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/desk_table.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 672,
+    "sha256": "93d2a58c7c8a54448acda6d6d045c10533942a3834707f8dc4c2ec7778dac94c"
+  },
+  "worktop": {
+    "source": "hospital-table-on-wheels",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/hospital-table-on-wheels.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      4,
+      6
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 196,
+    "sha256": "adaab040bcc78cdec92356db86c15af8aafa9e0d3f735693d4101925f73b85d0"
+  },
+  "armchair_lamp": {
+    "source": "furniture_lampRoundTable",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/lampRoundTable.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 28,
+    "sha256": "7db1cd5f1e1e1059b11e8cd94c7bb98794ee6daeaee88cbe2c804eaf01adb70a"
+  },
+  "binder": {
+    "source": "binder_notebook",
+    "url": "https://polyhaven.com/a/binder_notebook",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      90,
+      0
+    ],
+    "triangles": 9056,
+    "sha256": "e0fce34a487431cd0aff25c6e7f121f4f718c81be28039d215c1e682b1692a1d"
+  },
+  "files": {
+    "source": "office_furniture1",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/office_furniture1.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 60,
+    "sha256": "7254a99f19f972e346b426a83efddf0bbd207868b1f01370710fd4f9d5de838e"
+  },
+  "volumes": {
+    "source": "office_furniture1",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/office_furniture1.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      3
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 408,
+    "sha256": "dc635ae24a195ad6beb38f1a1202a0b041779274098cee040f21827229d1d42f"
+  },
+  "pageblock": {
+    "source": "office_notepads",
+    "url": "https://polyhaven.com/a/office_notepads",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      6
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      90,
+      0
+    ],
+    "triangles": 12,
+    "sha256": "3129461f348f134d0ab8bd6418a60ddb489897f792584b2ff2d42a3938405940"
+  },
+  "paper": {
+    "source": "office_notepads",
+    "url": "https://polyhaven.com/a/office_notepads",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      7
+    ],
+    "group": null,
+    "rotation": [
+      90,
+      0,
+      0
+    ],
+    "triangles": 120,
+    "sha256": "9920c991a48772cfe5fcebc34b3a37ca9c96885280787f40d70a723736f4673e"
+  },
+  "card": {
+    "source": "postcard_set_01",
+    "url": "https://polyhaven.com/a/postcard_set_01",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 136,
+    "sha256": "36677e5cbd6350ade978824d96532bc8af5234d5ac33ba313476e237209a943b"
+  },
+  "tablet": {
+    "source": "tablet",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/tablet.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 328,
+    "sha256": "b14b57319116870e3241c3e703405e4007c7d13051adfcbda0f610d5181626f1"
+  },
+  "tray": {
+    "source": "tray",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/tray.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      0,
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 164,
+    "sha256": "8fe7305b3aba012b99a26fd81ab9d13d166bf3b789f6656ec2f769aa011eef82"
+  },
+  "receptacle": {
+    "source": "metal_tool_chest",
+    "url": "https://polyhaven.com/a/metal_tool_chest",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      90,
+      0,
+      0
+    ],
+    "triangles": 5910,
+    "sha256": "efe51ac0465dd6dfe21d8e71bd26940f7689ba76e1563a50e5146de511904839"
+  },
+  "lid": {
+    "source": "metal_tool_chest",
+    "url": "https://polyhaven.com/a/metal_tool_chest",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      2
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2476,
+    "sha256": "c8390a2b3fc7579633f9fc37fab7858deddc900208546577d07d807590c53cd1"
+  },
+  "catch": {
+    "source": "metal_tool_chest",
+    "url": "https://polyhaven.com/a/metal_tool_chest",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      4
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1016,
+    "sha256": "c8d8885a1c24ad3fc292054e6986a0e006ec26ece89c9248faabf1c2328dc489"
+  },
+  "pull": {
+    "source": "metal_office_desk",
+    "url": "https://polyhaven.com/a/metal_office_desk",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": 0,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 276,
+    "sha256": "3b6ae0f726eaa2539a50fdfda0b9efa28f1a4049a0d52b8e9371921adfc971ce"
+  },
+  "drawer": {
+    "source": "metal_office_desk",
+    "url": "https://polyhaven.com/a/metal_office_desk",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": 1,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 92,
+    "sha256": "c5470f9556d05e30b1f55a9fba8e880a9adf5cef67070d58d8e857ef5d6dcadf"
+  },
+  "slide": {
+    "source": "metal_office_desk",
+    "url": "https://polyhaven.com/a/metal_office_desk",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 252,
+    "sha256": "88bb11a07bfe683076e87cafca2cb37929ca2eb8e2c185a3e5a62087c65c5562"
+  },
+  "stock": {
+    "source": "modular_wooden_pier",
+    "url": "https://polyhaven.com/a/modular_wooden_pier",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      1
+    ],
+    "group": 2,
+    "rotation": [
+      90,
+      0,
+      0
+    ],
+    "triangles": 620,
+    "sha256": "2c5405d782c8fec81f8bd1e0b959683fa8e9a61e2ed14bb7cedf9ef77e40e3af"
+  },
+  "splinter": {
+    "source": "modular_wooden_pier",
+    "url": "https://polyhaven.com/a/modular_wooden_pier",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      1
+    ],
+    "group": 4,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 540,
+    "sha256": "32adf0c59d08ee83eb49ca7aa7a7c992bcd8425e71001639f8aa863a47d687ac"
+  },
+  "panelbox": {
+    "source": "power_box_01",
+    "url": "https://polyhaven.com/a/power_box_01",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 19856,
+    "sha256": "7239992f9a6aa4c654f8da1f4dec2917712d69b6ff2e71ebd189c2e1ff4532f9"
+  },
+  "knife": {
+    "source": "factory_lever-double",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/lever-double.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 60,
+    "sha256": "d6fbc663b2ad9b88c6af165a23133957685078f3ab9f2e4dcbfdb57823796d0c"
+  },
+  "switchbase": {
+    "source": "factory_lever-double",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/lever-double.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      90,
+      0,
+      0
+    ],
+    "triangles": 58,
+    "sha256": "6b444b190da6f014bb5f029bdf792ef68a6f8e6711a5b097c755632e5e455637"
+  },
+  "selector": {
+    "source": "square-switch",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/square-switch.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      0,
+      1,
+      2
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 426,
+    "sha256": "86e508bda15e6c6415c7ccc2a780f3fda294fd00ac89f06d8903c3532ae22a43"
+  },
+  "tube": {
+    "source": "modular_industrial_pipes_01",
+    "url": "https://polyhaven.com/a/modular_industrial_pipes_01",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 648,
+    "sha256": "0a5a85bcd595200528a8945ea49d00d385f0e32ac0ceafef4315850b53f45aeb"
+  },
+  "socket": {
+    "source": "modular_pipes",
+    "url": "https://polyhaven.com/a/modular_pipes",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 48,
+    "sha256": "8d774f038616b27586752cb1f9185b46eb8c44180ee83293fd35aef89ed2000d"
+  },
+  "valve": {
+    "source": "modular_pipes",
+    "url": "https://polyhaven.com/a/modular_pipes",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      50
+    ],
+    "group": 0,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2190,
+    "sha256": "dd7952f888baffdf66a3ae50502023cdf20b9edf352f435afc47eedf616bdc65"
+  },
+  "stem": {
+    "source": "modular_pipes",
+    "url": "https://polyhaven.com/a/modular_pipes",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      50
+    ],
+    "group": 2,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 660,
+    "sha256": "d89181d1e4f0b28689c3126aa29e5f05d94823da4b57f318392eb1b6e5ffff1d"
+  },
+  "bolt": {
+    "source": "car_debris-bolt",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/car/debris-bolt.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      90,
+      0,
+      0
+    ],
+    "triangles": 36,
+    "sha256": "40eca14951d79ab9466dcd6c402828a7ea6bf896398f0840591d6fdb9cf4adf5"
+  },
+  "lightbox": {
+    "source": "wall-flat-tv",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/wall-flat-tv.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      2
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 58,
+    "sha256": "36a6d4e8e95103c4d12abc8c9335bbb1398ecf5b4f37196c9e1b40ab42acc586"
+  },
+  "screen": {
+    "source": "wall-flat-tv",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/wall-flat-tv.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2,
+    "sha256": "d5c4e78ebeeedab577e1d672f58c722c8bf306a99b70b37fd88afc7835dd0cfb"
+  },
+  "console": {
+    "source": "intercom_with_screen",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/intercom_with_screen.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1326,
+    "sha256": "03f3fe2e712c98aaef8825f70919e702750f98f23747d78437665a5b0d4f9037"
+  },
+  "push": {
+    "source": "intercom_with_screen",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/intercom_with_screen.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      7
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 126,
+    "sha256": "66a79856729a83ec3785b5e69e5bf977543270cfb56ce6e8584fb87b2e9a4774"
+  },
+  "dial": {
+    "source": "vintage_radio_transceiver",
+    "url": "https://polyhaven.com/a/vintage_radio_transceiver",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 652,
+    "sha256": "be7666e1d948ff916a00710327b9f9310299f743cc2bdc2b5ed5dc653736fd75"
+  },
+  "buttons": {
+    "source": "factory_button-floor-round-small",
+    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/button-floor-round-small.glb",
+    "credit": "Kenney • CC0",
+    "primitive_indices": [
+      0,
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 92,
+    "sha256": "9a16eaa793be24a7748f43d9e94a6a3b3ae8f0ee4805a80e46f6048f77558f6a"
+  },
+  "radio": {
+    "source": "vintage_radio_transceiver",
+    "url": "https://polyhaven.com/a/vintage_radio_transceiver",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 13382,
+    "sha256": "59ac4d59efa80a9726f5da2be69cdaa763b40238be6449cdcc4fb87a3816cd49"
+  },
+  "lever": {
+    "source": "vintage_radio_transceiver",
+    "url": "https://polyhaven.com/a/vintage_radio_transceiver",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      8
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1914,
+    "sha256": "378a0c994863558a5fe14e80794cb3caa2b7cb5609d43cd5594e25ab2784d315"
+  },
+  "needle": {
+    "source": "alarm_clock_01",
+    "url": "https://polyhaven.com/a/alarm_clock_01",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      4
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      22
+    ],
+    "triangles": 73,
+    "sha256": "860a454e2fa07ce9932ec6d9350f2cfe4f4370bc4da97e706b361dd5385a94b0"
+  },
+  "gauge": {
+    "source": "wall_clock",
+    "url": "https://polyhaven.com/a/wall_clock",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      3
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 2852,
+    "sha256": "1bbc6062f1c0ab8726a390903be45e834bde2c4038dd7e84e65b7d1a4b44047c"
+  },
+  "film": {
+    "source": "filmstrip_projector_8mm",
+    "url": "https://polyhaven.com/a/filmstrip_projector_8mm",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      1,
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      90,
+      0
+    ],
+    "triangles": 6040,
+    "sha256": "f66167ff2a463722dd8713db5c3c2d56bd396f79f361f048e2fce92a54df01ff"
+  },
+  "cuff": {
+    "source": "bague",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/bague.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1000,
+    "sha256": "1065f34abdcd8631037af6496a9984037b178a1d593b1d072515512bbb9dbbc1"
+  },
+  "signet": {
+    "source": "bague",
+    "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/bague.zip",
+    "credit": "Space Mushrooms / Scopia • CC BY 3.0",
+    "primitive_indices": [
+      0,
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 1080,
+    "sha256": "a69b59157510ebe1d17ce0afa3ffead6570338b4e0faef61f3714fa10a070f6b"
+  },
+  "torch": {
+    "source": "vintage_flashlight",
+    "url": "https://polyhaven.com/a/vintage_flashlight",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      180,
+      0
+    ],
+    "triangles": 10450,
+    "sha256": "589b8641e4e75a6f00ea548502c2d42ae7950b83ab9f5d72ccf31610279de209"
+  },
+  "lens": {
+    "source": "vintage_flashlight",
+    "url": "https://polyhaven.com/a/vintage_flashlight",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      1
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      180,
+      0
+    ],
+    "triangles": 112,
+    "sha256": "a5dfa1b12d6437792f657f9640c663b3b92dec3bada9a40308dba5ca2c72886b"
+  },
+  "cable": {
+    "source": "vintage_radio_transceiver",
+    "url": "https://polyhaven.com/a/vintage_radio_transceiver",
+    "credit": "Poly Haven • CC0",
+    "primitive_indices": [
+      2
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      90
+    ],
+    "triangles": 528,
+    "sha256": "8f8378c1a1d5c0e281353f8f3f8ea0beaca7de52e4885293c86e0540146a448a"
+  },
+  "sleeve": {
+    "source": "Male_Adult_09",
+    "url": "https://github.com/microsoft/Microsoft-Rocketbox/tree/master/Assets/Avatars/Adults/Male_Adult_09",
+    "credit": "Microsoft Rocketbox • MIT",
+    "primitive_indices": [
+      0
+    ],
+    "group": null,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "triangles": 178,
+    "sha256": "85e2dfb8480aacce102c1561486c5b651a59e777a9081773c411c3ad3592d867"
+  },
+  "fuse": {
+    "source": "Fuse_1206_3216Metric",
+    "url": "https://github.com/KiCad/kicad-packages3D/blob/master/Fuse.3dshapes/Fuse_1206_3216Metric.wrl",
+    "credit": "KiCad StepUp • CC BY-SA 4.0",
+    "primitive_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "group": null,
+    "rotation": [
+      -90,
+      0,
+      0
+    ],
+    "triangles": 276,
+    "sha256": "be7d34ff574d94600bb43e26fa6c10d4811130455ad7a387bf74e14cd3a4040d"
+  },
+  "contacts": {
+    "source": "Fuse_1206_3216Metric",
+    "url": "https://github.com/KiCad/kicad-packages3D/blob/master/Fuse.3dshapes/Fuse_1206_3216Metric.wrl",
+    "credit": "KiCad StepUp • CC BY-SA 4.0",
+    "primitive_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "group": null,
+    "rotation": [
+      -90,
+      0,
+      0
+    ],
+    "triangles": 252,
+    "sha256": "cc605092deba7e949f96a0f9767c19f44937c55af9db647f92318193b67a6426"
+  }
+}

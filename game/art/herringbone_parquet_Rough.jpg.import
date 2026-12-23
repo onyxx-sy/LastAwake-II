@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d23c5umo3cmj5"
-path="res://.godot/imported/herringbone_parquet_Rough.jpg-ff5601faaaf84b5acce18ddd49358cc4.ctex"
+path.s3tc="res://.godot/imported/herringbone_parquet_Rough.jpg-ff5601faaaf84b5acce18ddd49358cc4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/herringbone_parquet_Rough.jpg"
-dest_files=["res://.godot/imported/herringbone_parquet_Rough.jpg-ff5601faaaf84b5acce18ddd49358cc4.ctex"]
+dest_files=["res://.godot/imported/herringbone_parquet_Rough.jpg-ff5601faaaf84b5acce18ddd49358cc4.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.84
 compress/hdr_compression=1

@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4i2dghuws2io"
-path="res://.godot/imported/hand_truck_diff_1k.jpg-c358bfd32d164edcfe6b525f6591a514.ctex"
+path.s3tc="res://.godot/imported/hand_truck_diff_1k.jpg-c358bfd32d164edcfe6b525f6591a514.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/hand_truck/textures/hand_truck_diff_1k.jpg"
-dest_files=["res://.godot/imported/hand_truck_diff_1k.jpg-c358bfd32d164edcfe6b525f6591a514.ctex"]
+dest_files=["res://.godot/imported/hand_truck_diff_1k.jpg-c358bfd32d164edcfe6b525f6591a514.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.82
 compress/hdr_compression=1

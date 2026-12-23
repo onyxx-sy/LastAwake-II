@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="LastAwake - II"
-config/version="1.4.0"
+config/version="1.5.0"
 run/main_scene="res://boot.tscn"
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0.018, 0.024, 0.029, 1)
@@ -38,4 +38,5 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.005, 0.008, 0.011, 1)
 lights_and_shadows/positional_shadow/atlas_size=2048
-textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_etc2_astc=false
+textures/vram_compression/import_s3tc_bptc=true

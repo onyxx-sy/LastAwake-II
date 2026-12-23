@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj8dxkw3mof5p"
-path="res://.godot/imported/blue_plaster_weathered_nor_gl.jpg-4fcf58e33483cc60d4d3239f1de8622c.ctex"
+path.s3tc="res://.godot/imported/blue_plaster_weathered_nor_gl.jpg-4fcf58e33483cc60d4d3239f1de8622c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/blue_plaster_weathered_nor_gl.jpg"
-dest_files=["res://.godot/imported/blue_plaster_weathered_nor_gl.jpg-4fcf58e33483cc60d4d3239f1de8622c.ctex"]
+dest_files=["res://.godot/imported/blue_plaster_weathered_nor_gl.jpg-4fcf58e33483cc60d4d3239f1de8622c.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.84
 compress/hdr_compression=1

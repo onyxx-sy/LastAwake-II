@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4m58s5tix07j"
-path="res://.godot/imported/white_plaster_rough_01_nor_gl.jpg-328a77fbbb6ed9c02ace130970739f05.ctex"
+path.s3tc="res://.godot/imported/white_plaster_rough_01_nor_gl.jpg-328a77fbbb6ed9c02ace130970739f05.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/white_plaster_rough_01_nor_gl.jpg"
-dest_files=["res://.godot/imported/white_plaster_rough_01_nor_gl.jpg-328a77fbbb6ed9c02ace130970739f05.ctex"]
+dest_files=["res://.godot/imported/white_plaster_rough_01_nor_gl.jpg-328a77fbbb6ed9c02ace130970739f05.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.84
 compress/hdr_compression=1

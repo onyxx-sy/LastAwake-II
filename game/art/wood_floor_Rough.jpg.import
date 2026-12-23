@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crcedfcvo5n3x"
-path="res://.godot/imported/wood_floor_Rough.jpg-5e764c8530415f47c869cc0d94c2c73c.ctex"
+path.s3tc="res://.godot/imported/wood_floor_Rough.jpg-5e764c8530415f47c869cc0d94c2c73c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/wood_floor_Rough.jpg"
-dest_files=["res://.godot/imported/wood_floor_Rough.jpg-5e764c8530415f47c869cc0d94c2c73c.ctex"]
+dest_files=["res://.godot/imported/wood_floor_Rough.jpg-5e764c8530415f47c869cc0d94c2c73c.s3tc.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.87
 compress/hdr_compression=1

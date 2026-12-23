@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://congap3sfafcm"
+path="res://.godot/imported/knife.obj-2f69aa0bd66ff48dd3234ba7a2fa0dbc.mesh"
+
+[deps]
+
+files=["res://.godot/imported/knife.obj-2f69aa0bd66ff48dd3234ba7a2fa0dbc.mesh"]
+
+source_file="res://art/modules/knife.obj"
+dest_files=["res://.godot/imported/knife.obj-2f69aa0bd66ff48dd3234ba7a2fa0dbc.mesh", "res://.godot/imported/knife.obj-2f69aa0bd66ff48dd3234ba7a2fa0dbc.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
