@@ -1,97 +1,25 @@
-# سجل تحديثات LastAwake - II
+[LastAwake II](README.md) / Version history
 
-## v1.5.2 · أبعد نظرك
+# Version history
 
-[ويندوز](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.2) · [أندرويد](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.2) · [تفاصيل التحديث](docs/1.5.2.md)
+Choose the platform in the last two columns for downloads, sizes and installation notes. The first three releases were Windows-only. Each platform has its own release tag.
 
-- باب موارب وأسهم للكراسي، هاتف يرنّ، سجلّ ورقي، وأقراص تدور على الخزنة.
-- شعاع بنفسجي يكشف الحبر، وبكرة تضبطها على جهاز العرض.
-- مطاردة من الدرج، خزانة واحدة، ومشهدان عند الإمساك بسامر.
-- إضاءة وتوصيلات كهرباء جديدة، وتصحيح مواضع الأثاث ومسارات الحركة.
+| Version | What changed | Windows x64 | Android ARM64 |
+| --- | --- | --- | --- |
+| [1.5.2](docs/1.5.2.md) | **Look Away** brings the projector, UV beam and safe into close focus. Capture now plays out differently in the ward and mortuary. | [Windows](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.2) | [Android](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.2) |
+| [1.5.1](docs/1.5.1.md) | **The Second Bell** links the blackout to Reception. Security feeds switch in place, tools can be dropped, and the archive has a pursuit. | [Windows](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.1) | [Android](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.1) |
+| [1.5.0](docs/1.5.0.md) | **Three Ways Back** splits the investigation into three playable routes. Items move between runs and character detail adapts to the device. | [Windows](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.0) | [Android](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.0) |
+| 1.4.0 | **Two Copies of the Request** introduces named saves, guidance markers, distinct mortuary scenes and a longer investigation route. | [Windows](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.4.0) | [Android](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.4.0) |
+| 1.3.0 | **The Last Transfer** replaces timed calls with evidence. The darkroom, laundry and family lounge open. Android launches with touch controls. | [Windows](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.3.0) | [Android](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.3.0) |
+| 1.2.0 | **Seven Missing Minutes** adds Admissions, the projection room, live monitors and a shift with ten scheduled calls. | [Windows](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.2.0) | — |
+| 1.1.0 | **Ward 14** connects four floors by stairs and rebuilds the story around two brothers, their wristbands and a disputed identity. | [Windows](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.1.0) | — |
+| 1.0.0 | **Original campaign** includes 24 puzzles, three endings, manual and automatic saves and optional local microphone detection. | [Windows](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.0.0) | — |
 
-## v1.5.1 · الجرس الثاني
+## Compatibility milestones
 
-[ويندوز](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.1) · [أندرويد](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.1) · [تفاصيل التحديث](docs/1.5.1.md)
+- **1.0.0 → 1.1.0** — Internal build 2.4 became the first GitHub release. Ward 14 begins in a separate save namespace.
+- **1.2.0 → 1.3.0** — Only the older shift requires waiting for calls. Newer runs advance through investigation.
+- **1.4.0 → 1.5.0** — Start a fresh save to see the new placement rules and the complete route split.
+- **1.5.1 onward** — Both text languages share English dialogue. New installations default to English.
 
-- غيّر القناة من شاشة المراقبة مباشرة. تسمع خشخشة قصيرة قبل انتقال البث.
-- تدوير البكرة يدويًا، أدوات لوحة الكهرباء، مطاردة قرب الأرشيف، وتعديل مسار سوار نادر.
-- سحب شريط الأغراض، إسقاط الأدوات واستعادتها، وقبضة مستقلة لكل غرض.
-- تصحيح ظهور جدار الاستقبال وتجهيزات الأمن والعنبر. تحميل التراخيص على صفحات.
-- الصوت بالإنجليزية، والنصوص بالعربية أو الإنجليزية. [إعلان الجرس الثاني](docs/media.md).
-
-## [v1.5.0](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.0) · ثلاث طرق للعودة
-
-- ثلاث سلاسل من الأفعال تنتهي في أماكن مختلفة، مع نقطة حفظ قبل بداية الطريق وإمكانية تجربة طريق آخر من شاشة النهاية.
-- عودة لغز الكراسي، إغلاق باب القاعة دون تكرار الحركة، ومسار منفصل لضلفتي باب الإسعاف. نقل علامة الخزانة إلى القبول.
-- توزيع البطاقة والمصهر والمفتاح حسب الجولة، وإعادة الورقة لمكانها. ثلاث خانات ظاهرة وخانتان جانبيتان بتدرج في الشفافية.
-- شخصيات Rocketbox وحركاتها، ومشهد ليلي أغمق، وتأثير لوني وتغيّر مجال الرؤية عند رؤية الأشباح. تحديث تجهيزات العنبر والمغسلة وغرفة الكهرباء والمشرحة وتعديل قبضات اليد.
-- فصل موسيقى النهاية عن المؤثرات وإتاحة تعطيل تغيّر الرؤية. تجميع المجسّمات المتطابقة، وفهرسة التفاعلات حسب الموقع، وتقليل تحديث الشاشات خارج مجال الرؤية.
-- [نتائج الاختبارات ومصادر النماذج](docs/1.5.0.md)
-
-## [android-v1.5.0](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.0) · أندرويد
-
-- إصدار ARM64 موقّع برقم 10500. الملف المرفق هو APK فقط.
-- زر استخدام يصف الفعل، والركض بتحريك عصا المشي نحو الأعلى مع قفل اختياري. حدّ منفصل لخامات الجوال ووجوه أكثر كثافة عند اختيار الظلال الفائقة ثم إعادة التشغيل.
-
-## [v1.4.0](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.4.0) · نسختان من الطلب
-
-- ثلاثة مسارات منفصلة بنهايات متفاوتة الطول. يحتفظ كل ملف بنقاط العودة الخاصة بجولته.
-- ملف مرقّم لكل لعبة جديدة. اختر «متابعة» لإدارة الجولات وتغيير الاسم أو الحذف مع التأكيد. ينقل التحديث الحفظ التلقائي والخانات القديمة مع الاحتفاظ بالأصل.
-- يحدّد التلميح أقرب نقطة في الطريق عبر الأبواب والدرج. يختفي المؤشّر عند تغيّر الهدف.
-- إصلاح فجوات المغسلة ودرج القبو وتداخل عند جدار المشرحة. تنويع الأسرة والرفوف وطاولات التشريح وإضافة حالتين مختلفتين.
-- نماذج جاهزة من Scopia وPoly Haven، وإطلالة نهرية جديدة ببانوراما 4096 × 2048 مع سيارات وتجهيزات ثلاثية الأبعاد قريبة. لا يمكن استكشاف المدينة مشيًا.
-- إعادة ضبط الأكمام والياقات وحركة اليدين وغطاء السرير. أصوات جديدة للأقفال والأبواب وكسر الخشب مع إبقاء حركة الركلة الأصلية.
-- قائمة بدء أبسط وصفحة اعتمادات يدوية التمرير والتراخيص في الأسفل.
-
-## [android-v1.4.0](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.4.0) · أندرويد
-
-- نفس تحديث القصة والمراحل والواجهة. يعمل التلميح بلمسة ويظهر السهم داخل منطقة اللعب.
-- ملف APK موقّع لأجهزة ARM64 برقم بناء 10400. تحقّقنا من التوقيع وملفات الحزمة واختبرنا اللمس داخل المحرك. الأداء على الأجهزة الفعلية يحتاج اختبارًا.
-
-## [android-v1.3.0](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.3.0) · أندرويد
-
-- إصدار مستقل بملف APK موقّع لأجهزة ARM64. نفس التحقيق والنهايات واللغتان.
-- تحكم متزامن بالحركة والنظر، أزرار لمس للتفاعل والحقيبة والركض والانحناء، وتدوير المستندات وتكبيرها بإصبعين.
-- خامات مخصصة للهاتف وإعدادات للدقة المتكيّفة وحساسية اللمس. يستجيب الطبيب لصوت الركض. لا يطلب التطبيق إذن الميكروفون.
-- اختبارات لمس داخل المحرك وفحص ملفات اللعبة بعد التصدير. التحقق على هاتف فعلي ما زال مطلوبًا.
-
-## [v1.3.0](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.3.0) · آخر طلب نقل
-
-- ألغينا انتظار النداءات العشرة. يتتبّع اللاعب هوية صاحب الملف باستخدام الصمام والخزنة والمصباح البنفسجي وملف الأشعة والختم.
-- أضفنا أربع غرف ونافذة متصدّعة وتفاصيل للساحة والمباني وحركة الشارع. تتغيّر بعض الأدلة وتظهر هلاوس مرتبطة بتقدم اللاعب.
-- ينغلق باب البداية عند العبور. يتحرّك مقبض الباب المقفل مع صوت المزلاج. ركلة المراقبة مأخوذة من بيانات التقاط الحركة بجامعة كارنيغي ميلون.
-- تحسين ملابس الشخصيات وتشوهات الكتفين والإضاءة. قرارات القصة تقود إلى ثلاث نهايات بعد مشهد ساحة الإسعاف.
-- مربعات بصور الأغراض وأسمائها في شريط الاختيار والحقيبة، وتعديل اتجاه عجلة الفأرة. التسجيلات تُشغّل مرة واحدة.
-- الاحتفاظ بنسخة سابقة لكل خانة حفظ. فحص مسارات الطوابق الأربعة و١٠٢ نقطة تفاعل وتوافق الحفظ.
-
-## [v1.2.0](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.2.0) · سبع دقائق مفقودة
-
-- فصل الساحة والمباني الخارجية عن قاعة الكراسي والدرج. درابزين ولوحات طوابق وأسماء صغيرة مثبتة فوق الأبواب.
-- بث مباشر على شاشات الأمن، مع زرّ فعلي لكل شاشة وقناة معطّلة. يتوقف تحديث البث عند مغادرة المنطقة.
-- غرفة قبول وغرفة عرض ومناوبة من 03:10 إلى 03:40. نداءات محفوظة، وتحقيق في تبديل الأسماء، وتسلسل نداء سريرين ولغز مزامنة الصوت مع صور البكرة.
-- هدف مختصر وتلميحات مستقلة في منتصف الشاشة. قائمة وسطية وشعار جديد وصفحة خاصة بـ Ram Suleiman ومصادر الأصول في صفحة مستقلة.
-- تحميل تدريجي عند الإقلاع وانتقال عند استرجاع الحفظ. يستمر حفظ v1.1.0 بمساره السابق.
-- اختبارات للمسارات ونقاط التفاعل الثمانين والنداءات وشاشات الأمن وثلاث نهايات بالعربية والإنجليزية.
-
-Seven Missing Minutes adds a 30-minute shift, Admissions, Projection, working CCTV, new clues, interactive evidence, revised navigation and a new menu. Continuing v1.1.0 keeps the earlier progression.
-
-## [v1.1.0](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.1.0) · جناح ١٤
-
-- مبنى جديد بدرج متصل من القبو إلى الأرضي والأول والثاني. غرف جانبية اختيارية ومشرحة واحدة كبيرة.
-- استبدلنا محطات الألغاز بمسار عن السوار والاسم الخاطئ في السجل. افتح الأبواب والأدراج، وركّب المصهر، واسحب القاطع، وانزع كل مسمار بالعتلة.
-- مهمة دائمة أعلى اليمين وحقيبة تعرض ما جمعته. يمكن إمساك الأوراق وتكبيرها وإعادة سماع التسجيل.
-- إعادة إخراج النهايات الثلاث، وتعديل الغطاء ووقفة الأم وحركة المقابض، وتحسين إضاءة الأدراج.
-- تغيير ٩٦ مقطعًا صوتيًا في كل لغة وتحديث حركة الفم. خفض الموسيقى وإزالة أصوات المحرك والغرفة والنبض المستمرة.
-- تبدأ الحملة بحفظ مستقل عن v1.0.0. ملفات الحفظ السابقة لا تتغير.
-
-Ward 14 replaces the station puzzles with a four-level hospital story, physical tools, inspectable evidence, revised endings and a new voice mix. Start a fresh campaign. Previous saves are preserved separately.
-
-## [v1.0.0](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.0.0)
-
-أول إصدار على GitHub. يطابق النسخة الموجودة برقم البناء الداخلي `2.4` من دون تغييرات في اللعبة أو ملفات الحفظ.
-
-- 24 لغزًا وتلميحات سياقية بالعربية والإنجليزية عبر زر **H**.
-- ثلاث نهايات، وحقيبة لفحص المقتنيات والأدلة، وحفظ تلقائي ويدوي.
-- استماع اختياري للميكروفون مع قياس مستوى الصوت محليًا.
-
-First GitHub release of the existing Windows build `2.4`. No gameplay or save format changes. Includes 24 puzzles, bilingual hints, three endings, manual saves, autosaves and optional local microphone input.
+[Player guide](game/README.md) · [Publishing policy](docs/RELEASING.md)

@@ -1,38 +1,38 @@
-[LastAwake II](../README.md)　/　الصور والصنّاع
+[LastAwake II](../README.md) / Media
 
-# الجرس الثاني
+# The Second Bell
 
-**فكرة وإخراج Ram Suleiman**
+[![Play The Second Bell, the Ward 14 trailer](second-bell.webp)](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/second-bell.mp4)
 
-[شاهد الإعلان بالصوت](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/second-bell.mp4)　·　٢٥ ثانية　·　56 MB　·　صوت إنجليزي وترجمة عربية
+**[Watch the trailer](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/second-bell.mp4)** · v1.5.1 · 25 seconds · 3840 × 2160 · 60 fps · 56 MB
 
-تلتقط الكاميرا ظلًّا في العنبر. في غرفة العرض يدور الفيلم دقيقة بعد أخرى حتى تظهر الأسرّة نفسها. من فتح باب القبو؟
+A shadow passes a ward camera. One minute at a time, the projector brings the same beds into view. Who opened the basement door?
 
-صُوّرت المشاهد داخل اللعبة بزوايا مخصّصة ومن دون واجهة اللعب. جرى مونتاج اللقطات والحوار للإعلان. دقة الملف 3840 × 2160 بمعدل 60 إطارًا في الثانية، مع استيفاء إطارات الحركة بين اللقطات الأصلية.
+The trailer uses in-engine shots with custom camera angles and the interface hidden. The edit combines dialogue, sound design and interpolated frames. The original film has English speech and Arabic subtitles.
 
-| ![انتقال بين قناتين](tuning.jpg) | ![بث كاميرا العنبر](security.jpg) |
-| :---: | :---: |
-| لحظة التشويش | عودة البث |
-| ![بكرة الفيلم](reel.jpg) | ![لوحة الطوارئ](power.jpg) |
-| غرفة العرض | غرفة الكهرباء |
-| ![المغسلة](laundry.jpg) | ![ليلة ممطرة](city.jpg) |
-| المغسلة | من نافذة المستشفى |
+## Inside the hospital
 
-![التحكم باللمس في نسخة أندرويد](android.jpg)
+| Emergency power | Security station |
+| --- | --- |
+| ![Open breaker cabinet in the basement](power.jpg) | ![Three monitors watch different rooms](security.jpg) |
+| **Laundry** | **Night shift** |
+| ![Machines and work surfaces in the laundry](laundry.jpg) | ![The street through a rain-streaked window](city.jpg) |
 
-## الموسيقى والصوت
+## Production credits
 
-- موسيقى [Horror Music (Overture)](https://opengameart.org/content/horror-music) من Lisboa.
-- [دقات الساعة](https://opengameart.org/content/ticking-clock) من bart، و[Horror Ambient](https://opengameart.org/content/horror-ambient) من Vinrax بموجب [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-- [المطر](https://opengameart.org/content/rain-0) من Machine بموجب [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- [مؤثرات الرعب](https://opengameart.org/content/horror-sound-effects-library) من Little Robot Sound Factory بموجب [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-- [الخطوات](https://opengameart.org/content/footsteps-0) من GboxMikeFozzy، [الأبواب](https://opengameart.org/content/door-open-door-close-set) من qubodup و[Kenney](https://opengameart.org/content/50-rpg-sound-effects)، [تكسّر الخشب](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) من rubberduck.
-- الحوار الإنجليزي من مسارات اللعبة. أُضيفت مؤثرات الجرس والتشويش والهمس باستخدام Sound. [قائمة الأصول والتراخيص](../game/licenses/ATTRIBUTION.txt).
+**Concept and direction** — Ram Suleiman
 
-قُصّت التسجيلات ومُزجت مع تعديل طبقة بعض المؤثرات وإضافة صدى. هذه النسخة للاستخدام الشخصي غير التجاري.
+| Contribution | Source |
+| --- | --- |
+| Score | Lisboa, [Horror Music (Overture)](https://opengameart.org/content/horror-music) |
+| Clock and ambience | bart, [Ticking Clock](https://opengameart.org/content/ticking-clock) and Vinrax, [Horror Ambient](https://opengameart.org/content/horror-ambient) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Rain | Machine, [Rain](https://opengameart.org/content/rain-0) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Horror effects | Little Robot Sound Factory, [Horror Sound Effects Library](https://opengameart.org/content/horror-sound-effects-library) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Footsteps, doors and wood | [GboxMikeFozzy](https://opengameart.org/content/footsteps-0), [qubodup](https://opengameart.org/content/door-open-door-close-set), [Kenney](https://opengameart.org/content/50-rpg-sound-effects) and [rubberduck](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) |
+| Dialogue and additional effects | English dialogue from the game. Sound supplied bell, static and whisper effects. |
 
-## الأرشيف
+Clips were trimmed and mixed, with pitch changes and reverb on selected effects. See the [complete attribution file](../game/licenses/ATTRIBUTION.txt) for individual terms. Personal, noncommercial use only.
 
-[إعلان سبع دقائق، v1.5.0](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/seven-minutes.mp4)　·　[إعلان v1.3.0](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4)　·　[الغلاف الدعائي الأصلي المولّد بالذكاء الاصطناعي](lastawake-ii.png)
+## Earlier trailers
 
-[دليل اللعب](../game/README.md)　·　[بناء المشروع واختباره](../extras/README.md)　·　[سجل التحديثات](../CHANGELOG.md)
+[Seven Minutes · v1.5.0](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/seven-minutes.mp4) · [Ward 14 · v1.3.0](https://github.com/onyxx-sy/LastAwake-II/raw/refs/heads/main/docs/lastawake-ii.mp4) · [Original AI-generated key art](lastawake-ii.png)

@@ -1,23 +1,28 @@
-# إصدارات LastAwake - II
+[LastAwake II](../README.md) / Maintainers
 
-يبقى **II** جزءًا من اسم اللعبة. نرقّم كل تحديث في GitHub بشكل مستقل ونربط الإصدار بالنسخة نفسها من الكود عبر وسم Git.
+# Publishing Windows and Android builds
 
-| نوع التحديث | مثال بعد v1.0.0 |
-| --- | --- |
-| إصلاح عطل أو خلل | `v1.0.1` |
-| إضافة منطقة أو لغز أو ميزة | `v1.1.0` |
-| تغيير رئيسي يكسر التوافق | `v2.0.0` |
+The **II** belongs to the game title. Use a patch number for fixes, a minor number for new areas or mechanics, and a major number for incompatible changes. The first public version number in this repository was 1.0.0. Internal build 2.4 predates that system.
 
-رقم `2.4` في ملفات أول إصدار هو رقم البناء السابق. عند تحديث اللعبة، طابق رقم النسخة المعروض وبيانات تصدير ويندوز مع الإصدار الجديد. تحفظ حملة جناح ١٤ التقدم ببادئة `II11-` وتحتفظ بالإعدادات السابقة. اترك ملفات الحملة الأصلية ذات البادئة `II24-` متاحة للاعب.
+## Prepare a candidate
 
-## نشر تحديث
+1. Match the displayed version with [project.godot](../game/project.godot) and [both export presets](../game/export_presets.cfg). Windows uses four numeric components. Android uses a display name and an increasing integer code.
+2. Keep the Android package ID `com.onyxxsy.lastawakeii` and the existing signing identity. Keep keys, passwords and local export credentials outside version control.
+3. Build from a clean checkout using [the build guide](../extras/README.md). Run tests with isolated user data. Verify a new run, recovery from an older save, both text languages and the three endings. Ward 14 uses the `II11-` prefix. Preserve original `II24-` saves and settings.
+4. Record the tested commit, hardware, renderer and known limitations. State whether touch input was simulated. Review the [asset terms](../game/licenses/ATTRIBUTION.txt) before distributing anything.
 
-1. حدّث [سجل التغييرات](../CHANGELOG.md) واختبر المشروع من نسخة نظيفة. استخدم مجلد حفظ منفصلًا [للاختبارات](../extras/README.md) حتى لا تستبدل تقدم اللاعب.
-2. صدّر نسخة Windows x64 وفق [دليل المشروع](../game/README.md)، وافحص بدء اللعبة والحفظ والتحميل والتلميحات باللغتين.
-3. ثبّت التغييرات على الفرع الرئيسي وأنشئ وسمًا جديدًا للإصدار على نفس الالتزام الذي اختبرته.
-4. أنشئ مسودة في GitHub Releases. أرفق نسخة التشغيل والنسخة المضغوطة وملف `SHA256SUMS.txt`. أدرج ملفات الحقوق مع النسخة المضغوطة، واترك ملفات البناء خارج سجل الكود.
-5. راجع أسماء الملفات والأحجام والبصمات، ثم انشر الإصدار. يولّد GitHub أرشيف الكود تلقائيًا من الوسم. استخدم رقمًا جديدًا للإصلاح التالي لضمان بقاء الإصدارات السابقة متاحة.
+## Keep the release pages separate
 
-## أندرويد
+| Platform | Tag pattern | Attachments | Verify before publishing |
+| --- | --- | --- | --- |
+| Windows x64 | `vX.Y.Z` | Portable EXE, 7z archive with notices, SHA256SUMS.txt | Extract and run the archive. Match both hashes and disclose signing status. |
+| Android ARM64 | `android-vX.Y.Z` | One signed APK | Verify signature, package, version code and upgrade over the previous build. Include the APK hash in the notes. |
 
-انشر نسخة الهاتف تحت وسم مستقل مثل `android-v1.5.0` مع ملف APK موقّع واحد. يحتفظ وسم ويندوز بملفاته وبصفة الإصدار الرئيسي. يتيح GitHub الكود من وسم كل إصدار. ثبّت معرّف التطبيق `com.onyxxsy.lastawakeii` وارفع رقم البناء مع كل تحديث. راجع [خطوات بناء أندرويد والتوقيع](../extras/README.md) وافحص البصمة والتوقيع. احتفظ بنسخة آمنة من مفتاح التوقيع منفصلة عن الكود وملفات الإصدار.
+Tag the tested source for each platform. When both use the same source, both tags should resolve to that commit. Draft both pages, check file sizes and cross-link the matching release. GitHub supplies the tagged source archives automatically.
+
+## Finish publication
+
+- Publish the mobile entry separately and mark the current Windows release as latest.
+- Update the [version index](../CHANGELOG.md), [documentation directory](README.md) and home page buttons. Check direct downloads against the exact asset names.
+- Write the platform-specific installation steps and changes in English. Put spoilers behind a disclosure and link the relevant test report.
+- Verify that existing downloads and tag targets still resolve. Ship subsequent corrections under a new version.
