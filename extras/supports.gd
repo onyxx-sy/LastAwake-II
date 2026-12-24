@@ -11,7 +11,7 @@ func go():
  g.set_physics_process(false)
  g.stage=1
  g.story.cipher=true
- g.safe_front.rotation.y=-1.42
+ g.safe_front.rotation.y=1.5
  g.player.position=Vector3(0,0,-12)
  var fails=[]
  for tick in 3:await physics_frame

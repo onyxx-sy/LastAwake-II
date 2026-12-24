@@ -77,7 +77,7 @@ func test():
  g.stalk_tick(.04)
  tap("hide0")
  check(g.stalk=="inside","hide")
- g.stalk_tick(5.5)
+ for i in 220:g.stalk_tick(.08)
  check(g.stalk=="gone","whisper")
  tap("hide0")
  check(g.stalk=="" and g.story.has("escaped"),"leave wardrobe")

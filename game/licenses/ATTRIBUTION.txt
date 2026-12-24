@@ -303,3 +303,19 @@ The Rocketbox sleeve has an adjusted cuff.
 The HM08 hand uses fifteen fitted right-hand poses.
 New chime, switch, static, apparition, shock and whisper cues created
 with Sound and edited for in-game playback. English speech throughout.
+
+LastAwake II 1.5.2
+CC BY 3.0 • https://creativecommons.org/licenses/by/3.0/
+Hotel Safe by Space Mushrooms <info@sweethome3d.com> and Scopia Visual Interfaces Systems, s.l. (http://www.scopia.es). Separated shell, vault and wheel. Adapted hinge and dials.
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/hotelSafe.zip
+Bedroom furniture by SirOccor. Separated doors, hardware and frame, retained wood texture.
+http://www.blendswap.com/blends/view/58816
+Nail by Jarlan Perez • https://poly.pizza/m/3ufzQe7pOpI
+Scalpel by Poly by Google • https://poly.pizza/m/9yKgpOpblnf
+Appliance plug by Poly by Google • https://poly.pizza/m/fzuE9mR4WR6
+EU Outlet by J-Toastie • https://poly.pizza/m/MCMUq7R1w5
+Props rescaled and rematerialized. Plug and socket converted to OBJ.
+CC0 • Blood splatter by ExileGL • https://opengameart.org/content/blood-splatter
+CC0 • Modular Electric Cables, Poly Haven. Isolated, subdivided and bent conductors, 4K colour, normal and roughness maps.
+https://polyhaven.com/a/modular_electric_cables
+New English lines, whisper, telephone, stinger, laughter, steel and pursuit score created with Sound and edited for the game.

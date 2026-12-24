@@ -1,5 +1,14 @@
 # سجل تحديثات LastAwake - II
 
+## v1.5.2 · أبعد نظرك
+
+[ويندوز](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.2) · [أندرويد](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.2) · [تفاصيل التحديث](docs/1.5.2.md)
+
+- باب موارب وأسهم للكراسي، هاتف يرنّ، سجلّ ورقي، وأقراص تدور على الخزنة.
+- شعاع بنفسجي يكشف الحبر، وبكرة تضبطها على جهاز العرض.
+- مطاردة من الدرج، خزانة واحدة، ومشهدان عند الإمساك بسامر.
+- إضاءة وتوصيلات كهرباء جديدة، وتصحيح مواضع الأثاث ومسارات الحركة.
+
 ## v1.5.1 · الجرس الثاني
 
 [ويندوز](https://github.com/onyxx-sy/LastAwake-II/releases/tag/v1.5.1) · [أندرويد](https://github.com/onyxx-sy/LastAwake-II/releases/tag/android-v1.5.1) · [تفاصيل التحديث](docs/1.5.1.md)

@@ -58,7 +58,7 @@ func test():
    await physics_frame
   if id=="uv":
    g.story.cipher=true
-   g.safe_front.rotation.y=-1.42
+   g.safe_front.rotation.y=1.5
    # Opening is animated in play. Let physics receive the new static
    # transform before ray casting through the open door.
    for f in 3:await physics_frame

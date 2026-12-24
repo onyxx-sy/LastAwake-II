@@ -84,7 +84,7 @@ func test():
  for id in g.targets:
   if g.usable(id) and not can_aim(id):missed.append(id)
  g.story.cipher=true
- g.safe_front.rotation.y=-1.42
+ g.safe_front.rotation.y=1.5
  g.story.named=1
  g.story.exit_open=true
  g.story.route="echo"

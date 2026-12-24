@@ -43,9 +43,9 @@ func sync():
   if game.closeup:next="paper"
   elif game.kick_age>=0:next="kick"
  var focus=game.focus!=""
- if focus!=ready_to_use or flash!=game.flashlight:
+ if focus!=ready_to_use or flash!=(game.uv_on if game.held_id()=="uv" else game.flashlight):
   ready_to_use=focus
-  flash=game.flashlight
+  flash=game.uv_on if game.held_id()=="uv" else game.flashlight
   queue_redraw()
  var label=game.prompt.text if focus and game.prompt.text!="" else game.t("استخدام","Use")
  if buttons.has("use") and buttons.use[2]!=label:
@@ -118,8 +118,7 @@ func action(id):
   "use":game.interact(game.focus)
   "light":
    if game.owns_light():
-    game.flashlight=not game.flashlight
-    if game.flashlight:game.equip("torch")
+    game.toggle_torch()
     game.audio("click",-14,false,1.51)
   "pause":game.pause_menu()
   "bag":game.inventory()

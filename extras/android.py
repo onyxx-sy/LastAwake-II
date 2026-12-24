@@ -14,7 +14,7 @@ for meta in (dest / 'art').rglob('*.import'):
     text = meta.read_text()
     if 'importer="texture"' not in text or 'mipmaps/generate=true' not in text:
         continue
-    ceiling = 4096 if meta.name.startswith("burned_ground_01_") or meta.name=="city.jpg.import" else 2048 if "head_color" in meta.name or meta.name=="childrens_hospital.jpg.import" else 1024
+    ceiling = 4096 if meta.name.startswith("burned_ground_01_") or meta.name=="city.jpg.import" else 4096 if meta.name.startswith("flex_") else 2048 if "head_color" in meta.name or meta.name=="childrens_hospital.jpg.import" else 1024
     if ceiling==1024:
         text=text.replace('compress/mode=2','compress/mode=1')
     def limit(match):

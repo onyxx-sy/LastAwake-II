@@ -1,4 +1,4 @@
-# LastAwake - II   ·   v1.5.1
+# LastAwake - II   ·   v1.5.2
 
 ## جناح ١٤
 
@@ -33,7 +33,7 @@
 
 درج المبنى يخدم القبو B والاستقبال G والعنبر والأرشيف في الطابق الأول والمشرحة في الثاني. عندما تواجه عمود الدرج، اصعد من اليمين وانزل من اليسار. في الأمن، صوّب نحو الشاشة نفسها وغيّر القناة. بعد لحظة تشويش قصيرة يظهر البث الجديد.
 
-الصوت بالإنجليزية. اختر العربية للنصوص والترجمة. اضغط G لإسقاط ما بيدك أو اضغط مطولًا على الغرض في الحقيبة. على الهاتف اسحب شريط الأغراض لتصفّحه وانقر لاختيار غرض. مدّ عصا الحركة للأمام للركض ثم إلى رمز القفل لتثبيته. بعد تركيب البكرة تفاعل مع جهاز العرض مرة أخرى وأدر البكرة بالسحب.
+الصوت بالإنجليزية. اختر العربية للنصوص والترجمة. اضغط G لإسقاط ما بيدك أو اضغط مطولًا على الغرض في الحقيبة. على الهاتف اسحب شريط الأغراض لتصفّحه وانقر لاختيار غرض. مدّ عصا الحركة للأمام للركض ثم إلى رمز القفل لتثبيته. بعد تركيب البكرة تفاعل مع جهاز العرض مرة أخرى وأدر البكرة ثم أفلتها عند تطابق الوقتين. اضغط خارجها للتراجع. عند ظهور «أبعد نظرك» حرّك الكاميرا بعيدًا عن الشبح.
 
 يحفظ التقدم كل ٢٠ ثانية عند الوقوف على الأرض بعيدًا عن الخطر، وعند محطات القصة. قياس صوت الميكروفون اختياري ومغلق افتراضيًا. عند تشغيله يُقاس مستوى الصوت محليًا في جناح المرضى دون تسجيل أو إرسال الصوت. يستطيع الطبيب سماع الركض أيضًا.
 
@@ -49,7 +49,7 @@ Move with WASD. Shift runs, C or Ctrl crouches, E or left click interacts, F tog
 
 Follow the current objective at the top right. B is Security and Power, G is Reception, 1 holds the ward and records, and 2 houses the mortuary. Face the stair pillar. Go right to climb and left to descend. In Security, aim at a screen and interact to change the channel. The next feed appears after a short burst of static.
 
-Voices are in English. Select Arabic for menus and subtitles. G drops the held item. Long press an item in the bag to drop it. Swipe the belt to browse on mobile and tap to equip. Push the stick forward to sprint and up to the lock to keep running. Interact with the projector after fitting the reel and drag to turn it.
+Voices are in English. Select Arabic for menus and subtitles. G drops the held item. Long press an item in the bag to drop it. Swipe the belt to browse on mobile and tap to equip. Push the stick forward to sprint and up to the lock to keep running. Interact with the projector after fitting the reel and drag its rim. Release at the matching time or tap outside to step away. When LOOK AWAY appears, turn the camera away from the apparition.
 
 The game saves every 20 seconds when safe on solid ground and at story milestones. Optional local microphone detection is off by default. In the first-floor ward, the doctor can hear loud sounds and running. No microphone audio is recorded or sent.
 
@@ -73,7 +73,7 @@ Open game/project.godot in Godot 4.4.1 Standard, let imports finish and press F5
 
 ```sh
 godot --import
-godot --headless --export-release "Windows Desktop" ../LastAwake-II-v1.5.1-Windows-x64.exe
+godot --headless --export-release "Windows Desktop" ../LastAwake-II-v1.5.2-Windows-x64.exe
 ```
 
 Campaign saves use the II11- prefix in Godot user data. Settings retain II24-config.json. See licenses/ATTRIBUTION.txt for third-party terms. Replace restricted audio or obtain permission before considering commercial distribution.
