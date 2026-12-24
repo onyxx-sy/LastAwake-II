@@ -14,18 +14,21 @@ godot --headless --fixed-fps 60 --script ../extras/routes.gd
 godot --headless --fixed-fps 60 --script ../extras/path.gd
 godot --headless --fixed-fps 60 --script ../extras/logic.gd
 godot --headless --fixed-fps 60 --script ../extras/circuits.gd
+godot --headless --fixed-fps 60 --script ../extras/regression.gd -- --touch-test
+godot --headless --fixed-fps 60 --script ../extras/logic.gd -- --touch-test
 godot --headless --script ../extras/test.gd
 ```
 
 - startup.gd runs the boot scene and the menu loading transition.
 - routes.gd samples walkable floor space at 34 cm intervals with the player capsule and checks sight lines from the connected area on each level. It assumes doors are open and drawers 2 and 14 are extended.
-- path.gd checks both directions on every staircase and door, then tests aiming at 106 targets from reachable standing and crouched positions.
+- path.gd checks both directions on every staircase and door, then tests aiming at 109 targets from reachable standing and crouched positions.
 - logic.gd exercises the story, manual interactions, save round trips and three ending branches in both languages. It also verifies the one-shot recordings, sealed entrance, mouse wheel, physical puzzles and backup recovery.
+- regression.gd checks the opening without the flashlight, swiping, equipping, dropping, recovering persisted items and both outcomes of the wardrobe pursuit. The channel tests in logic.gd cover an extra press during static.
 - circuits.gd exercises the 16 drawers at 20, 60 and 144 simulation steps per second, obstruction, cancelling a nail pull and paper language changes.
 - test.gd uses a recorded signal on the muted audio bus. Test with an actual device separately.
 - For screenshots run world.gd with a display and LAST_AWAKE_QA set to an existing output directory ending with a slash. To capture the opening, use --fixed-fps 24 --write-movie intro.avi --script ../extras/intro_preview.gd.
 
-The v1.5 projector renders one on-demand camera exposure per dial position. Earlier versions used negatives.gd. The old reel JPEGs are excluded from both exports.
+The v1.5 projector renders one on-demand camera exposure per reel position. Earlier versions used negatives.gd. The old reel JPEGs are excluded from both exports.
 
 ## v1.3.0 assets and visual checks
 
@@ -43,8 +46,8 @@ godot --headless --path build/phone --import
 godot --headless --path build/phone --export-release Android ../unsigned.apk
 python3 extras/android_icon.py build/unsigned.apk
 zipalign -P 16 -f 4 build/unsigned.apk build/aligned.apk
-apksigner sign --ks "$ANDROID_KEYSTORE" --ks-key-alias lastawake --out build/LastAwake-II-v1.5.0-Android.apk build/aligned.apk
-apksigner verify --verbose build/LastAwake-II-v1.5.0-Android.apk
+apksigner sign --ks "$ANDROID_KEYSTORE" --ks-key-alias lastawake --out build/LastAwake-II-v1.5.1-Android.apk build/aligned.apk
+apksigner verify --verbose build/LastAwake-II-v1.5.1-Android.apk
 ```
 
 Sign in a trusted environment. Keep the release keystore and its password outside the repository. Existing Android installs require the original signer, the same package name and an increased version code for the next update.

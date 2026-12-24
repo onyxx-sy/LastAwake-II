@@ -3,22 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clpav1stf83q8"
-path.s3tc="res://.godot/imported/samirsuit.jpg-abdd384b8a97923bfa2faa2398190e87.s3tc.ctex"
+path="res://.godot/imported/samirsuit.jpg-abdd384b8a97923bfa2faa2398190e87.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/samirsuit.jpg"
-dest_files=["res://.godot/imported/samirsuit.jpg-abdd384b8a97923bfa2faa2398190e87.s3tc.ctex"]
+dest_files=["res://.godot/imported/samirsuit.jpg-abdd384b8a97923bfa2faa2398190e87.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.87
+compress/lossy_quality=0.867
 compress/hdr_compression=1
 compress/normal_map=2
 compress/channel_pack=0

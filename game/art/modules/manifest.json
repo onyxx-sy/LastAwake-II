@@ -385,22 +385,6 @@
     "triangles": 196,
     "sha256": "adaab040bcc78cdec92356db86c15af8aafa9e0d3f735693d4101925f73b85d0"
   },
-  "armchair_lamp": {
-    "source": "furniture_lampRoundTable",
-    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/furniture/lampRoundTable.glb",
-    "credit": "Kenney • CC0",
-    "primitive_indices": [
-      0
-    ],
-    "group": null,
-    "rotation": [
-      0,
-      0,
-      0
-    ],
-    "triangles": 28,
-    "sha256": "7db1cd5f1e1e1059b11e8cd94c7bb98794ee6daeaee88cbe2c804eaf01adb70a"
-  },
   "binder": {
     "source": "binder_notebook",
     "url": "https://polyhaven.com/a/binder_notebook",
@@ -674,38 +658,6 @@
     "triangles": 19856,
     "sha256": "7239992f9a6aa4c654f8da1f4dec2917712d69b6ff2e71ebd189c2e1ff4532f9"
   },
-  "knife": {
-    "source": "factory_lever-double",
-    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/lever-double.glb",
-    "credit": "Kenney • CC0",
-    "primitive_indices": [
-      1
-    ],
-    "group": null,
-    "rotation": [
-      0,
-      0,
-      0
-    ],
-    "triangles": 60,
-    "sha256": "d6fbc663b2ad9b88c6af165a23133957685078f3ab9f2e4dcbfdb57823796d0c"
-  },
-  "switchbase": {
-    "source": "factory_lever-double",
-    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/lever-double.glb",
-    "credit": "Kenney • CC0",
-    "primitive_indices": [
-      0
-    ],
-    "group": null,
-    "rotation": [
-      90,
-      0,
-      0
-    ],
-    "triangles": 58,
-    "sha256": "6b444b190da6f014bb5f029bdf792ef68a6f8e6711a5b097c755632e5e455637"
-  },
   "selector": {
     "source": "square-switch",
     "url": "https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/square-switch.zip",
@@ -739,22 +691,6 @@
     ],
     "triangles": 648,
     "sha256": "0a5a85bcd595200528a8945ea49d00d385f0e32ac0ceafef4315850b53f45aeb"
-  },
-  "socket": {
-    "source": "modular_pipes",
-    "url": "https://polyhaven.com/a/modular_pipes",
-    "credit": "Poly Haven • CC0",
-    "primitive_indices": [
-      0
-    ],
-    "group": null,
-    "rotation": [
-      0,
-      0,
-      0
-    ],
-    "triangles": 48,
-    "sha256": "8d774f038616b27586752cb1f9185b46eb8c44180ee83293fd35aef89ed2000d"
   },
   "valve": {
     "source": "modular_pipes",
@@ -884,55 +820,6 @@
     "triangles": 652,
     "sha256": "be7666e1d948ff916a00710327b9f9310299f743cc2bdc2b5ed5dc653736fd75"
   },
-  "buttons": {
-    "source": "factory_button-floor-round-small",
-    "url": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/factory/button-floor-round-small.glb",
-    "credit": "Kenney • CC0",
-    "primitive_indices": [
-      0,
-      1
-    ],
-    "group": null,
-    "rotation": [
-      0,
-      0,
-      0
-    ],
-    "triangles": 92,
-    "sha256": "9a16eaa793be24a7748f43d9e94a6a3b3ae8f0ee4805a80e46f6048f77558f6a"
-  },
-  "radio": {
-    "source": "vintage_radio_transceiver",
-    "url": "https://polyhaven.com/a/vintage_radio_transceiver",
-    "credit": "Poly Haven • CC0",
-    "primitive_indices": [
-      0
-    ],
-    "group": null,
-    "rotation": [
-      0,
-      0,
-      0
-    ],
-    "triangles": 13382,
-    "sha256": "59ac4d59efa80a9726f5da2be69cdaa763b40238be6449cdcc4fb87a3816cd49"
-  },
-  "lever": {
-    "source": "vintage_radio_transceiver",
-    "url": "https://polyhaven.com/a/vintage_radio_transceiver",
-    "credit": "Poly Haven • CC0",
-    "primitive_indices": [
-      8
-    ],
-    "group": null,
-    "rotation": [
-      0,
-      0,
-      0
-    ],
-    "triangles": 1914,
-    "sha256": "378a0c994863558a5fe14e80794cb3caa2b7cb5609d43cd5594e25ab2784d315"
-  },
   "needle": {
     "source": "alarm_clock_01",
     "url": "https://polyhaven.com/a/alarm_clock_01",
@@ -1015,38 +902,6 @@
     "triangles": 1080,
     "sha256": "a69b59157510ebe1d17ce0afa3ffead6570338b4e0faef61f3714fa10a070f6b"
   },
-  "torch": {
-    "source": "vintage_flashlight",
-    "url": "https://polyhaven.com/a/vintage_flashlight",
-    "credit": "Poly Haven • CC0",
-    "primitive_indices": [
-      0
-    ],
-    "group": null,
-    "rotation": [
-      0,
-      180,
-      0
-    ],
-    "triangles": 10450,
-    "sha256": "589b8641e4e75a6f00ea548502c2d42ae7950b83ab9f5d72ccf31610279de209"
-  },
-  "lens": {
-    "source": "vintage_flashlight",
-    "url": "https://polyhaven.com/a/vintage_flashlight",
-    "credit": "Poly Haven • CC0",
-    "primitive_indices": [
-      1
-    ],
-    "group": null,
-    "rotation": [
-      0,
-      180,
-      0
-    ],
-    "triangles": 112,
-    "sha256": "a5dfa1b12d6437792f657f9640c663b3b92dec3bada9a40308dba5ca2c72886b"
-  },
   "cable": {
     "source": "vintage_radio_transceiver",
     "url": "https://polyhaven.com/a/vintage_radio_transceiver",
@@ -1077,80 +932,7 @@
       0
     ],
     "triangles": 178,
-    "sha256": "85e2dfb8480aacce102c1561486c5b651a59e777a9081773c411c3ad3592d867"
-  },
-  "fuse": {
-    "source": "Fuse_1206_3216Metric",
-    "url": "https://github.com/KiCad/kicad-packages3D/blob/master/Fuse.3dshapes/Fuse_1206_3216Metric.wrl",
-    "credit": "KiCad StepUp • CC BY-SA 4.0",
-    "primitive_indices": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24,
-      25
-    ],
-    "group": null,
-    "rotation": [
-      -90,
-      0,
-      0
-    ],
-    "triangles": 276,
-    "sha256": "be7d34ff574d94600bb43e26fa6c10d4811130455ad7a387bf74e14cd3a4040d"
-  },
-  "contacts": {
-    "source": "Fuse_1206_3216Metric",
-    "url": "https://github.com/KiCad/kicad-packages3D/blob/master/Fuse.3dshapes/Fuse_1206_3216Metric.wrl",
-    "credit": "KiCad StepUp • CC BY-SA 4.0",
-    "primitive_indices": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      8,
-      9,
-      12,
-      15,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23
-    ],
-    "group": null,
-    "rotation": [
-      -90,
-      0,
-      0
-    ],
-    "triangles": 252,
-    "sha256": "cc605092deba7e949f96a0f9767c19f44937c55af9db647f92318193b67a6426"
+    "sha256": "f56b28537f6db46b979e98ccc6851c4efb790cdc53797f0066a2c3caa8aa8dcb",
+    "adaptation": "Cuff adjusted at the wrist, recomputed normals"
   }
 }

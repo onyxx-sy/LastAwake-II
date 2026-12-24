@@ -8,7 +8,7 @@ func _ready():
  add_child(cover)
  var prefs="user://II24-config.json"
  var config=JSON.parse_string(FileAccess.get_file_as_string(prefs)) if FileAccess.file_exists(prefs) else {}
- var english=config is Dictionary and config.get("lang",0)==1
+ var english=config is Dictionary and config.get("lang",1)==1
  cover.show_load("Opening the ward" if english else "فتح الجناح")
  await get_tree().process_frame
  await get_tree().process_frame

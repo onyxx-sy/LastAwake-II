@@ -3,22 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhf0cxc1cnh0s"
-path.s3tc="res://.godot/imported/samireyes.jpg-2953f63deabab46e1e9e3fbd2e3d1101.s3tc.ctex"
+path="res://.godot/imported/samireyes.jpg-2953f63deabab46e1e9e3fbd2e3d1101.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/samireyes.jpg"
-dest_files=["res://.godot/imported/samireyes.jpg-2953f63deabab46e1e9e3fbd2e3d1101.s3tc.ctex"]
+dest_files=["res://.godot/imported/samireyes.jpg-2953f63deabab46e1e9e3fbd2e3d1101.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.87
+compress/lossy_quality=0.867
 compress/hdr_compression=1
 compress/normal_map=2
 compress/channel_pack=0

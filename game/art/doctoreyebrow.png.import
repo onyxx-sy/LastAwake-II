@@ -3,21 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3qp7b0eqe7ly"
-path.s3tc="res://.godot/imported/doctoreyebrow.png-081100d0ab10fc2cf2a46996ed465522.s3tc.ctex"
-path.etc2="res://.godot/imported/doctoreyebrow.png-081100d0ab10fc2cf2a46996ed465522.etc2.ctex"
+path="res://.godot/imported/doctoreyebrow.png-081100d0ab10fc2cf2a46996ed465522.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/doctoreyebrow.png"
-dest_files=["res://.godot/imported/doctoreyebrow.png-081100d0ab10fc2cf2a46996ed465522.s3tc.ctex", "res://.godot/imported/doctoreyebrow.png-081100d0ab10fc2cf2a46996ed465522.etc2.ctex"]
+dest_files=["res://.godot/imported/doctoreyebrow.png-081100d0ab10fc2cf2a46996ed465522.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

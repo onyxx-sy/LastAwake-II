@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cxa02utp8xg1k"
+path="res://.godot/imported/handle.obj-0b672a546088e8d0be9e888b457323ca.mesh"
+
+[deps]
+
+files=["res://.godot/imported/handle.obj-0b672a546088e8d0be9e888b457323ca.mesh"]
+
+source_file="res://art/hands/handle.obj"
+dest_files=["res://.godot/imported/handle.obj-0b672a546088e8d0be9e888b457323ca.mesh", "res://.godot/imported/handle.obj-0b672a546088e8d0be9e888b457323ca.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

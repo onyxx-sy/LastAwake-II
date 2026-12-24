@@ -3,22 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb3i2jcme4m72"
-path.s3tc="res://.godot/imported/m001_body_normal.jpg-030d6cec9ce515a166012d107e808aee.s3tc.ctex"
+path="res://.godot/imported/m001_body_normal.jpg-030d6cec9ce515a166012d107e808aee.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/cast/m001_body_normal.jpg"
-dest_files=["res://.godot/imported/m001_body_normal.jpg-030d6cec9ce515a166012d107e808aee.s3tc.ctex"]
+dest_files=["res://.godot/imported/m001_body_normal.jpg-030d6cec9ce515a166012d107e808aee.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.86
+compress/lossy_quality=0.866
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

@@ -3,22 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8v830iwrdv7b"
-path.s3tc="res://.godot/imported/white_plaster_rough_01_Diffuse.jpg-1ef3401887be404f97c46fe6f66d9725.s3tc.ctex"
+path="res://.godot/imported/white_plaster_rough_01_Diffuse.jpg-1ef3401887be404f97c46fe6f66d9725.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/white_plaster_rough_01_Diffuse.jpg"
-dest_files=["res://.godot/imported/white_plaster_rough_01_Diffuse.jpg-1ef3401887be404f97c46fe6f66d9725.s3tc.ctex"]
+dest_files=["res://.godot/imported/white_plaster_rough_01_Diffuse.jpg-1ef3401887be404f97c46fe6f66d9725.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.84
+compress/lossy_quality=0.864
 compress/hdr_compression=1
 compress/normal_map=2
 compress/channel_pack=0

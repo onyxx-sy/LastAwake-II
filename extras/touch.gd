@@ -71,7 +71,7 @@ func start():
   check(g.pad.stick==Vector2.ZERO,"release")
   check(not g.pad.buttons.has("run"),"no separate sprint button")
   touch(0,Vector2(154,518),true)
-  drag(0,Vector2(154,346),Vector2(0,-172))
+  drag(0,Vector2(154,275),Vector2(0,-243))
   touch(0,Vector2.ZERO,false)
   check(g.pad.sprint and g.pad.locked and g.pad.stick==Vector2.UP,"lock sprint")
   hit("duck")

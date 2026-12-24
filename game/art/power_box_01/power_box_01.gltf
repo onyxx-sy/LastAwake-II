@@ -9,7 +9,8 @@
       "name": "Scene",
       "nodes": [
         0,
-        1
+        1,
+        2
       ]
     }
   ],
@@ -25,13 +26,33 @@
       ],
       "translation": [
         -0.1638297140598297,
-        0.000004995614290237427,
+        4.995614290237427e-06,
         0.04318104311823845
       ]
     },
     {
       "mesh": 1,
       "name": "power_box_01_box"
+    },
+    {
+      "name": "isolate",
+      "translation": [
+        0.044,
+        -0.111,
+        0.014
+      ],
+      "children": [
+        3
+      ]
+    },
+    {
+      "name": "moving_bridge",
+      "mesh": 2,
+      "translation": [
+        -0.044,
+        0.111,
+        -0.014
+      ]
     }
   ],
   "materials": [
@@ -76,6 +97,20 @@
             "TEXCOORD_0": 6
           },
           "indices": 7,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "name": "breaker",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 4,
+            "NORMAL": 5,
+            "TEXCOORD_0": 6
+          },
+          "indices": 8,
           "material": 0
         }
       ]
@@ -178,7 +213,13 @@
     {
       "bufferView": 7,
       "componentType": 5123,
-      "count": 59568,
+      "count": 57000,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5123,
+      "count": 2568,
       "type": "SCALAR"
     }
   ],
@@ -227,8 +268,14 @@
     },
     {
       "buffer": 0,
-      "byteLength": 119136,
+      "byteLength": 114000,
       "byteOffset": 662960,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 5136,
+      "byteOffset": 776960,
       "target": 34963
     }
   ],

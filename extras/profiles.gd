@@ -43,12 +43,19 @@ func run():
  g.replay_test=true
  for key in g.Casebook.LEADS:
   g.guide.task=key
+  if key=="recover":
+   g.story.drops.torch=[0,.03,1.]
+   g.place_drop("torch",Vector3(0,.03,1.))
+   check(g.current_lead()=="recover","missing light")
   for y in [-4,0,4,8]:
    g.player.position=Vector3(1,y+.03,-17)
    g.cam.position=g.player.position+Vector3.UP*1.6
    var pt=g.guide.route(g)
    check(pt is Vector3 and pt.is_finite(),"route "+key)
    check(g.guide.destination in g.targets,key)
+  if key=="recover":
+   g.story.drops.erase("torch")
+   g.restore_drops()
  for k in ["handle","band","seal","phone","print","amend"]:
   g.guide.task=k
   var dest=g.guide.route(g)

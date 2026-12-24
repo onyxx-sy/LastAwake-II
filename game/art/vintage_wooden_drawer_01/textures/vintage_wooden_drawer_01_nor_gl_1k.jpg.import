@@ -3,22 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cochf11tsshov"
-path.s3tc="res://.godot/imported/vintage_wooden_drawer_01_nor_gl_1k.jpg-a53ea85309e5225750dcefd08ee68735.s3tc.ctex"
+path="res://.godot/imported/vintage_wooden_drawer_01_nor_gl_1k.jpg-a53ea85309e5225750dcefd08ee68735.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/vintage_wooden_drawer_01/textures/vintage_wooden_drawer_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/vintage_wooden_drawer_01_nor_gl_1k.jpg-a53ea85309e5225750dcefd08ee68735.s3tc.ctex"]
+dest_files=["res://.godot/imported/vintage_wooden_drawer_01_nor_gl_1k.jpg-a53ea85309e5225750dcefd08ee68735.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.84
+compress/lossy_quality=0.864
 compress/hdr_compression=1
 compress/normal_map=2
 compress/channel_pack=0

@@ -11,7 +11,7 @@ var arrow=Vector2.ZERO
 var ink=Color("f7ce77")
 var cells={}
 var destination=""
-const TARGETS={"door":"start","entered":"start","footage":"tv1","vent":"echo1","power":"switch","call":"phone","cipher":"safe","violet":"chart","cord":"pull0","second":"pull2","mount":"projector","kicked":"observe","examined":"xray","unsealed":"register","matched":"register","certified":"register","copy":"register","named":"register","departure":"release","print":"projector","amend":"terminal","callback":"phone"}
+const TARGETS={"cover":"insert","extracted":"insert","door":"start","entered":"start","footage":"tv1","vent":"echo1","power":"switch","call":"phone","cipher":"safe","violet":"chart","cord":"pull0","second":"pull2","mount":"projector","kicked":"observe","examined":"xray","unsealed":"register","matched":"register","certified":"register","copy":"register","named":"register","departure":"release","print":"projector","amend":"terminal","callback":"phone"}
 
 func grid(y):
  if grids.has(y):return grids[y]
@@ -42,6 +42,8 @@ func nearest(map,point):
  return null
 
 func choose_target(g,key):
+ if key=="escape":return g.nearest_locker()
+ if key=="recover":return g.missing_item()
  if key=="fork":return g.START_POINTS[maxi(g.suggestion,0)]
  if key=="night_call":return "pull"+str([3,1,0][clampi(int(g.story.get("echo_step",0)),0,2)])
  if key in g.STEPS:return g.STEPS[key]
@@ -57,7 +59,7 @@ func choose_target(g,key):
   "nails":
    for i in 4:
     if not g.story.has("nail"+str(i)):return "nail"+str(i)
-  "sync":return "projector" if g.story.get("dial",0)==7 else "dial"
+  "sync":return "projector"
   "developed":return "bath"+str([1,2,0][clampi(int(g.story.get("bath",0)),0,2)])
   "key","tag":
    var slot=g.compartment(key)

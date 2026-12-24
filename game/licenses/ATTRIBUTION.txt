@@ -83,7 +83,6 @@ Breathing Tired by mikeask https://opengameart.org/content/breathing-tired
 Door Open Door Close Set by qubodup https://opengameart.org/content/door-open-door-close-set
 Some tracks excerpted, normalized, repitched or converted to Vorbis.
 English dialogue synthesized offline with Piper voices, filtered and level matched. No inference models included.
-Arabic dialogue uses FastPitch with HiFi-GAN and Vocos via nipponjo. Noncommercial use only. See ARABIC-VOICE.txt.
 English en_US-joe-medium • https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium
 English en_US-ljspeech-medium • https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium
 Fonts Amiri and Noto Sans Arabic • SIL Open Font License 1.1 • AMIRI.txt and OFL.txt
@@ -98,12 +97,7 @@ Framed photograph in v1.5.0 • Children's Hospital, Oliksiy Yakovlyev, Poly Hav
 MakeHuman HM08 face targets, eyelashes and eyebrows adapted into rigged animation meshes (CC0).
 
 EDITION III • THE LOST WARD
-Arabic dialogue uses the FastPitch multi-speaker release with HiFi-GAN for the new takes and Vocos 22 kHz for earlier archived takes. Speakers 0, 1, 2 and 3. Use for personal and noncommercial play only. Obtain separate rights or replace these recordings before commercial use. No TTS models are bundled.
-https://huggingface.co/nipponjo/tts-arabic-onnx
-https://github.com/nipponjo/tts_arabic
-Arabic Speech Corpus by Nawar Halabi • CC BY 4.0
-Arabic-Phonetiser by Nawar Halabi • CC BY-NC 4.0
-See ARABIC-VOICE.txt for the training provenance and additional license terms.
+
 New Blender performance curves authored for this edition, sampled at 30 Hz.
 Horror Music (Overture) by Lisboa • CC0 • normalized, transcoded
 https://opengameart.org/content/horror-music
@@ -121,7 +115,6 @@ English en_US-lessac-medium • https://huggingface.co/rhasspy/piper-voices/tree
 MakeHuman assets credited above remain in the first person hand and the kick animation. The legacy portrait mapping has been retired.
 
 Ward 14 dialogue update v1.1.0
-Arabic • 96 new takes. FastPitch multi-speaker and HiFi-GAN. See ARABIC-VOICE.txt.
 English • 96 new takes. Kokoro-82M v1.0 (am_puck, bf_emma, bm_george, af_sarah). Apache-2.0 model.
 https://huggingface.co/hexgrad/Kokoro-82M
 https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
@@ -275,11 +268,6 @@ https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2
 https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Splat%20Pack/Double%20(512px)/splat12.png
 https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Splat%20Pack/Double%20(512px)/splat29.png
 
-Fuse_1206_3216Metric.wrl © 2020 KiCad StepUp. Converted to OBJ,
-contacts isolated, normalized and oriented for the game. The adapted
-fuse.obj and contacts.obj are licensed under CC BY-SA 4.0.
-https://creativecommons.org/licenses/by-sa/4.0/
-https://github.com/KiCad/kicad-packages3D/blob/master/Fuse.3dshapes/Fuse_1206_3216Metric.wrl
 
 Radiographs from the NIH Clinical Center ChestX-ray14 collection, NIH public
 data, via TorchXRayVision. Tint applied in the game. The characters and
@@ -288,3 +276,30 @@ Wang et al. ChestX-ray8, CVPR 2017, DOI 10.1109/CVPR.2017.369.
 https://nihcc.app.box.com/v/ChestXray-NIHCC
 https://github.com/mlmed/torchxrayvision/blob/master/tests/00000001_000.png
 https://github.com/mlmed/torchxrayvision/blob/master/tests/00027426_000.png
+
+WARD 14 • v1.5.1
+Imported props, CC BY 3.0, used with changes to materials, transforms,
+node names and interactive parts. No endorsement implied.
+https://creativecommons.org/licenses/by/3.0/
+Rising Shadow Man • Google Data Arts Team • https://poly.pizza/m/oI4lR4mby5
+CRT Monitor • Jarlan Perez • https://poly.pizza/m/8jVB0zIXKCv
+Office Phone • dook • https://poly.pizza/m/YxfMuchpUF
+Desk Bell • Jarlan Perez • https://poly.pizza/m/1BXI7wJyaG8
+
+Flashlight (ff1) • Bruno Oliveira • https://poly.pizza/m/8t1DZLLvofk
+Flashlight (ff6) • Poly by Google • https://poly.pizza/m/6hA3ZxNARVj
+Fuse (fus2) • moriarty • https://poly.pizza/m/CJe7ZyhSVV
+Desk Bell uses the original geometry with a split plunger, smooth
+normals and two subdivision levels for the near and far representations.
+Rising Shadow Man uses its original animated blend shapes.
+Wardrobe • Scopia / Sweet Home 3D • CC BY 3.0 • OBJ converted to GLB.
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/wardrobe1.zip
+
+Poly Haven • CC0 1.0 • Individual parts separated, normalized and oriented.
+https://polyhaven.com/a/modular_electric_cables
+https://polyhaven.com/a/power_box_01
+The flashlight and fuse models use refined edges and surface normals.
+The Rocketbox sleeve has an adjusted cuff.
+The HM08 hand uses fifteen fitted right-hand poses.
+New chime, switch, static, apparition, shock and whisper cues created
+with Sound and edited for in-game playback. English speech throughout.

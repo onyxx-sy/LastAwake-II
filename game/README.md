@@ -1,4 +1,4 @@
-# LastAwake - II   ·   v1.5.0
+# LastAwake - II   ·   v1.5.1
 
 ## جناح ١٤
 
@@ -31,7 +31,9 @@
 
 تظهر المهمة أعلى اليمين. عند فتح الدرج اترك له مساحة ثم انظر إلى داخله. إذا كان درج آخر يحجب الرؤية فأغلقه أولًا. لاستخدام أداة، اخترها من الحقيبة أو بالعجلة، ثم تفاعل مع الهدف. اضغط باستمرار لانتزاع كل مسمار على حدة. حرّك الفأرة لتدوير الورقة والعجلة لتكبيرها، ثم اضغط E لإعادتها.
 
-درج المبنى يخدم القبو B والاستقبال G والعنبر والأرشيف في الطابق الأول والمشرحة في الثاني. عندما تواجه عمود الدرج، اصعد من اليمين وانزل من اليسار. في الأمن، صوّب نحو الزر النحاسي أسفل التلفزيون واضغط E لتغيير القناة. يظهر البث على الزجاج نفسه.
+درج المبنى يخدم القبو B والاستقبال G والعنبر والأرشيف في الطابق الأول والمشرحة في الثاني. عندما تواجه عمود الدرج، اصعد من اليمين وانزل من اليسار. في الأمن، صوّب نحو الشاشة نفسها وغيّر القناة. بعد لحظة تشويش قصيرة يظهر البث الجديد.
+
+الصوت بالإنجليزية. اختر العربية للنصوص والترجمة. اضغط G لإسقاط ما بيدك أو اضغط مطولًا على الغرض في الحقيبة. على الهاتف اسحب شريط الأغراض لتصفّحه وانقر لاختيار غرض. مدّ عصا الحركة للأمام للركض ثم إلى رمز القفل لتثبيته. بعد تركيب البكرة تفاعل مع جهاز العرض مرة أخرى وأدر البكرة بالسحب.
 
 يحفظ التقدم كل ٢٠ ثانية عند الوقوف على الأرض بعيدًا عن الخطر، وعند محطات القصة. قياس صوت الميكروفون اختياري ومغلق افتراضيًا. عند تشغيله يُقاس مستوى الصوت محليًا في جناح المرضى دون تسجيل أو إرسال الصوت. يستطيع الطبيب سماع الركض أيضًا.
 
@@ -45,7 +47,11 @@ The game features blood, changing lights, sudden sounds and psychological horror
 
 Move with WASD. Shift runs, C or Ctrl crouches, E or left click interacts, F toggles the flashlight. Tab opens your bag. Select a tool using the wheel, number keys or bag before interacting. Hold E or left click on each nail. Step back for a drawer to extend. Close drawers above it if they block your view. Return to a document to reread it in place. Move the mouse to turn the page, use the wheel to zoom, and press E to put it away. H gives directions and turns on a waypoint until you advance the objective. Esc pauses. F5 saves the current run. Space skips the opening.
 
-Follow the current objective at the top right. B is Security and Power, G is Reception, 1 holds the ward and records, and 2 houses the mortuary. Face the stair pillar. Go right to climb and left to descend. In Security press E on the brass button beneath a monitor to cycle channels. Watch the actual screens. The game saves every 20 seconds when safe on solid ground and at story milestones. Optional local microphone detection is off by default. In the first-floor ward, the doctor can hear loud sounds and running. No microphone audio is recorded or sent.
+Follow the current objective at the top right. B is Security and Power, G is Reception, 1 holds the ward and records, and 2 houses the mortuary. Face the stair pillar. Go right to climb and left to descend. In Security, aim at a screen and interact to change the channel. The next feed appears after a short burst of static.
+
+Voices are in English. Select Arabic for menus and subtitles. G drops the held item. Long press an item in the bag to drop it. Swipe the belt to browse on mobile and tap to equip. Push the stick forward to sprint and up to the lock to keep running. Interact with the projector after fitting the reel and drag to turn it.
+
+The game saves every 20 seconds when safe on solid ground and at story milestones. Optional local microphone detection is off by default. In the first-floor ward, the doctor can hear loud sounds and running. No microphone audio is recorded or sent.
 
 ### Android ARM64
 
@@ -67,7 +73,7 @@ Open game/project.godot in Godot 4.4.1 Standard, let imports finish and press F5
 
 ```sh
 godot --import
-godot --headless --export-release "Windows Desktop" ../LastAwake-II-v1.5.0-Windows-x64.exe
+godot --headless --export-release "Windows Desktop" ../LastAwake-II-v1.5.1-Windows-x64.exe
 ```
 
-Campaign saves use the II11- prefix in Godot user data. Settings retain II24-config.json. See licenses/ATTRIBUTION.txt and licenses/ARABIC-VOICE.txt for third-party terms. Replace restricted audio or obtain permission before considering commercial distribution.
+Campaign saves use the II11- prefix in Godot user data. Settings retain II24-config.json. See licenses/ATTRIBUTION.txt for third-party terms. Replace restricted audio or obtain permission before considering commercial distribution.

@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ciibj8xqy2rqa"
-path.s3tc="res://.godot/imported/mothersuitnormal.jpg-04382e1d38b1c0245eaf82fcd0ed7fb2.s3tc.ctex"
+path="res://.godot/imported/mothersuitnormal.jpg-04382e1d38b1c0245eaf82fcd0ed7fb2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/mothersuitnormal.jpg"
-dest_files=["res://.godot/imported/mothersuitnormal.jpg-04382e1d38b1c0245eaf82fcd0ed7fb2.s3tc.ctex"]
+dest_files=["res://.godot/imported/mothersuitnormal.jpg-04382e1d38b1c0245eaf82fcd0ed7fb2.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

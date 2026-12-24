@@ -3,22 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hwr8jtm4gq0g"
-path.s3tc="res://.godot/imported/lightbulb_01_nor_gl_1k.jpg-d27018c866a33739995e1be76fe356a0.s3tc.ctex"
+path="res://.godot/imported/lightbulb_01_nor_gl_1k.jpg-d27018c866a33739995e1be76fe356a0.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/lightbulb_01/textures/lightbulb_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/lightbulb_01_nor_gl_1k.jpg-d27018c866a33739995e1be76fe356a0.s3tc.ctex"]
+dest_files=["res://.godot/imported/lightbulb_01_nor_gl_1k.jpg-d27018c866a33739995e1be76fe356a0.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.86
+compress/lossy_quality=0.866
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

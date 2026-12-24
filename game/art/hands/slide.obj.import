@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cq1bby1sn1x7i"
+path="res://.godot/imported/slide.obj-13e82a5c06c51afe3784524e8b4e97b5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/slide.obj-13e82a5c06c51afe3784524e8b4e97b5.mesh"]
+
+source_file="res://art/hands/slide.obj"
+dest_files=["res://.godot/imported/slide.obj-13e82a5c06c51afe3784524e8b4e97b5.mesh", "res://.godot/imported/slide.obj-13e82a5c06c51afe3784524e8b4e97b5.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

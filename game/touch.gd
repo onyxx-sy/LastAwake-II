@@ -86,7 +86,7 @@ func _draw():
  if not visible:return
  if mode=="play":
   if locked or held.values().has("walk"):
-   var tip=origin-Vector2(0,142)
+   var tip=origin-Vector2(0,223)
    var accent=ACTIVE if sprint else WHITE
    draw_polyline(PackedVector2Array([tip+Vector2(-10,6),tip-Vector2(0,5),tip+Vector2(10,6)]),accent,3.,true)
    draw_string(game.font,tip-Vector2(95,18),game.t("ركض ثابت","Locked") if locked else game.t("اسحب للقفل","Slide to lock"),HORIZONTAL_ALIGNMENT_CENTER,190,17,accent)
@@ -131,15 +131,6 @@ func action(id):
   "lower":game.closeup=false;game.paper_view.visible=false;game.refresh_items()
   "skip":game.wake()
 
-func touch_slot(p):
- if not game.bag_ui.visible:return false
- for n in 5:
-  var tile=game.belt[n][0]
-  if not tile.visible or not tile.get_global_rect().has_point(p):continue
-  game.equip(tile.get_meta("item"))
-  return true
- return false
-
 func handle(e):
  var i=e.index
  var p=e.position
@@ -172,7 +163,7 @@ func handle(e):
   if mode=="paper":
    held[i]="paper"
    points[i]=p
-  if mode!="play" or touch_slot(p):return true
+  if mode!="play":return true
   if p.x<extent.x*.4 and not held.values().has("walk"):
    locked=false
    sprint=false
@@ -187,8 +178,8 @@ func handle(e):
   "walk":
    var delta=p-origin
    stick=delta.limit_length(86.)/86.
-   locked=delta.y<=-142. and absf(delta.x)<79.
-   sprint=locked or (delta.y<=-69. and stick.y<-.63)
+   locked=delta.y<=-223. and absf(delta.x)<79.
+   sprint=locked or (delta.y<=-98. and stick.y<-.63)
    if sprint:crouch=false
    if stick.length()<.09:stick=Vector2.ZERO
    queue_redraw()

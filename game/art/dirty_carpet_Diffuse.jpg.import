@@ -3,22 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcrstyxfdyysb"
-path.s3tc="res://.godot/imported/dirty_carpet_Diffuse.jpg-51559d5be3d7c4023e41cba87b0698e1.s3tc.ctex"
+path="res://.godot/imported/dirty_carpet_Diffuse.jpg-51559d5be3d7c4023e41cba87b0698e1.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/dirty_carpet_Diffuse.jpg"
-dest_files=["res://.godot/imported/dirty_carpet_Diffuse.jpg-51559d5be3d7c4023e41cba87b0698e1.s3tc.ctex"]
+dest_files=["res://.godot/imported/dirty_carpet_Diffuse.jpg-51559d5be3d7c4023e41cba87b0698e1.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.84
+compress/lossy_quality=0.864
 compress/hdr_compression=1
 compress/normal_map=2
 compress/channel_pack=0

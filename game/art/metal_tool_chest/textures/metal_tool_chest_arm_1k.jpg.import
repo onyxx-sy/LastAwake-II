@@ -3,22 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ck5cq1hi6yge2"
-path.s3tc="res://.godot/imported/metal_tool_chest_arm_1k.jpg-2c7e7c92b504d6f858a86ad07defee1f.s3tc.ctex"
+path="res://.godot/imported/metal_tool_chest_arm_1k.jpg-2c7e7c92b504d6f858a86ad07defee1f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/metal_tool_chest/textures/metal_tool_chest_arm_1k.jpg"
-dest_files=["res://.godot/imported/metal_tool_chest_arm_1k.jpg-2c7e7c92b504d6f858a86ad07defee1f.s3tc.ctex"]
+dest_files=["res://.godot/imported/metal_tool_chest_arm_1k.jpg-2c7e7c92b504d6f858a86ad07defee1f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.8
+compress/lossy_quality=0.86
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

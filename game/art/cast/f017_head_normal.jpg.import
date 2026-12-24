@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0cnb58i15xgq"
-path.s3tc="res://.godot/imported/f017_head_normal.jpg-b35db93b4ade55b91d2f0d4e2eb9ff2f.s3tc.ctex"
+path="res://.godot/imported/f017_head_normal.jpg-b35db93b4ade55b91d2f0d4e2eb9ff2f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/cast/f017_head_normal.jpg"
-dest_files=["res://.godot/imported/f017_head_normal.jpg-b35db93b4ade55b91d2f0d4e2eb9ff2f.s3tc.ctex"]
+dest_files=["res://.godot/imported/f017_head_normal.jpg-b35db93b4ade55b91d2f0d4e2eb9ff2f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

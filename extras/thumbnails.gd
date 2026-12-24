@@ -29,20 +29,21 @@ func go():
   key.layers=2048
   key.light_energy=row[1]
  for id in g.catalog:
+  if id in g.records:continue
   var holder=Node3D.new()
   g.add_child(holder)
   var m=Node3D.new()
   holder.add_child(m)
   if id=="torch":
-   var torch=g.loose_torch.duplicate()
-   m.add_child(torch)
-   torch.transform=Transform3D.IDENTITY
-   torch.visible=true
+   g.torch_body(m)
   else:g.item_shape(m,id)
   holder.rotation=Vector3(.34,-.39,.31)
   if id in ["band","key","badge","recording","slide","handle"]:holder.rotation=Vector3(1.07,-.32,.19)
+  if id in ["screwdriver","pliers"]:holder.rotation=Vector3(.1,-.28,-.73)
   if id=="crowbar":holder.rotation.z=.67
-  if id=="torch":holder.rotation=Vector3(-.13,.37,-.59)
+  if id=="uv":holder.rotation=Vector3(-.15,.42,-.49)
+  if id=="fuse":holder.rotation=Vector3(.2,.07,.61)
+  if id=="torch":holder.rotation=Vector3(-.13,-.45,.52)
   if id in g.records:
    holder.rotation=Vector3(-.21,-.37,.12)
    for child in m.get_children():

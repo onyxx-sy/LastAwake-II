@@ -70,6 +70,8 @@ func test():
    g.drawers.labdrawer.want=1.
    for f in 128:g.move_parts(1./60)
    await physics_frame
+  if id.begins_with("hide"):g.stalk="chase"
+  else:g.stalk=""
   if not g.usable(id):
    fails.append("disabled "+id)
    continue

@@ -3,22 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kjmjw3dpyfky"
-path.s3tc="res://.godot/imported/concrete_pavement_02_Rough.jpg-90541c92d00dc605b8f653688fa0ffa5.s3tc.ctex"
+path="res://.godot/imported/concrete_pavement_02_Rough.jpg-90541c92d00dc605b8f653688fa0ffa5.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/concrete_pavement_02_Rough.jpg"
-dest_files=["res://.godot/imported/concrete_pavement_02_Rough.jpg-90541c92d00dc605b8f653688fa0ffa5.s3tc.ctex"]
+dest_files=["res://.godot/imported/concrete_pavement_02_Rough.jpg-90541c92d00dc605b8f653688fa0ffa5.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.82
+compress/lossy_quality=0.862
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

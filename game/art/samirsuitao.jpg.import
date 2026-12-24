@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wa3gnvl28hqf"
-path.s3tc="res://.godot/imported/samirsuitao.jpg-c2f1ff166e0e3a1c67a2a03d7b12316a.s3tc.ctex"
+path="res://.godot/imported/samirsuitao.jpg-c2f1ff166e0e3a1c67a2a03d7b12316a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/samirsuitao.jpg"
-dest_files=["res://.godot/imported/samirsuitao.jpg-c2f1ff166e0e3a1c67a2a03d7b12316a.s3tc.ctex"]
+dest_files=["res://.godot/imported/samirsuitao.jpg-c2f1ff166e0e3a1c67a2a03d7b12316a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
